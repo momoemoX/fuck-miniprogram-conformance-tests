@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxs-events.wxs",
+  "find": "event.instance.setStyle({ transform: \"translateX(\" + dx + \"px)\" });",
+  "replace": "event.instance.setStyle({ transform: \"translateY(\" + dx + \"px)\" });",
+  "why": "The WXS touch responder moves the node on the wrong axis, so the computed transform the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/failing.js",
+  "find": "throw new Error(",
+  "replace": "globalThis.__mutatedFailureCount = (globalThis.__mutatedFailureCount || 0) + 1;\nif (globalThis.__mutatedFailureCount === 1) throw new Error(",
+  "why": "The failing fixture module stops throwing on its second evaluation, so the documented rule that failed modules are not cached (re-thrown on every require) is no longer observable."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "code=\"persistent\" hidden=\"{{hidden}}\"",
+  "replace": "code=\"persistent\" wx:if=\"{{!hidden}}\"",
+  "why": "The reuse fixture replaces the persistent item's hidden attribute with wx:if, so hiding now unmounts it and the documented hidden-retains-instance behaviour breaks."
+}

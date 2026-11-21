@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/aliases.js",
+  "find": "module.exports = { value: \"replacement\" };",
+  "replace": "module.exports = { value: \"mutated\" };",
+  "why": "The fixture module replaces its exports with a different object, so the case's assertion that the final module.exports replacement wins no longer matches."
+}

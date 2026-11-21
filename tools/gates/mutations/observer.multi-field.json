@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "\"left, right\": function (left, right) {",
+  "replace": "\"left\": function (left, right) {",
+  "why": "The multi-field observer key only watches left, so a batched left/right setData no longer delivers both current values as the case asserts."
+}

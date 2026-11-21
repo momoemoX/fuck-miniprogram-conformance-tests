@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view id=\"hideable\" hidden=\"{{invisible}}\" style=\"height:12px\"/>",
+  "replace": "<view id=\"hideable\" hidden=\"{{invisible}}\" style=\"height:13px\"/>",
+  "why": "The suite page changes the hideable node's height, so the hidden/visible sizes the case asserts no longer match."
+}

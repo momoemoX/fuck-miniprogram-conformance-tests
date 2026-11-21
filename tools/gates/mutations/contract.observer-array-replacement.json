@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "this.firstItems.push(value);",
+  "replace": "this.firstItems.push(value + 1);",
+  "why": "The array observer records a shifted value, so the replacement-triggered observation the case asserts no longer matches."
+}

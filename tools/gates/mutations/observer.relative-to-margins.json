@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"io-root\" style=\"position:fixed;top:0;left:200px;width:100px;height:100px\"",
+  "replace": "id=\"io-root\" style=\"position:fixed;top:0;left:150px;width:100px;height:100px\"",
+  "why": "The reference root moves left, so the unmargined observer now intersects the near-left target and the margins-only contrast the case asserts breaks."
+}

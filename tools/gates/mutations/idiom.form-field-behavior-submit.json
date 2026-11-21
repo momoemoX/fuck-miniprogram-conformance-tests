@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-formfield/index.js",
+  "find": "options.behaviors = [\"wx://form-field\"];",
+  "replace": "options.behaviors = [];",
+  "why": "The factory no longer pushes the reserved wx://form-field behavior, so the form cannot recognize the component and the submit detail.value loses the custom field."
+}

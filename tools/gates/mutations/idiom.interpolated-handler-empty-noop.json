@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/idioms.wxml",
+  "find": "bindtap=\"{{idiomCond ? '__idiomTapB' : ''}}\"",
+  "replace": "bindtap=\"{{idiomCond ? '__idiomTapB' : '__idiomTapB'}}\"",
+  "why": "The conditional handler no longer resolves to the documented empty-string disable, so taps fire while the binding should be inert and the disabled-phase counters stop being zero."
+}

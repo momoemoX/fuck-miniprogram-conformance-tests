@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "url=\"/pages/surface/index?from=navigator-fixture\"",
+  "replace": "url=\"/pages/surface/index?from=mutated-marker\"",
+  "why": "The navigator must deliver its url query to the pushed page; mutating the marker flips the query assertion."
+}

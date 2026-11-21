@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "rows: [\n      { code: \"a\", label: \"Alpha\" },\n      { code: \"b\", label: \"Beta\" },\n      { code: \"c\", label: \"Gamma\" },\n    ],",
+  "replace": "rows: [\n      { code: \"a\", label: \"Alpha\" },\n      { code: \"b\", label: \"Beta\" },\n      { code: \"cx\", label: \"Gamma\" },\n    ],",
+  "why": "The reuse fixture changes the third row's code, breaking the documented fixture data that the appended-row observation builds on."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "recipe: { notes: [\"a\", \"b\"] },",
+  "replace": "recipe: { notes: [\"a\", \"b\", \"c\"] },",
+  "why": "The suite page fixture carries an extra note, so the data-path update the case observes leaves a different array shape than documented."
+}

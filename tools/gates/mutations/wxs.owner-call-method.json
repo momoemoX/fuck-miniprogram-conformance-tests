@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "ownerInstance.callMethod(\"onWxsStep\", {",
+  "replace": "ownerInstance.callMethod(\"onWxsStepX\", {",
+  "why": "The WXS handler calls a renamed page method, so the documented ownerInstance.callMethod bridge the case asserts never reaches the page."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "data: { draft: \"-\" },",
+  "replace": "data: { draft: \"seed\" },",
+  "why": "The reuse item starts with a non-default draft, so the fresh-draft observation the case asserts for a prepended item no longer matches."
+}

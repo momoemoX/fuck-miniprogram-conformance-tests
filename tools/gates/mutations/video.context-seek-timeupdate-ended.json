@@ -1,0 +1,6 @@
+{
+  "file": "components/media-probe/index.wxml",
+  "find": "bindtimeupdate=\"onVideoTimeUpdate\"",
+  "replace": "bindtimeupdate=\"onVideoTimeUpdateX\"",
+  "why": "The timeupdate handler binding is renamed, so the time-update stream the case asserts stays empty."
+}

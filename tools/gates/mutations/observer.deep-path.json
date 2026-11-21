@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "\"batch.**\": function (batch) {",
+  "replace": "\"batch.zzz\": function (batch) {",
+  "why": "The deep-path observer key no longer matches the batch subtree, so a batch.items[1] update no longer fires as the case asserts."
+}

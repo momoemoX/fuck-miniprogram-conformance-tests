@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<export-probe id=\"export-null\" class=\"public-export\" kind=\"null\"/>",
+  "replace": "<export-probe id=\"export-null\" kind=\"null\"/>",
+  "why": "One of the two export instances loses the public-export class, so the selectAllComponents membership the case asserts no longer matches."
+}

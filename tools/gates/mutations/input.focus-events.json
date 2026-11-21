@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "focus=\"{{focusA}}\"",
+  "replace": "focus=\"{{focusB}}\"",
+  "why": "The first input's focus attribute is bound to the wrong data field, so the attribute-driven focus moves the case asserts never deliver focus events."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/animation-fixtures.js",
+  "find": "stylePlan: { opacity: 0.3, backgroundColor: \"#ff0000\" },",
+  "replace": "stylePlan: { opacity: 0.3, backgroundColor: \"#00ff00\" },",
+  "why": "A different background colour must surface in the computed style; the recorded rgb value flips."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "model:count=\"{{modelCount}}\"",
+  "replace": "model:count=\"{{modelCountX}}\"",
+  "why": "The suite page binds the numeric model to an unknown field, so the number round-trip the case asserts never reaches the parent."
+}

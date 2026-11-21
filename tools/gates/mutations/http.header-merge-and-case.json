@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/http-fixtures.js",
+  "find": "customHeaders: { \"X-Suite-Test\": \"violet\", \"x-suite-lower\": \"plum\" },",
+  "replace": "customHeaders: { \"X-Suite-Test\": \"orchid\", \"x-suite-lower\": \"plum\" },",
+  "why": "The fixture must deliver the header value the case asserts; changing it flips the echoed value."
+}

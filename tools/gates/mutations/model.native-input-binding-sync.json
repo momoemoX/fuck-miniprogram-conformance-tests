@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<input id=\"model-native-input\" model:value=\"{{modelInput}}\"/>",
+  "replace": "<input id=\"model-native-input\" model:value=\"{{modelInputX}}\"/>",
+  "why": "The suite page binds the native input to an unknown field, so the documented native input two-way binding the case asserts no longer matches."
+}

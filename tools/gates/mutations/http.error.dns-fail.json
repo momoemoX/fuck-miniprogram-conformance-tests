@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "dnsFailUrl: \"http://nonexistent.suite-host.local/\"",
+  "replace": "dnsFailUrl: \"http://127.0.0.1:8123/plain\"",
+  "why": "Pointing the DNS-failure case at the reachable fixture server makes the request succeed instead of failing name resolution, so success fires and the case no longer observes the documented fail/complete sequence with the measured DNS-error errMsg."
+}

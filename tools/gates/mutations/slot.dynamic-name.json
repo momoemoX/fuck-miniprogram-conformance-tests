@@ -1,0 +1,6 @@
+{
+  "file": "components/panel/index.wxss",
+  "find": ".trailing { width: 90px; }",
+  "replace": ".trailing { width: 91px; }",
+  "why": "The trailing slot width changes, so the dynamically retargeted slot size the case asserts no longer matches."
+}

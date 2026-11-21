@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/index.wxml",
+  "find": "prop=\"{{step}}\"",
+  "replace": "prop=\"{{stepX}}\"",
+  "why": "The responder fixture binds the observed property to an unknown field, so the initial and updated change:prop values the case asserts no longer match."
+}

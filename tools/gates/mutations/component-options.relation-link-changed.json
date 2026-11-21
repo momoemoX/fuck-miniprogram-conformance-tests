@@ -1,0 +1,6 @@
+{
+  "file": "components/tree-rel/root.js",
+  "find": "linkChanged(target) {",
+  "replace": "linkChangedSkipped(target) {",
+  "why": "The relation no longer installs a linkChanged callback, so the reorder-triggered event the case asserts never fires."
+}

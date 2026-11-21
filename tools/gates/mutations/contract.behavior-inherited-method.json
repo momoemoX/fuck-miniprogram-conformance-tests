@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/base.js",
+  "find": "return \"available\";",
+  "replace": "return \"missing\";",
+  "why": "The base behavior method returns a different value, so the inherited method result the case asserts no longer matches."
+}

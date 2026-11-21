@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": "height: 12px; opacity: 1;",
+  "replace": "height: 12px; opacity: 0.9;",
+  "why": "The keyframe target's base opacity changes, so the opacity preserved by the partial clear no longer resets to the documented base value."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "others: [\n      { code: \"a\", label: \"Other Alpha\" },",
+  "replace": "others: [\n      { code: \"ax\", label: \"Other Alpha\" },",
+  "why": "The reuse fixture changes the second list's first code, so the case's other-a selector finds nothing and the key-scope isolation cannot be observed."
+}

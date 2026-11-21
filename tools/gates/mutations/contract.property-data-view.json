@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "count: Number,",
+  "replace": "count: String,",
+  "why": "The count property no longer coerces numbers, so the setData-written data value the case asserts no longer matches."
+}

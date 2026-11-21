@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bindscrolltolower=\"onNodeScrollLower\"",
+  "replace": "bindscrolltolower=\"onNodeScrollUpper\"",
+  "why": "The lower-threshold handler binding is swapped, so the lower edge event is never recorded and the boundary sequence the case asserts never completes."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/transit/index.js",
+  "find": "if (journey) journey.depart(this.leg);",
+  "replace": "if (journey) journey.arrive(this.leg);",
+  "why": "The transit fixture page reports arrive instead of depart when it unloads, so the case's arrive/depart trace for redirectTo replacing the stack top no longer matches."
+}

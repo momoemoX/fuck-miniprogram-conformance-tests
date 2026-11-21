@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "flavor=\"{{seasoning}}\"",
+  "replace": "flavor=\"saltyX\"",
+  "why": "The parent flavor binding is replaced by a literal, so parent data updates no longer flow into the child property as the case asserts."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bind:payload=\"savePayload\"",
+  "replace": "bind:payload=\"savePayload2\"",
+  "why": "The payload listener binds an unknown handler, so the event detail the case asserts is no longer captured."
+}

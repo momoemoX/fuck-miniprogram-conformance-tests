@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "kind=\"keyed\"",
+  "replace": "kind=\"keyed-x\"",
+  "why": "The reuse fixture retags its keyed items, so the detach observations the case filters by kind stay empty and the key-change replacement is no longer observable."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "capture-bind:ping=\"advCapBindOuter\"",
+  "replace": "capture-catch:ping=\"advCapBindOuter\"",
+  "why": "The outer capture listener becomes capture-catch, so the capture and bubble phases are stopped after the first entry and the documented order no longer appears."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "value: { label: \"seed\" }",
+  "replace": "value: { label: \"seeded\" }",
+  "why": "The options default carries a different label, so the second instance's untouched default the case asserts no longer matches."
+}

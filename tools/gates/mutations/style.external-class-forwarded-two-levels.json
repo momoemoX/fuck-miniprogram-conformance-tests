@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".ext-pass-width { display: block; width: 41px; height: 2px; }",
+  "replace": ".ext-pass-width { display: block; width: 42px; height: 2px; }",
+  "why": "The forwarded external class width changes, so the two-level forwarded width the case asserts no longer matches."
+}

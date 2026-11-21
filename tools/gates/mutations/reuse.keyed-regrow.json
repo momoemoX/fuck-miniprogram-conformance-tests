@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "wx:for=\"{{others}}\" wx:key=\"code\" class=\"other\"",
+  "replace": "wx:for=\"{{others}}\" class=\"other\"",
+  "why": "The reuse fixture drops the key from its second list, changing the fixture's keyed-reuse configuration that the regrow observation builds on."
+}

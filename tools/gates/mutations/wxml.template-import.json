@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/row.wxml",
+  "find": "data-value=\"{{caption}}\"",
+  "replace": "data-value=\"{{captionx}}\"",
+  "why": "The imported template no longer renders its caption argument, so the documented template import data passing the case asserts no longer matches."
+}

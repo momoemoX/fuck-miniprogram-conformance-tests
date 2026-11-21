@@ -1,0 +1,6 @@
+{
+  "file": "components/formatters/field.js",
+  "find": "selectOwnerComponent() === this;",
+  "replace": "selectOwnerComponent() !== this;",
+  "why": "The probe method inverts its ownership comparison, so the generic formatter ownership the case asserts no longer holds."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".swatch { width: 35px; height: 14px; }",
+  "replace": ".swatch { width: 36px; height: 14px; }",
+  "why": "The class rule's declared width changes, so the rendered box size the case asserts no longer matches."
+}

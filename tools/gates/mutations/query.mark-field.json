@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "mark:zone=\"query\"",
+  "replace": "mark:zone=\"query2\"",
+  "why": "The ancestor mark value changes, so the merged mark the fields request returns no longer matches."
+}

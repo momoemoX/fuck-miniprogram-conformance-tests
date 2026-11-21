@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".wide-external {width:43px;height:1px;}",
+  "replace": ".wide-external {width:44px;height:1px;}",
+  "why": "The wide external page class width changes, so the external-class-driven width the case asserts no longer matches."
+}

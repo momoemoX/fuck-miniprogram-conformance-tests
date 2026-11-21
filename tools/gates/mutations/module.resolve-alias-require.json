@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "\"@fixtures/*\": \"/fixtures/*\"",
+  "replace": "\"@fixtures/*\": \"/fixtures/none/*\"",
+  "why": "app.json's resolveAlias mapping now points at a nonexistent directory, so the alias-based require the case exercises fails to resolve to the same module as the relative require."
+}

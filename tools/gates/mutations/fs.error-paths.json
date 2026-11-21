@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "fsMissingPath: \"suite-nonexistent.txt\",",
+  "replace": "fsMissingPath: \"suite-fs-file.txt\",",
+  "why": "Pointing the missing-file probes at an existing file turns the documented rejections into resolutions, flipping the recorded outcome shapes."
+}

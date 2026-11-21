@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "list: { type: Array, value: [4] },",
+  "replace": "list: { type: Array, value: [4, 9] },",
+  "why": "The list default carries an extra entry, so the per-instance default the case asserts no longer matches."
+}

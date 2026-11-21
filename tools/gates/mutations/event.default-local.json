@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<test-probe id=\"bubbling\" bind:payload=\"savePayload\" bind:notice=\"source\" />",
+  "replace": "<test-probe id=\"bubbling\" bind:payload=\"savePayload\" />",
+  "why": "The source node loses its notice listener, so the local event handler the case asserts no longer fires."
+}

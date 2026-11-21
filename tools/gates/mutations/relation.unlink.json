@@ -1,0 +1,6 @@
+{
+  "file": "components/family/parent.js",
+  "find": "this.removedNames.push(child.properties.name);",
+  "replace": "this.removedNames.push('gone');",
+  "why": "The unlinked callback records a constant name, so the unlink trace the case asserts no longer matches."
+}

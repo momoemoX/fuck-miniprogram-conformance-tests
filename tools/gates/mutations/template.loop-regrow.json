@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "wx:for-index=\"position\"",
+  "replace": "wx:for-index=\"positionX\"",
+  "why": "The template probe renames the loop index variable, so the regrown list rendering the case asserts no longer matches."
+}

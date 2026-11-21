@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "percent=\"{{control.progress}}\"",
+  "replace": "percent=\"16\"",
+  "why": "The progress percent attribute becomes a literal, so the bound property no longer follows page data."
+}

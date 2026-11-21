@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-vendor/vendor.js",
+  "find": "state.bumps += 1;",
+  "replace": "state.bumps = 1;",
+  "why": "The chunk counter stops accumulating, so the attach-time bumps the two consumers write into the shared state no longer add up and the single-instance identity readout diverges."
+}

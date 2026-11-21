@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "mark:shared=\"host\"",
+  "replace": "mark:shared=\"host2\"",
+  "why": "The host mark changes its shared value, so the merged mark overriding the outer tree's shared value no longer matches."
+}

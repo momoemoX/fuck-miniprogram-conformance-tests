@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "positions: [\n      { code: \"a\", label: \"Alpha\" },\n      { code: \"b\", label: \"Beta\" },\n      { code: \"c\", label: \"Gamma\" },\n    ],",
+  "replace": "positions: [\n      { code: \"a\", label: \"Alpha\" },\n      { code: \"b\", label: \"Beta\" },\n      { code: \"cx\", label: \"Gamma\" },\n    ],",
+  "why": "The reuse fixture changes the third positional row's code, so the detached code list the truncate case asserts no longer matches."
+}

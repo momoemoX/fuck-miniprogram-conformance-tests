@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "current=\"{{driverSwiperCurrent}}\"",
+  "replace": "current=\"{{0}}\"",
+  "why": "Hard-coding current disconnects the controlled attribute, so the setData-driven item switch the case asserts never happens."
+}

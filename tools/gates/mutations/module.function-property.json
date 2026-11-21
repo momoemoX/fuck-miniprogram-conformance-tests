@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/function.js",
+  "find": "combine.kind = \"callable\";",
+  "replace": "combine.kind = \"mutated\";",
+  "why": "The fixture function module loses the kind property value the case asserts, so exported-function property preservation is broken."
+}

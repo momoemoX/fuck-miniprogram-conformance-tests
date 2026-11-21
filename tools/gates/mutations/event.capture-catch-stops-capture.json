@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "capture-catch:ping=\"evtCapCatchOuter\"",
+  "replace": "capture-bind:ping=\"evtCapCatchOuter\"",
+  "why": "The outer capture-catch becomes capture-bind, so the capture phase is no longer stopped and extra entries appear in the captured trace the case asserts."
+}

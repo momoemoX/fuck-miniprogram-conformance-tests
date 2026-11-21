@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "wxPageNotFoundEvents.push(normalizeNotFound(res));",
+  "replace": "wxPageNotFoundEvents.push(normalizeNotFound(res));\n    const appNow = typeof getApp === \"function\" ? getApp() : null;\n    if (appNow && appNow.pageNotFoundEvents) appNow.pageNotFoundEvents.push(normalizeNotFound(res));",
+  "why": "The fixture's wx-level onPageNotFound listener now mirrors events into the App-level array, so the case catches any runtime that fires either not-found hook on a failed navigateTo."
+}

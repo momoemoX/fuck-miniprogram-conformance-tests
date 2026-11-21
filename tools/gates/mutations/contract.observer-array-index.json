@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "\"rows[0]\": function (value) {",
+  "replace": "\"rows[1]\": function (value) {",
+  "why": "The array index observer watches rows[1] instead of rows[0], so a rows[0] path update no longer fires as the case asserts."
+}

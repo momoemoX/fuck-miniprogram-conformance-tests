@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<wxs module=\"pageCounter\" src=\"../../fixtures/counter.wxs\"/>",
+  "replace": "<wxs module=\"pageCounterX\" src=\"../../fixtures/counter.wxs\"/>",
+  "why": "The suite page renames its page-level counter module, so the page-level WXS state the case observes no longer resolves."
+}

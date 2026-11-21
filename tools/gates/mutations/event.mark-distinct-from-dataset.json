@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-ds=\"host-ds\"",
+  "replace": "data-ds=\"host-ds2\"",
+  "why": "The host dataset value changes, so the dataset/mark distinction the case asserts no longer matches."
+}

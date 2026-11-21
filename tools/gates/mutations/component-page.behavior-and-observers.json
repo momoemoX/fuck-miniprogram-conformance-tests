@@ -1,0 +1,6 @@
+{
+  "file": "pages/comp-page/page-behavior.js",
+  "find": "fromBehavior: \"beh-data\",",
+  "replace": "fromBehavior: \"mutated-data\",",
+  "why": "The behavior attached to the Component()-page fixture changes its data field, so the case's assertion that behavior data and methods reach the page no longer matches."
+}

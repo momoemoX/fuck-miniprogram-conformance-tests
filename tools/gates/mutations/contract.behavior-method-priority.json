@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "return \"own\";",
+  "replace": "return \"self\";",
+  "why": "The component's own label method returns a different value, so the documented own-over-behavior method priority result no longer matches."
+}

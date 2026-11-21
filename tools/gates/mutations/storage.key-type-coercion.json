@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "numericKey: 42,",
+  "replace": "numericKey: \"42\",",
+  "why": "Storing under the documented string key makes the data readable via the string lookup, flipping the measured empty readback."
+}

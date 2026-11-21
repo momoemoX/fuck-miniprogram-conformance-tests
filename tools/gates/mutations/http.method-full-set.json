@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/http-fixtures.js",
+  "find": "echoMethods: [\"PUT\", \"DELETE\", \"OPTIONS\", \"HEAD\"],",
+  "replace": "echoMethods: [\"PATCH\", \"DELETE\", \"OPTIONS\", \"HEAD\"],",
+  "why": "The /echo fixture reflects the received method; PATCH cannot report the documented PUT that the case asserts."
+}

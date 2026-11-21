@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "this.bootTrace.push(\"show\");",
+  "replace": "this.bootTrace.push(\"shown\");",
+  "why": "App.onShow records a different boot marker, so the documented launch/show/page.load order trace never matches."
+}

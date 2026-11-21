@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-number=\"{{2 + 2}}\"",
+  "replace": "data-number=\"{{2 + 3}}\"",
+  "why": "The suite page changes the interpolated number, so the number/type interpolation the case asserts no longer matches."
+}

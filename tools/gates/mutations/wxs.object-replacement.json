@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{format.describe(sample)}}\"",
+  "replace": "data-value=\"{{format.describe(sampleX)}}\"",
+  "why": "The template probe passes an unknown object to the WXS describe call, so the object replacement the case writes is no longer observable."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "kind=\"keyed\" code=\"{{item.code}}\"",
+  "replace": "kind=\"keyed\" code=\"{{item.label}}\"",
+  "why": "The reuse fixture binds the label into the code property, so the documented initial keyed order the case asserts no longer matches."
+}

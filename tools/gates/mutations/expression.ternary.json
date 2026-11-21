@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{flag ? 'yes' : 'no'}}\"",
+  "replace": "data-value=\"{{flag ? 'no' : 'yes'}}\"",
+  "why": "The template probe swaps the ternary branches, so the documented ternary expression the case asserts no longer matches."
+}

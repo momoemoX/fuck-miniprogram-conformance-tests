@@ -1,0 +1,6 @@
+{
+  "file": "pack/async-mod.js",
+  "find": "return n * 3;",
+  "replace": "return n * 4;",
+  "why": "The async subpackage module changes its calculation, so the case's assertion on the resolved module's behaviour (calc(7) === 21) no longer matches."
+}

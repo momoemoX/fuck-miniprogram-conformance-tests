@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": "position=\"{{containerPosition}}\"",
+  "replace": "position=\"bottom\"",
+  "why": "The container position becomes a literal, so the top position no longer takes effect and the top-vs-bottom geometry the case asserts breaks."
+}

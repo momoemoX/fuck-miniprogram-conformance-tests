@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "onLoad(options) {",
+  "replace": "onLoad(options) {\n    if (options.name === \"beta\") this.data.counter = 99;",
+  "why": "The navigation fixture page seeds beta pages with stale counter state at load, contradicting the documented behaviour that reopening a page creates a fresh instance with default data."
+}

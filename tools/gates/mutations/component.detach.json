@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "this.visits.push(\"detached\");",
+  "replace": "this.visits.push(\"gone\");",
+  "why": "The detached lifetime records a different marker, so the detach trace the case asserts no longer matches."
+}

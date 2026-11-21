@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/constructor.js",
+  "find": "this.value = 0;",
+  "replace": "this.value = 10;",
+  "why": "The fixture constructor starts its counter at 10, so the documented per-instance state sequence [1,2,1] the case asserts never matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "data: { blend: { left: 2 }, list: [\"left\"] },",
+  "replace": "data: { blend: { left: 9 }, list: [\"left\"] },",
+  "why": "The left behavior contributes a different blend value, so the diamond data merge result the case asserts no longer matches."
+}

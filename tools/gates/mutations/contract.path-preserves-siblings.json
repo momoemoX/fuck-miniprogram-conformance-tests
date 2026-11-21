@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "object: { x: 1, y: 2 },",
+  "replace": "object: { x: 1, y: 5 },",
+  "why": "The contract probe starts with a different y value, so the sibling preservation of a path update the case asserts no longer matches."
+}

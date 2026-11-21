@@ -1,0 +1,6 @@
+{
+  "file": "components/event-boundary/index.wxml",
+  "find": "<view bind:probe=\"inside\">",
+  "replace": "<view bind:probe=\"inside2\">",
+  "why": "The inner view binds an unknown handler, so the bubbling event no longer records the inside entry the case asserts."
+}

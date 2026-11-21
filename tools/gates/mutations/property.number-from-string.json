@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "quantity: Number,",
+  "replace": "quantity: String,",
+  "why": "The quantity property no longer coerces a string to Number, so the coercion result and type the case asserts no longer match."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "connRefusedUrl: \"http://127.0.0.1:9/\"",
+  "replace": "connRefusedUrl: \"http://127.0.0.1:8123/plain\"",
+  "why": "Pointing the connection-refused case at the listening fixture server makes the request succeed instead of being refused, so success fires and the measured refused errMsg is never delivered."
+}

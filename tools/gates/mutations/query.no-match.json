@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view id=\"measure\"",
+  "replace": "<view id=\"measure\" class=\"absent\"",
+  "why": "A node now carries the supposedly absent class, so the no-match query the case asserts returns a non-empty list."
+}

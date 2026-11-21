@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "value=\"{{control.slider}}\"",
+  "replace": "value=\"21\"",
+  "why": "The slider's value attribute becomes a literal, so the second bound value the case asserts no longer reaches the control."
+}

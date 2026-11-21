@@ -1,0 +1,6 @@
+{
+  "file": "components/media-probe/index.wxml",
+  "find": "src=\"{{videoSrc}}\"",
+  "replace": "src=\"{{videoSrc}}x\"",
+  "why": "The probe video's src binding appends a suffix, so the source no longer loads and the play/pause event stream the case asserts never starts."
+}

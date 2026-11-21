@@ -1,0 +1,6 @@
+{
+  "file": "components/panel/index.wxss",
+  "find": ".leading { width: 60px; }",
+  "replace": ".leading { width: 61px; }",
+  "why": "The leading slot width changes, so the projected slot size the case asserts no longer matches."
+}

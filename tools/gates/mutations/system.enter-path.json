@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "    \"pages/surface/index\",\n    \"pages/input/index\",",
+  "replace": "    \"pages/input/index\",\n    \"pages/surface/index\",",
+  "why": "Reordering the app.json page list perturbs the documented entry-candidate order that wx.getEnterOptionsSync().path is derived from; the case pins the reported path to pages/suite/index and must fail whenever the entry is mutated."
+}

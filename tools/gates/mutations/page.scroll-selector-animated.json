@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/ui-fixtures.js",
+  "find": "scrollToAnimated: { scrollTop: 900, duration: 300 },",
+  "replace": "scrollToAnimated: { scrollTop: 900, duration: 0 },",
+  "why": "duration 0 must scroll instantly, so the animated scroll no longer produces intermediate onPageScroll positions."
+}

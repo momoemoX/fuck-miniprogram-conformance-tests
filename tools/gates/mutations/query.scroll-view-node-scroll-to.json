@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"height:60px;width:120px\"",
+  "replace": "style=\"height:200px;width:120px\"",
+  "why": "The scroll viewport grows almost as tall as its content, so scrollTo(top: 60) can no longer reach the scrollTop the case waits for."
+}

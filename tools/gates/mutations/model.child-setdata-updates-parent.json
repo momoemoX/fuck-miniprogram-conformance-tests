@@ -1,0 +1,6 @@
+{
+  "file": "components/model-probe/index.js",
+  "find": "return new Promise((resolve) => this.setData({ value: next }, resolve));",
+  "replace": "return new Promise((resolve) => this.setData({ valueX: next }, resolve));",
+  "why": "The model probe writes an undeclared data key instead of the model-bound property, so the child-to-parent write-back the case asserts never happens."
+}

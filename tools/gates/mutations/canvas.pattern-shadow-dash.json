@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "canvasFill: \"#204080\",",
+  "replace": "canvasFill: \"#802040\",",
+  "why": "The pattern tile and shadow colour feed the fill the case reads back through getImageData; a different colour flips the measured pixel channels."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{!flag}}\"",
+  "replace": "data-value=\"{{!!flag}}\"",
+  "why": "The template probe doubles the negation, so the documented boolean negation the case asserts no longer matches."
+}

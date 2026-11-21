@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "wx:for-item=\"entry\"",
+  "replace": "wx:for-item=\"entryX\"",
+  "why": "The template probe renames the loop item variable, so the item-path rendering the case updates and reads no longer matches."
+}

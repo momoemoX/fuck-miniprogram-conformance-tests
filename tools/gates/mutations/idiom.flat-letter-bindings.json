@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-flat/index.wxml",
+  "find": "<view id=\"idiom-flat-text\" data-value=\"{{a}}\"/>",
+  "replace": "<view id=\"idiom-flat-text\" data-value=\"{{z}}\"/>",
+  "why": "The single-letter binding {{a}} no longer resolves ({{z}} is absent from the flat render payload the case sets), so the rendered dataset drifts from the compact single-letter data the compiled-framework shape depends on."
+}

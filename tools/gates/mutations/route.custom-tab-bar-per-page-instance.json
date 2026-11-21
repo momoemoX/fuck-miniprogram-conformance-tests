@@ -1,0 +1,6 @@
+{
+  "file": "custom-tab-bar/index.js",
+  "find": "setMark(mark) {\n      this.setData({ mark });\n    },",
+  "replace": "setMark(mark) {\n      this.setData({ mark: \"mutated\" });\n    },",
+  "why": "The custom tabBar fixture no longer stores the mark the case writes, so the assertions that each tab page owns its own tabBar instance and that state survives switching no longer match."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "rows: [\n      { code: \"a\", label: \"Alpha\" },",
+  "replace": "rows: [\n      { code: \"a\", label: \"Alpha0\" },",
+  "why": "The reuse fixture perturbs the first keyed row's label, the fixture data that the same-key replacement observation builds on."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/event-boundary/index.js",
+  "find": "this.triggerEvent(\"probe\", detail, options);",
+  "replace": "this.triggerEvent(\"probe\", detail, Object.assign({}, options, { bubbles: false }));",
+  "why": "fire strips the bubbles option, so the direct bubbling event no longer reaches the ancestor and the trace the case asserts loses its second entry."
+}

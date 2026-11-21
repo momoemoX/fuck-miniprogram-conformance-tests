@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "free: null,",
+  "replace": "",
+  "why": "The free property declaration is removed, so an object assignment never reaches data and the untyped-property acceptance the case asserts no longer holds."
+}

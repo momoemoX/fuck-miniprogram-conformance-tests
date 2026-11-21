@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "(this.appErrors = this.appErrors || []).push(",
+  "replace": "(this.appErrorsX = this.appErrorsX || []).push(",
+  "why": "App.onError no longer records into appErrors, so the case's assertion that App.onError receives component errors loses its observation channel."
+}

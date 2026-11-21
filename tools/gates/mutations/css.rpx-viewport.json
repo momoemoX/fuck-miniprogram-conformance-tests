@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "style=\"width:375rpx;height:1px\"",
+  "replace": "style=\"width:200rpx;height:1px\"",
+  "why": "The ruler uses a different rpx width, so the rpx-to-viewport scaling the case asserts no longer equals half the window width."
+}

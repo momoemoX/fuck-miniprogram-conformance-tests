@@ -1,0 +1,6 @@
+{
+  "file": "workers/calculator.js",
+  "find": "input.label]);",
+  "replace": "input.label + \"!\"]);",
+  "why": "The worker echoes a mutated label, so the pre-termination response the case asserts no longer matches."
+}

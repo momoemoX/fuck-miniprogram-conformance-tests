@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "wx:for=\"{{others}}\"",
+  "replace": "wx:for=\"{{othersX}}\"",
+  "why": "The reuse fixture no longer binds the second list's data, so the moved item the case writes never renders there and the move observation cannot be made."
+}

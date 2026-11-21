@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/shared.js",
+  "find": "exports.read = () => current;",
+  "replace": "exports.read = () => current + 1;",
+  "why": "The shared fixture module's reader is off by one, so the case's assertion that a write through one require path is visible through another no longer matches."
+}

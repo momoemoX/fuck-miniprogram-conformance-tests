@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "downloadPath: \"/bytes\",",
+  "replace": "downloadPath: \"/missing\",",
+  "why": "saveFile consumes a downloadFile temp path; pointing the download at a missing endpoint fails it, flipping the savedToPath outcome from a string to an error."
+}

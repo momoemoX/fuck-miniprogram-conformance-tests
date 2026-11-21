@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "this.launchPages = getCurrentPages().length;",
+  "replace": "this.launchPages = getCurrentPages().length + 1;",
+  "why": "The fixture records a non-empty page stack at App.onLaunch, contradicting the documented guarantee that no page exists when the app launches."
+}

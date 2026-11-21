@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.wxml",
+  "find": "data-sparse-len=\"{{inspect.arrLen(sparse)}}\"",
+  "replace": "data-sparse-len=\"{{inspect.arrLen(sparse) - 1}}\"",
+  "why": "The serial probe renders a shortened sparse length, so the documented sparse-array slot serialization the case asserts no longer matches."
+}

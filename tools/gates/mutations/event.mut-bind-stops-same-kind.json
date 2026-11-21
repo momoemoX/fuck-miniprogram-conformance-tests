@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "mut-bind:ping=\"advMutMid\"",
+  "replace": "",
+  "why": "The mid mut-bind listener is removed, so the same-kind exclusion no longer stops anything and the outer mut-bind records an entry the case asserts must not appear."
+}

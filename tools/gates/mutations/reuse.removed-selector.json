@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "id=\"other-{{item.code}}\"",
+  "replace": "id=\"keyed-{{item.code}}\"",
+  "why": "The reuse fixture gives its second list the same ids as the keyed list, so removing a row no longer empties the id selector and the case correctly reports the collision."
+}

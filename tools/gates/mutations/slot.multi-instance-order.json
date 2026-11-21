@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "slot=\"lead\" class=\"multi-slot-item\"",
+  "replace": "slot=\"lead\" class=\"multi-slot-item-x\"",
+  "why": "The projected items' class changes, so the selectAll projection query the case asserts no longer matches the rendered nodes."
+}

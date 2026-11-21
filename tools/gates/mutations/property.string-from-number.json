@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "text: String,",
+  "replace": "text: Number,",
+  "why": "The text property no longer coerces a number to String, so the coercion result and type the case asserts no longer match."
+}

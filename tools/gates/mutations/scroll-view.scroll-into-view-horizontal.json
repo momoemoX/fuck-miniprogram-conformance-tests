@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"sx-target\" style=\"display:inline-block;width:120px;height:20px\"",
+  "replace": "id=\"sx-target\" style=\"display:inline-block;width:20px;height:20px\"",
+  "why": "The into-view target shrinks to the scroll origin, so no horizontal scrolling is needed and the scrollLeft the case waits for never reaches the threshold."
+}

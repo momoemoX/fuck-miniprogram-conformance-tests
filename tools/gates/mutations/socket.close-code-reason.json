@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "socketCloseCode: 1000",
+  "replace": "socketCloseCode: 1001",
+  "why": "1001 is outside the documented close-code range (1000 or 3000-4999): either the close request is rejected and no natural close event is observed ([null, null, false]), or the peer echoes the different code so onClose reports 1001 instead of the asserted 1000."
+}

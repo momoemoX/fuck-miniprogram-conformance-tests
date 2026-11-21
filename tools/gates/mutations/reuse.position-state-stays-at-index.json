@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "this.initialCode = this.properties.code;",
+  "replace": "this.initialCode = \"mutated\";",
+  "why": "The reuse item records a mutated initial code, so the state-stays-at-index observation the case asserts no longer matches."
+}

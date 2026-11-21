@@ -1,0 +1,6 @@
+{
+  "file": "pack/stop/index.js",
+  "find": "this.probe.events.push(\"load:\" + query.color);",
+  "replace": "this.probe.events.push(\"loaded:\" + query.color);",
+  "why": "The subpackage fixture page records a different load event name, so the documented subpackage page lifecycle trace the case asserts no longer matches."
+}

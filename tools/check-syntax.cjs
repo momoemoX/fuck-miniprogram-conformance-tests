@@ -8,7 +8,9 @@ const files = [];
 
 function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    // .scratch holds untracked working artifacts (e.g. the  usage corpus clones);
+    // only the repository's own JavaScript is subject to the syntax gate.
+    if (entry.name === ".git" || entry.name === "node_modules" || entry.name === ".scratch") continue;
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
     else if (/\.(c|m)?js$/.test(entry.name)) files.push(full);

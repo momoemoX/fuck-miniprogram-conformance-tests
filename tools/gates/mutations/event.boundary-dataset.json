@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-kind=\"shell-kind\"",
+  "replace": "data-kind=\"shell-kind2\"",
+  "why": "The host node dataset kind changes, so the target/currentTarget dataset values the case asserts no longer match."
+}

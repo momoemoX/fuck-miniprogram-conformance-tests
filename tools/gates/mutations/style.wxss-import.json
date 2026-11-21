@@ -1,0 +1,6 @@
+{
+  "file": "components/import-probe/base.wxss",
+  "find": "width: 51px;",
+  "replace": "width: 52px;",
+  "why": "The imported base rule width changes, so the @import-driven width the case asserts no longer matches."
+}

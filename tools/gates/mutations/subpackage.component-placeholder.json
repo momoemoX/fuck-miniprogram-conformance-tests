@@ -1,0 +1,6 @@
+{
+  "file": "pack/async-widget/index.wxml",
+  "find": "data-value=\"pack-widget-ready\"",
+  "replace": "data-value=\"mutated-widget\"",
+  "why": "The async subpackage widget fixture no longer exposes the expected dataset value on its node, so the case's observation of the placeholder-swapped component content breaks."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/media-probe/index.wxml",
+  "find": "src=\"{{imageSrc}}\"",
+  "replace": "src=\"{{imageSrc}}x\"",
+  "why": "The probe image's src binding appends a suffix, so the buffer URL no longer resolves and the load event the case waits for never arrives."
+}

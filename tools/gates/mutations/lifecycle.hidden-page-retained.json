@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "  onHide() {\n    this.record(\"hide\");\n  },",
+  "replace": "  onHide() {\n    this.record(\"hide\");\n    this.setData({ counter: 0 });\n  },",
+  "why": "The navigation fixture page now clears its data whenever it hides, contradicting the documented behaviour that hidden pages retain their instance state."
+}

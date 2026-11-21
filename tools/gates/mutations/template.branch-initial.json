@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"zero\"",
+  "replace": "data-value=\"zerox\"",
+  "why": "The template probe changes the first wx:if branch content, so the documented initial branch the case asserts no longer matches."
+}

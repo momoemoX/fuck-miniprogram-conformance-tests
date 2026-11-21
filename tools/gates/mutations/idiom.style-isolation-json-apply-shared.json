@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-jsonstyle/index.json",
+  "find": "\"styleIsolation\": \"apply-shared\"",
+  "replace": "\"styleIsolation\": \"isolated\"",
+  "why": "The json-declared apply-shared isolation is downgraded to isolated, so the page rule .small-external stops reaching the probe node and the applied width/height readout loses the page-sourced values."
+}

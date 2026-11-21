@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/templates.wxml",
+  "find": "data-value=\"{{title + '/' + count}}\"",
+  "replace": "data-value=\"{{title + 'x' + count}}\"",
+  "why": "The badge template changes its argument interpolation, so the documented template argument scope the case asserts no longer matches."
+}

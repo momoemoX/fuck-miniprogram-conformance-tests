@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/folder/index.js",
+  "find": "module.exports = { location: \"directory-index\" };",
+  "replace": "module.exports = { location: \"mutated-index\" };",
+  "why": "The directory-index fixture module changes its exported value, so the case's assertion that an explicit folder/index.js require resolves to it no longer matches."
+}

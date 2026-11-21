@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "\"custom\": true",
+  "replace": "\"custom\": false",
+  "why": "Disabling the custom tabBar in app.json restores the native tabBar, so the documented failure of setTabBarBadge/removeTabBarBadge with a custom tabBar no longer happens and the case's fail errMsgs disappear."
+}

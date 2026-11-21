@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"height:30px;width:120px;white-space:nowrap\"",
+  "replace": "style=\"height:30px;width:240px;white-space:nowrap\"",
+  "why": "The horizontal scroll viewport becomes as wide as its content, so scrollTo can no longer reach the scrollLeft the case waits for."
+}

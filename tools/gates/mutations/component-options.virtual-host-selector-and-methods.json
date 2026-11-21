@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/virtual-host.js",
+  "find": "return \"virtual-host-instance\";",
+  "replace": "return \"renamed-instance\";",
+  "why": "The virtual host method returns a different value, so the instance identity the case asserts no longer matches."
+}

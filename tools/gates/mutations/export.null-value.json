@@ -1,0 +1,6 @@
+{
+  "file": "components/export-probe/index.js",
+  "find": "return null;",
+  "replace": "return { nullified: 1 };",
+  "why": "The null-kind export no longer returns null, so the selectComponent result the case asserts no longer matches."
+}

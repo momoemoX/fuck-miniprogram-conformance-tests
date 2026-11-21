@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"outer-boundary\"",
+  "replace": "id=\"outer-boundary-x\"",
+  "why": "The ancestor node id changes, so the currentTarget ids the case asserts no longer match."
+}

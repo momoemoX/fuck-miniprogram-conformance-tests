@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.js",
+  "find": "topField: \"before\",",
+  "replace": "topField: \"seeded\",",
+  "why": "The serial probe starts with a different top-level value, so the documented dropped-undefined-leaves-previous-view-value behaviour the case asserts no longer matches."
+}

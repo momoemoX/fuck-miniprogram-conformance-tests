@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "matrix: [{ x: 1, tag: \"x\" }, { x: 2 }],",
+  "replace": "matrix: [{ x: 1, tag: \"y\" }, { x: 2 }],",
+  "why": "The suite page changes a sibling field, so the sibling preservation of path updates the case asserts no longer matches."
+}

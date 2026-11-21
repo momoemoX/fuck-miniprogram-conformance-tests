@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "focus=\"{{inputFocus}}\"",
+  "replace": "focus=\"{{false}}\"",
+  "why": "getSelectedTextRange is documented to require a focused input; hard-disabling the focus attribute means the documented contract cannot be observed and the case must fail."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{optional.missing.deep || 'fallback'}}\"",
+  "replace": "data-value=\"{{optional.missing.deep || 'fallbackx'}}\"",
+  "why": "The template probe changes the fallback value, so the documented absent-path fallback the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/move-probe/index.js",
+  "find": "this.trace(\"moved\");",
+  "replace": "this.trace(\"shifted\");",
+  "why": "The moved lifetime records a different phase marker, so the reorder trace the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "created() {\n      this.transitions = [];\n    },",
+  "replace": "created() {\n      this.transitions = [];\n      this.transitions.push({ phase: \"detached\", kind: \"keyed\", code: \"b\" });\n    },",
+  "why": "The reuse fixture seeds a spurious detach record, so the exactly-once detach count the case asserts no longer matches."
+}

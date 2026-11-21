@@ -1,0 +1,6 @@
+{
+  "file": "workers/calculator.js",
+  "find": "input.numbers.reduce((sum, value) => sum + value, 0)",
+  "replace": "input.numbers.reduce((sum, value) => sum + value + 1, 0)",
+  "why": "The worker sums with an off-by-one, so the roundtrip result the case asserts no longer matches."
+}

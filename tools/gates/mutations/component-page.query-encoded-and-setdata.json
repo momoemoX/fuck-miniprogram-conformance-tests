@@ -1,0 +1,6 @@
+{
+  "file": "pages/comp-page/index.wxml",
+  "find": "data-code=\"{{code}}\"",
+  "replace": "data-code=\"static-code\"",
+  "why": "The Component()-page fixture no longer binds its code property into the node dataset, so setData updates to the property are no longer observable by the case."
+}

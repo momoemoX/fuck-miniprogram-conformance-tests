@@ -1,0 +1,6 @@
+{
+  "file": "components/pure-state/index.js",
+  "find": "options: { pureDataPattern: /^_/ },",
+  "replace": "options: {},",
+  "why": "Without pureDataPattern the underscore field becomes a rendered field, so the rendered dataset now exposes it and the exclusion the case asserts no longer holds."
+}

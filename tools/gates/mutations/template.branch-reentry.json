@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "wx:elif=\"{{phase === 1}}\"",
+  "replace": "wx:elif=\"{{phase === 11}}\"",
+  "why": "The template probe breaks the elif condition, so the branch re-entry sequence the case asserts no longer matches."
+}

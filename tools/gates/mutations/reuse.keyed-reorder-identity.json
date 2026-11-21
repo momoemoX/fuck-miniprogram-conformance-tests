@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "wx:for=\"{{rows}}\" wx:key=\"code\" class=\"keyed\"",
+  "replace": "wx:for=\"{{rows}}\" class=\"keyed\"",
+  "why": "The reuse fixture drops the wx:key from its keyed list, so instances follow positions and the documented keyed identity across reorder no longer holds."
+}

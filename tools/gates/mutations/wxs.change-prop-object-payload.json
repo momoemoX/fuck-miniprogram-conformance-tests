@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/index.wxml",
+  "find": "change:payload=\"{{handler.onPayload}}\"",
+  "replace": "change:payload=\"{{handler.onPayloadX}}\"",
+  "why": "The responder fixture binds the payload observer to a missing handler, so the object payload change the case asserts is never reported."
+}

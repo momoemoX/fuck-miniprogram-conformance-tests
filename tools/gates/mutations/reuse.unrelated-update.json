@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "wx:for=\"{{rows}}\"",
+  "replace": "wx:for=\"{{caption === 'initial' ? rows : []}}\"",
+  "why": "The reuse fixture binds its keyed list to a caption-dependent expression, so the unrelated caption update now empties the list and the case correctly reports the instance churn."
+}

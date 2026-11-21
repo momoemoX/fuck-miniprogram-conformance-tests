@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-comp/index.wxml",
+  "find": "<idiom-comp wx:if=\"{{depth > 0}}\" class=\"idiom-comp-nested\" depth=\"{{depth - 1}}\"/>",
+  "replace": "<idiom-comp wx:if=\"{{depth > 99}}\" class=\"idiom-comp-nested\" depth=\"{{depth - 1}}\"/>",
+  "why": "The self-referencing wrapper no longer recurses for the requested depth, so the instance chain stops at the root and the walked depth list loses its 2/1/0 levels."
+}

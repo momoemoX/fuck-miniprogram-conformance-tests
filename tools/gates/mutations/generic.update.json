@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"decimal-field\" amount=\"{{amount}}\"",
+  "replace": "id=\"decimal-field\" amount=\"0\"",
+  "why": "The decimal field's amount becomes a literal, so parent data updates no longer reach the generic formatter as the case asserts."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "flavor: { type: String, value: \"plain\" },",
+  "replace": "flavor: { type: String, value: \"seed\" },",
+  "why": "The flavor property default changes, so the declared defaults triple the case asserts no longer matches."
+}

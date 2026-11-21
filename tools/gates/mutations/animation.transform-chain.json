@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/animation-fixtures.js",
+  "find": "transformPlan: { translateX: 10, translateY: 20, rotate: 30, scaleX: 1.5, scaleY: 0.5 },",
+  "replace": "transformPlan: { translateX: 10, translateY: 20, rotate: 0, scaleX: 1.5, scaleY: 0.5 },",
+  "why": "Removing the rotation changes the computed transform matrix the case records."
+}

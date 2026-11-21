@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "this.sequence.push(\"nested-attached\");",
+  "replace": "this.sequence.push(\"nested-attached-late\");",
+  "why": "The nested behavior records a different attached marker, so the behavior lifetime order the case asserts no longer matches."
+}

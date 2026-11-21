@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "this.pageScrollTrace.push(\"bottom\");",
+  "replace": "this.pageScrollTrace.push(\"bottomx\");",
+  "why": "The suite page fixture records a renamed reach-bottom marker, so the case's observation that onReachBottom fires only at the scroll end no longer matches."
+}

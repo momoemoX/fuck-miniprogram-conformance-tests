@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"watched\"",
+  "replace": "id=\"watched\" class=\"definitely-no-such-class\"",
+  "why": "A node now carries the supposedly absent class, so selectAllComponents no longer returns an empty list."
+}

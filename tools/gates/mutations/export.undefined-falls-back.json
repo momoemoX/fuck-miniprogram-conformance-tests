@@ -1,0 +1,6 @@
+{
+  "file": "components/export-probe/index.js",
+  "find": "data: { quantity: 3 },",
+  "replace": "data: { quantity: 4 },",
+  "why": "The fallback component instance exposes a different quantity, so the undefined-export fallback value the case asserts no longer matches."
+}

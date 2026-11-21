@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": "bind:afterenter=\"onAfterEnter\"",
+  "replace": "bind:afterenter=\"onAfterEnterX\"",
+  "why": "The afterenter handler binding is renamed, so the container event sequence the case asserts never completes."
+}

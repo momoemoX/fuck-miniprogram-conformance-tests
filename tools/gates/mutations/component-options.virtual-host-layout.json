@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/virtual-host.js",
+  "find": "virtualHost: true,",
+  "replace": "",
+  "why": "Without virtualHost the component renders its own host node, so the layout the virtual host option produces no longer matches the case's flex measurements."
+}

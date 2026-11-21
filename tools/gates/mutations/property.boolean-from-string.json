@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "flag=\"{{definitionInputs.flag}}\"",
+  "replace": "flag=\"{{definitionInputs.object}}\"",
+  "why": "The flag attribute is bound to the null object input instead of the string input, so the string-to-Boolean coercion the case asserts is no longer exercised."
+}

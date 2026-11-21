@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{number > 3 && number < 9}}\"",
+  "replace": "data-value=\"{{number > 30 && number < 9}}\"",
+  "why": "The template probe breaks the comparison, so the documented comparison operators the case asserts no longer match."
+}

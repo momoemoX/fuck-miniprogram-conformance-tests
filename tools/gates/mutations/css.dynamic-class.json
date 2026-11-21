@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".swatch.wide { width: 49px; }",
+  "replace": ".swatch.wide { width: 50px; }",
+  "why": "The conditional class rule's width changes, so the dynamically toggled size the case asserts no longer matches."
+}

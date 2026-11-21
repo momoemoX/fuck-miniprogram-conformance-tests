@@ -1,0 +1,6 @@
+{
+  "file": "components/export-probe/index.js",
+  "find": "write: (value) => this.setData({ quantity: value }),",
+  "replace": "write: () => this.setData({ quantity: 99 }),",
+  "why": "The exported write method ignores its argument, so the live instance state roundtrip the case asserts no longer matches."
+}

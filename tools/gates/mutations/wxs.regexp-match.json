@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/format.wxs",
+  "find": "return getRegExp('^a[0-9]+$').test(value);",
+  "replace": "return getRegExp('a[0-9]+').test(value);",
+  "why": "The WXS regexp loses its anchors, so the documented getRegExp full-match semantics the case asserts no longer match."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "\"object.**\": function (value) {",
+  "replace": "\"object.zzz\": function (value) {",
+  "why": "The deep object observer key no longer matches the object subtree, so a nested path update no longer fires as the case asserts."
+}

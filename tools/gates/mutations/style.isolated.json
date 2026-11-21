@@ -1,0 +1,6 @@
+{
+  "file": "components/styles/isolated.wxss",
+  "find": ".local { width:22px;height:1px; }",
+  "replace": ".local { width:23px;height:1px; }",
+  "why": "The isolated component's local rule width changes, so the isolated-rendered width the case asserts no longer matches."
+}

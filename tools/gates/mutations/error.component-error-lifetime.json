@@ -1,0 +1,6 @@
+{
+  "file": "components/error-probe/index.js",
+  "find": "if (this.errorCapture)",
+  "replace": "if (false && this.errorCapture)",
+  "why": "The probe component's error lifetime handler no longer captures the message, so the documented component error event is no longer observable by the case."
+}

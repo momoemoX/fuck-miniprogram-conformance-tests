@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-linkage/parent.wxml",
+  "find": "u-i=\"{{childId}}\"",
+  "replace": "u-sid=\"{{childId}}\"",
+  "why": "The dash-case instance-id attribute no longer maps to the child's declared uI property, so the compiled u-i/u-p linkage payload is dropped and the child never learns its instance id."
+}

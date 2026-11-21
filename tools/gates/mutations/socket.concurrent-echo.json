@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "socketEchoPayloadA: \"suite-socket-alpha\"",
+  "replace": "socketEchoPayloadA: \"mutated-alpha\"",
+  "why": "Connection A now echoes \"mutated-alpha\" instead of the asserted \"suite-socket-alpha\" literal, so the concurrent-echo case no longer proves that each of the two coexisting connections delivers its own frames."
+}

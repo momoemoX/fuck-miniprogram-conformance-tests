@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view class=\"fruit\" wx:for=\"{{fruit}}\" wx:key=\"*this\" data-value=\"{{index + ':' + item}}\"/>",
+  "replace": "<view class=\"fruit\" wx:for=\"{{fruit}}\" wx:key=\"*this\" data-value=\"{{item}}\"/>",
+  "why": "The suite page fixture renders list items without their index, so the documented index/item interpolation the case asserts no longer matches."
+}

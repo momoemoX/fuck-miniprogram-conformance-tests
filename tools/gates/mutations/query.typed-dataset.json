@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-code=\"02\"",
+  "replace": "data-code=\"03\"",
+  "why": "The typed dataset string changes, so the dataset values the case asserts no longer match."
+}

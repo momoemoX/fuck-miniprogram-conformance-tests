@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/http-fixtures.js",
+  "find": "    { dataType: \"json\", responseType: \"arraybuffer\" },",
+  "replace": "    { dataType: \"json\", responseType: \"text\" },",
+  "why": "Switching the documented responseType of the third combo changes the body type the case measured."
+}

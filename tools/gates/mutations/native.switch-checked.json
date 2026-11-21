@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "checked=\"{{control.switch}}\"",
+  "replace": "checked=\"true\"",
+  "why": "The switch's checked attribute becomes a literal, so the bound property no longer follows page data."
+}

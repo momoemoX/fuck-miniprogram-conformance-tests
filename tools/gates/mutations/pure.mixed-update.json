@@ -1,0 +1,6 @@
+{
+  "file": "components/pure-state/index.wxml",
+  "find": "data-visible=\"{{visible}}\"",
+  "replace": "data-visible=\"{{visible}}q\"",
+  "why": "The rendered dataset visible value carries a suffix, so the mixed update result the case asserts no longer matches."
+}

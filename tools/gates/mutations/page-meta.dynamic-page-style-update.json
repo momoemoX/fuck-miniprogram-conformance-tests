@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": "page-style=\"{{pageStyle}}\"",
+  "replace": "page-style=\"color: rgb(1, 2, 3);\"",
+  "why": "The page-style binding becomes a literal, so dynamic page style updates no longer reach the page and the color pair the case asserts breaks."
+}

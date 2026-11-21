@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "<input id=\"form-input\" name=\"email\" value=\"{{formEmail}}\"/>",
+  "replace": "<input id=\"form-input\" name=\"mail\" value=\"{{formEmail}}\"/>",
+  "why": "The submit detail is keyed by the field name attribute; renaming email to mail changes the submitted shape."
+}

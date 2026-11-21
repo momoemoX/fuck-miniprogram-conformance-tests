@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": ",\n  \"lazyCodeLoading\": \"requiredComponents\"",
+  "replace": "",
+  "why": "Removing the lazyCodeLoading configuration loads every component module eagerly, so fixtures/lazy-ledger.js records lazy-probe before pages/lazy-host/index opens and the case observes [true, true] instead of the documented on-demand [false, true]."
+}

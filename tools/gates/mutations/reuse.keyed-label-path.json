@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "properties: { code: String, label: String, kind: String },",
+  "replace": "properties: { code: String, labelx: String, kind: String },",
+  "why": "The reuse item no longer declares the label property, so the label path update the case writes is no longer observable on the instance."
+}

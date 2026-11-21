@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-origin=\"page-probe-origin\"",
+  "replace": "data-origin=\"other-origin\"",
+  "why": "The host dataset origin changes, so the instance dataset field the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/base.js",
+  "find": "this.blendPropTrace.push(\"behavior-prop\");",
+  "replace": "this.blendPropTrace.push(\"behavior-prop-off\");",
+  "why": "The behavior property observer records a different marker, so the behavior property observer result the case asserts no longer matches."
+}

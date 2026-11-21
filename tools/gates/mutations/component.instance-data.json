@@ -1,0 +1,6 @@
+{
+  "file": "components/probe/index.js",
+  "find": "this.data.ledger.entries.push(value);",
+  "replace": "this.data.ledger.entries.push(value, value);",
+  "why": "append records the value twice, so the per-instance ledger snapshot the case asserts no longer matches."
+}

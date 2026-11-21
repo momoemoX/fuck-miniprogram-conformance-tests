@@ -1,0 +1,6 @@
+{
+  "file": "components/model-probe/index.js",
+  "find": "value(next) {\n      if (this.observedValues) this.observedValues.push(next);\n    },",
+  "replace": "value(next) {\n      if (false && this.observedValues) this.observedValues.push(next);\n    },",
+  "why": "The model probe's value observer no longer records, so the documented observer-on-model-write behaviour the case asserts is no longer observable."
+}

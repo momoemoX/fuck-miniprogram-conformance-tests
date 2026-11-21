@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "  onTapCounterTap() {\n    this.setData({ tapCount: this.data.tapCount + 1 });\n  },",
+  "replace": "  onTapCounterTap() {\n    /* mutated: no counter update */\n  },",
+  "why": "Removing the tap handler update makes even the enabled tap fail to increment, breaking the disabled/enabled contrast."
+}

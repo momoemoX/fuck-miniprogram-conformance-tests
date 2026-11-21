@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"projected\" data-value=\"projected\"",
+  "replace": "id=\"projected\" data-value=\"projected2\"",
+  "why": "The projected child's dataset payload changes, so the default-slot projection value the case asserts no longer matches."
+}

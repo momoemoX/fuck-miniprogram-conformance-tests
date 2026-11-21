@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "id=\"native-button\" disabled=\"{{control.button}}\"",
+  "replace": "id=\"native-button\" disabled=\"true\"",
+  "why": "The button's disabled attribute becomes a literal, so the bound public property no longer follows page data and the second read the case asserts no longer matches."
+}

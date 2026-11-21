@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "flag: Boolean,",
+  "replace": "flag: String,",
+  "why": "The flag property no longer coerces 0 to Boolean false, so the coercion result the case asserts no longer matches."
+}

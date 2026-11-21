@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "mark:zone=\"host\"",
+  "replace": "mark:zone=\"host2\"",
+  "why": "The host mark changes its zone value, so the documented event object mark field the case asserts no longer matches."
+}

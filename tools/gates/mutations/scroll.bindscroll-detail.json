@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"height:200px;width:60px\"",
+  "replace": "style=\"height:250px;width:60px\"",
+  "why": "The scroll-view content grows, so the scrollHeight reported in the scroll event detail the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "this.setData({ derived: value * 2 });",
+  "replace": "this.setData({ derived: value * 3 });",
+  "why": "The quantity observer derives a different value, so the derived data the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/failing.js",
+  "find": "new Error(\"suite-module-failure\")",
+  "replace": "new Error(\"mutated-module-failure\")",
+  "why": "The failing fixture module throws a different message, so the case's assertion on the first require's error message no longer matches."
+}

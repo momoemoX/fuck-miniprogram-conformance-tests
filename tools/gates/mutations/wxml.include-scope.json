@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/stamp.wxml",
+  "find": "data-value=\"{{title}}\"",
+  "replace": "data-value=\"{{titlex}}\"",
+  "why": "The included file no longer reads the including page's data scope, so the documented include data-scope behaviour the case asserts no longer matches."
+}

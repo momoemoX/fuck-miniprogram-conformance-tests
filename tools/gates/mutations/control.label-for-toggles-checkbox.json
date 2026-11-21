@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "<label id=\"cb-a-label\" for=\"native-cb-a\">",
+  "replace": "<label id=\"cb-a-label\" for=\"native-cb-b\">",
+  "why": "Pointing the label at the other checkbox changes which value the forwarded tap reports."
+}

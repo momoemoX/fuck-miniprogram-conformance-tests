@@ -1,0 +1,6 @@
+{
+  "file": "components/state/shared.js",
+  "find": "return this.data.ingredient + \"/\" + this.properties.flavor;",
+  "replace": "return this.data.ingredient + \"-\" + this.properties.flavor;",
+  "why": "The shared behavior recipe joins with a different separator, so the inherited method result the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"temperature\" data-value=\"cold\"",
+  "replace": "id=\"temperature\" data-value=\"coldx\"",
+  "why": "The suite page fixture changes the else-branch content, so the documented wx:if/wx:else switch the case observes no longer matches."
+}

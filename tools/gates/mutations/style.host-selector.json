@@ -1,0 +1,6 @@
+{
+  "file": "components/host-style-probe/index.wxss",
+  "find": "width: 37px;",
+  "replace": "width: 38px;",
+  "why": "The :host rule width changes, so the host-node size the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<switch id=\"active-switch\" checked=\"{{true}}\"/>",
+  "replace": "<switch id=\"active-switch\" checked=\"{{false}}\"/>",
+  "why": "The probed switch's checked value flips, so the native property read the case asserts no longer matches."
+}

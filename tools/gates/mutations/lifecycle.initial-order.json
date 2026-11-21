@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.record(\"load\");",
+  "replace": "this.record(\"loads\");",
+  "why": "The navigation fixture page records a renamed load phase, so the documented initial load/show/ready order the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/cycle/left.js",
+  "find": "module.exports.peer = right.name;",
+  "replace": "module.exports.peer = \"mutated-peer\";",
+  "why": "The cyclic fixture no longer copies the peer's exported name, so the case's observation of partial exports during a require cycle is lost."
+}

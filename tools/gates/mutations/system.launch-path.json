@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "    \"pages/suite/index\",\n    \"pages/receiver/index\",",
+  "replace": "    \"pages/receiver/index\",\n    \"pages/suite/index\",",
+  "why": "Swapping the first two app.json pages makes pages/receiver/index the default cold entry, so wx.getLaunchOptionsSync().path no longer reports the page the case pins."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "typeof wx.onPageNotFound === \"function\"",
+  "replace": "typeof wx.onPageNotFound === \"function\" && false",
+  "why": "The fixture never registers the wx.onPageNotFound listener, so the wx-level not-found payload the cold-start case reads stays empty."
+}

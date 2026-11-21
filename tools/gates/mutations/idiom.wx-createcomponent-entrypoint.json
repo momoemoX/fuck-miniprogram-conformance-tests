@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-entry/index.js",
+  "find": "if (!hadNativeHelper) {",
+  "replace": "if (false) {",
+  "why": "The injected registration helper never attaches to the wx global, so the compiled-style wx.createComponent(options) registration throws and the fixture component never exists for selectComponent."
+}

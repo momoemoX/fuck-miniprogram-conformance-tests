@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{empty || word}}\"",
+  "replace": "data-value=\"{{empty && word}}\"",
+  "why": "The template probe changes the logical operator, so the documented || fallback the case asserts no longer matches."
+}

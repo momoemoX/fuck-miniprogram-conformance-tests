@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/style-shared.js",
+  "find": "styleIsolation: \"shared\",",
+  "replace": "styleIsolation: \"isolated\",",
+  "why": "The shared isolation mode is replaced by isolated, so neither the page rule inside the component nor the component leak rule on the page node applies as the case asserts."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<wxs-probe wx:if=\"{{wxsMounted}}\" id=\"wxs-probe-a\" mode=\"{{wxsProbeMode}}\"/>",
+  "replace": "<wxs-probe wx:if=\"{{true}}\" id=\"wxs-probe-a\" mode=\"{{wxsProbeMode}}\"/>",
+  "why": "The suite page keeps the wxs probe mounted unconditionally, so the remount never happens and the module state the case expects to be fresh survives."
+}

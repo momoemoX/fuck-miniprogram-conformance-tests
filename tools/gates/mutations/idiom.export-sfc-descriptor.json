@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-export/index.js",
+  "find": "[[\"render\", render]]",
+  "replace": "[[\"renderX\", render]]",
+  "why": "The _export_sfc descriptor entry is registered under a different key, so the merged config has no render method and the flat single-letter payload can no longer be produced from the component."
+}

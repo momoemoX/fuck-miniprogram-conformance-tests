@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/index.wxml",
+  "find": "data-tag=\"wxs-tag\"",
+  "replace": "data-tag=\"wxs-tagx\"",
+  "why": "The responder fixture changes the observed dataset value, so the getDataset observation the case asserts no longer matches."
+}

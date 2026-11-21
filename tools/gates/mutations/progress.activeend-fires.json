@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "bindactiveend=\"onProgressActiveEnd\"",
+  "replace": "bindactiveend=\"onProgressActiveEndMissing\"",
+  "why": "A missing activeend handler drops the trace, so the documented active-end event is no longer observed."
+}

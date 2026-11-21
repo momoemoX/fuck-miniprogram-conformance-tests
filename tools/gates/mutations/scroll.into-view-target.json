@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"scroll-target\" style=\"height:20px\"",
+  "replace": "id=\"scroll-target\" style=\"height:25px\"",
+  "why": "The into-view target grows, so the scroll position needed to reveal it changes and the final scrollTop the case asserts no longer matches."
+}

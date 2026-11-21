@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"width:30px;height:12px\"",
+  "replace": "style=\"width:30px;height:13px\"",
+  "why": "The selectAll boxes change height, so the rect heights and offsets the case asserts no longer match."
+}

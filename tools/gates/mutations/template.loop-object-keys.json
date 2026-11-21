@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "wx:for=\"{{dictionary}}\"",
+  "replace": "wx:for=\"{{dictionaryX}}\"",
+  "why": "The template probe no longer binds the object, so the documented object key/value iteration the case asserts never renders."
+}

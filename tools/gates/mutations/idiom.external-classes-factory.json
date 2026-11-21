@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-extclass/index.js",
+  "find": "options.externalClasses.push(\"custom-class\");",
+  "replace": "options.externalClasses.push(\"custom-class-unused\");",
+  "why": "The factory appends an unregistered external class name instead of the custom-class default, so the second node's external class never resolves from the page and its recorded width is lost."
+}

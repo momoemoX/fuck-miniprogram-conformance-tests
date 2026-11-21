@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "this.pullDownTrace.push(\"refresh\");",
+  "replace": "this.pullDownTrace.push(\"refreshed\");",
+  "why": "The suite page fixture records a renamed pull-down marker, so the case's observation that onPullDownRefresh runs for a programmatic startPullDownRefresh no longer matches."
+}

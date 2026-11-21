@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/base.js",
+  "find": "this.blendTrace.push(\"base\");",
+  "replace": "this.blendTrace.push(\"base-off\");",
+  "why": "The base behavior observer records a different marker, so the merged observer order the case asserts no longer matches."
+}

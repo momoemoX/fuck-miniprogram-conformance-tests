@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/counter.wxs",
+  "find": "counter = next;",
+  "replace": "counter = counter + next;",
+  "why": "The counter WXS writer accumulates instead of assigning, so re-rendered calls drift and the documented idempotent-write behaviour the case asserts breaks."
+}

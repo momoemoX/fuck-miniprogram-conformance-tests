@@ -1,0 +1,6 @@
+{
+  "file": "components/error-probe/index.js",
+  "find": "if (this.throwOnDetach)",
+  "replace": "if (false && this.throwOnDetach)",
+  "why": "The probe no longer throws during its detached lifetime, so the case's observation that a throwing detached component does not break the app can no longer be exercised."
+}

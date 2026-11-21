@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/included.wxml",
+  "find": "data-value=\"{{title}}\"",
+  "replace": "data-value=\"{{titlex}}\"",
+  "why": "The included file no longer reads the probe's title data, so the include data binding the case updates is no longer observable."
+}

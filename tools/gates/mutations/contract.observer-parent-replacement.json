@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "this.objects.push({ x: value.x, y: value.y });",
+  "replace": "this.objects.push({ x: value.y, y: value.x });",
+  "why": "The object observer records swapped coordinates, so the replacement snapshot the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.wxml",
+  "find": "<wxs module=\"nextCounter\" src=\"../../fixtures/counter.wxs\"/>",
+  "replace": "<wxs module=\"nextCounterX\" src=\"../../fixtures/counter.wxs\"/>",
+  "why": "The lifecycle fixture page renames its counter module, so the fresh-page WXS state the case observes no longer resolves."
+}

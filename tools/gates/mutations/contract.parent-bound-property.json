@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"contract-bound\" count=\"{{contractCount}}\"",
+  "replace": "id=\"contract-bound\" count=\"{{contractCount + 1}}\"",
+  "why": "The parent binding passes a shifted count, so the parent-to-property flow the case asserts no longer matches."
+}

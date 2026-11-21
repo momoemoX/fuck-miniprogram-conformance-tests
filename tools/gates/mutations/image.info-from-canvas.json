@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"width:8px;height:8px\"",
+  "replace": "style=\"width:8px;height:9px\"",
+  "why": "The exported canvas becomes non-square, so the width-equals-height shape the case asserts no longer holds."
+}

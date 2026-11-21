@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view catch:notice=\"middle\">",
+  "replace": "<view bind:notice=\"middle\">",
+  "why": "The middle catch becomes a bind, so the event continues bubbling and the outer entry appears in the trace the case asserts must stop."
+}

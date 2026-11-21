@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{group.name + ':' + offset + ':' + item}}\"",
+  "replace": "data-value=\"{{group.name + ':' + offset}}\"",
+  "why": "The template probe drops the inner item from the nested loop rendering, so the nested scope names the case asserts are no longer observable."
+}

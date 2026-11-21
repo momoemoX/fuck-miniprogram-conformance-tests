@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bind:probe=\"boundaryHost\"",
+  "replace": "bind:probe=\"boundaryHostX\"",
+  "why": "The host listener binds an unknown handler, so the direct event fired by the component is no longer recorded as the case asserts."
+}

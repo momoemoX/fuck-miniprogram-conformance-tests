@@ -1,0 +1,6 @@
+{
+  "file": "components/event-boundary/index.js",
+  "find": "this.selectComponent(\"#inner\").fire(options, detail);",
+  "replace": "this.fire(options, detail);",
+  "why": "emitInside fires from the host component instead of the inner one, so the composed-only event is now heard at the host boundary and the isolation the case asserts no longer holds."
+}

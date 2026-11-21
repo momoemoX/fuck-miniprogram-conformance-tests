@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "ownerInstance.triggerEvent(\"wxsnotify\", { from: \"wxs\", step: newVal });",
+  "replace": "ownerInstance.triggerEvent(\"wxsnotify\", { from: \"wxsx\", step: newVal });",
+  "why": "The WXS handler reports a different event source, so the triggerEvent payload the case asserts no longer matches."
+}

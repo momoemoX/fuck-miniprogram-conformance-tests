@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "this.pageNotFoundEvents.push(entry);",
+  "replace": "this.pageNotFoundEventsX = (this.pageNotFoundEventsX || []).concat(entry);",
+  "why": "App.onPageNotFound no longer records into pageNotFoundEvents, so the cold-start payload the case reads stays empty while recovery still happens."
+}

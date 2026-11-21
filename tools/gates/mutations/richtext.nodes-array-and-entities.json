@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "style: \"color: red; height: 40px;\"",
+  "replace": "style: \"color: red; height: 4px;\"",
+  "why": "The array form must render the styled wrapper at its documented height; shrinking it to 4px flips the height relation the case asserts."
+}

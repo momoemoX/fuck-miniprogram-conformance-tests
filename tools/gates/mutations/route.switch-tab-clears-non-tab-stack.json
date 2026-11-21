@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "if (probe) probe.record(this.suiteName + \".\" + phase);",
+  "replace": "if (probe) probe.record(this.suiteName + \".leave-\" + phase);",
+  "why": "The navigation fixture page prefixes every recorded lifecycle event, so the case's assertion that switchTab unloads the stacked non-tab pages no longer matches."
+}

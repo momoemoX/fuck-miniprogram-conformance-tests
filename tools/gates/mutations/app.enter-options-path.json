@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "{\n  \"pages\": [",
+  "replace": "{\n  \"entryPagePath\": \"pages/transit/index\",\n  \"pages\": [",
+  "why": "Adding an entryPagePath pointing at a different fixture page changes the app's entry, so the enter/launch options path the case pins to pages/suite/index no longer reflects the documented entry-path behaviour."
+}

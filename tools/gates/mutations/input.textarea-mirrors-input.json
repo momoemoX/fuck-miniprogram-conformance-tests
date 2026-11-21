@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "textareaAssert: \"suite-textarea\",",
+  "replace": "textareaAssert: \"assert-mismatch\",",
+  "why": "Detaching the textarea assertion constant flips the delivered-value relation."
+}

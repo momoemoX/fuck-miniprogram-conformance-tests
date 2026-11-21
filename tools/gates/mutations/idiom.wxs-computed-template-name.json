@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-tmpl/utils.wxs",
+  "find": "return 'tmpl_' + level + '_' + kind;",
+  "replace": "return 'tmpl_' + level + '_x' + kind;",
+  "why": "The WXS-computed template names no longer match any defined template, so the dynamic <template is> dispatch renders nothing and both node sequences come back empty."
+}

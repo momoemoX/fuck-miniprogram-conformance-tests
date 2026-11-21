@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "canIUseQueries: [\"getStorageSync\", \"button.open-type\", \"nonexistentSuiteApi\"],",
+  "replace": "canIUseQueries: [\"getStorageSyncTypo\", \"button.open-type\", \"nonexistentSuiteApi\"],",
+  "why": "A misspelled API name must not be reported as available, flipping the documented canIUse answer."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "<radio id=\"radio-choice-b\" value=\"b\"/>",
+  "replace": "<radio id=\"radio-choice-b\" value=\"bb\"/>",
+  "why": "The radio change detail reports the value attribute; renaming it changes the recorded selection."
+}

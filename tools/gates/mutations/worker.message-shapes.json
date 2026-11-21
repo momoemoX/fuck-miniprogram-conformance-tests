@@ -1,0 +1,6 @@
+{
+  "file": "workers/calculator.js",
+  "find": "worker.postMessage({ shapes: input.shapes });",
+  "replace": "worker.postMessage({ shapes: Object.assign({}, input.shapes, { added: 1 }) });",
+  "why": "The worker adds an undocumented key inside the echoed shapes payload, so the shape equality the case asserts no longer holds."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "class=\"keyed\"",
+  "replace": "class=\"keyedx\"",
+  "why": "The reuse fixture renames the keyed class, so the case's selectAllComponents observation finds no instances and ownership can no longer be checked."
+}

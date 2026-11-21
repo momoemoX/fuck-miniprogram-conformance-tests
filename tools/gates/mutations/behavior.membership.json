@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "behaviors: [shared],",
+  "replace": "behaviors: [],",
+  "why": "The probe component no longer registers the shared behavior, so the hasBehavior membership the case asserts no longer holds."
+}

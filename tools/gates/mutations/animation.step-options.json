@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/animation-fixtures.js",
+  "find": "stepPlanX: 18,",
+  "replace": "stepPlanX: 6,",
+  "why": "The step must land the animated element at the fixture-defined x; changing it flips the settled transform matrix the case asserts."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "path: typeof options.path,",
+  "replace": "path: typeof options.path + \"!\",",
+  "why": "The fixture records a corrupted type string for the launch options path field, breaking the documented shape {path:\"string\",...} the case asserts."
+}

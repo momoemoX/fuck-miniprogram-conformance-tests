@@ -1,0 +1,6 @@
+{
+  "file": "components/router-probe/index.js",
+  "find": "success: () => resolve(\"success\"),",
+  "replace": "success: () => resolve(\"ok\"),",
+  "why": "The router probe reports a different settlement value, so the case's assertion that pageRouter resolves relative URLs against the owning page no longer matches."
+}

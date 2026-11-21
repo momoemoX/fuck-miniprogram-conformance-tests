@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "this.owner.record(\"attached\", this.properties.kind, this.properties.code);",
+  "replace": "this.owner.record(\"attached\", this.properties.kind, this.properties.code + \"!\");",
+  "why": "The reuse item suffixes its attached records, perturbing the fixture transition log that documents instance recreation for reinserted keys."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "data: { counter: 0 },",
+  "replace": "data: { counter: 5 },",
+  "why": "The navigation fixture page starts with a non-zero counter, so the case's assertion that a newly pushed page instance gets fresh default data no longer matches."
+}

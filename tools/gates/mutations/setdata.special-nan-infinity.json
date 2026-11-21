@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.wxml",
+  "find": "data-nan=\"{{inspect.describe(nanVal)}}\"",
+  "replace": "data-nan=\"{{inspect.describe(okNum)}}\"",
+  "why": "The serial probe renders a different field as the NaN column, so the documented NaN serialization the case asserts no longer matches."
+}

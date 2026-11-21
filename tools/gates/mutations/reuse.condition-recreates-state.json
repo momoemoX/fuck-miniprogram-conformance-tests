@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "<block wx:if=\"{{visible}}\">",
+  "replace": "<block wx:if=\"{{true}}\">",
+  "why": "The reuse fixture keeps its keyed list mounted unconditionally, so toggling visible no longer recreates the instances the case observes."
+}

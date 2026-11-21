@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.wxml",
+  "find": "data-large-len=\"{{inspect.strLen(largeText)}}\"",
+  "replace": "data-large-len=\"{{inspect.strLen(largeTag)}}\"",
+  "why": "The serial probe renders a different field as the large length, so the 256KB payload round-trip the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"model-probe\" model:value=\"{{modelText}}\"",
+  "replace": "id=\"model-probe\" model:value=\"{{modelTextX}}\"",
+  "why": "The suite page binds the model probe to an unknown field, so the parent-to-child model flow the case asserts no longer matches."
+}

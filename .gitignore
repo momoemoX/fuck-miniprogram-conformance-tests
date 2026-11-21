@@ -1,3 +1,8 @@
 node_modules/
 project.private.config.json
 .DS_Store
+
+# Local-only scraped official doc contracts and third-party corpus recordings
+research/contracts/
+fixtures/corpus/*/*.png
+fixtures/corpus/*/trace.json

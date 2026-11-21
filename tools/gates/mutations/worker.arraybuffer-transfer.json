@@ -1,0 +1,6 @@
+{
+  "file": "workers/calculator.js",
+  "find": "worker.postMessage({ byteLength: input.buffer.byteLength });",
+  "replace": "worker.postMessage({ byteLength: input.buffer.byteLength + 1 });",
+  "why": "Reports a wrong byteLength for the transferred ArrayBuffer"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "style=\"width:64px;height:16px\"",
+  "replace": "style=\"width:65px;height:16px\"",
+  "why": "The measured node's declared width changes, so the boundingClientRect the case asserts no longer matches."
+}

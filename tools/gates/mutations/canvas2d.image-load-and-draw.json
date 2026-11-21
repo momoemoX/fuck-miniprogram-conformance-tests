@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"canvas-2d\"",
+  "replace": "id=\"canvas-2d-x\"",
+  "why": "The 2d canvas node id changes, so the SelectorQuery node resolution the case's createImage/drawImage flow depends on fails."
+}

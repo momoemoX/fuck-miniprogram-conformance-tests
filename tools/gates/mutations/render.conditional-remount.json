@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "<view wx:if=\"{{branch}}\" id=\"branch\"/>",
+  "replace": "<view wx:if=\"{{branch}}\" id=\"branchx\"/>",
+  "why": "The controls fixture renames the conditional node, so the remount observation the case makes via the branch selector can no longer find it."
+}

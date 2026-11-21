@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "kind=\"position\" code=\"{{item.code}}\"",
+  "replace": "kind=\"position\" code=\"{{item.label}}\"",
+  "why": "The reuse fixture binds the label into the positional code property, so the prepended item's reported code the case asserts no longer matches."
+}

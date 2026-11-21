@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "behaviors: [base],",
+  "replace": "behaviors: [],",
+  "why": "The nested behavior no longer extends base, so the transitive hasBehavior membership the case asserts no longer holds."
+}

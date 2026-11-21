@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "rows: [1, 2],",
+  "replace": "rows: [1, 2, 3],",
+  "why": "The contract probe starts with an extra row, so the other-index preservation of an array path update the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/export-probe/index.js",
+  "find": "exported: true,",
+  "replace": "exported: true,\n      data: {},",
+  "why": "The exported object gains a data key, so selectComponent hands back an object with data and the hidden-instance-data probe the case asserts flips."
+}

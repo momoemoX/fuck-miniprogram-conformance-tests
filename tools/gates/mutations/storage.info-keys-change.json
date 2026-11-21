@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "infoProbeValue: \"probe-value\",",
+  "replace": "infoProbeValue: \"tampered-value\",",
+  "why": "The value roundtrip through the documented getStorageSync form must return the stored fixture value."
+}

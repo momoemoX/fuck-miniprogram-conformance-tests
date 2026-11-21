@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "if (entry.path.replace(/^\\//, \"\") === \"pages/missing-entry/index\") {",
+  "replace": "if (true) {",
+  "why": "App.onPageNotFound now recovers on any not-found event, so a runtime that fires the hook during the case's failed routes would reLaunch and flip the asserted empty-event deltas and page stack."
+}

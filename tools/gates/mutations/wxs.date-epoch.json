@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/format.wxs",
+  "find": "return getDate(0).getTime();",
+  "replace": "return getDate(1000).getTime();",
+  "why": "The WXS epoch function uses a different epoch, so the documented getDate behaviour the case asserts no longer matches."
+}

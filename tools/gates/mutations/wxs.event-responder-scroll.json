@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxs-events.wxs",
+  "find": "top: Math.round(event.detail.scrollTop)",
+  "replace": "top: 0",
+  "why": "The WXS scroll responder reports a constant scroll top, so the documented view-layer scroll event payload the case asserts no longer matches."
+}

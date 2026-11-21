@@ -1,0 +1,6 @@
+{
+  "file": "components/tree-rel/root.js",
+  "find": "getRelationNodes(\"./leaf\")",
+  "replace": "getRelationNodes(\"./nope\")",
+  "why": "The root queries a relation path that is not declared, so the descendant membership the case asserts no longer matches."
+}

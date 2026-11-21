@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-vendor/vendor.js",
+  "find": "return prefix + \"/\" + value;",
+  "replace": "return value + \"/\" + prefix;",
+  "why": "The shared chunk's format helper is inverted, so the stamps both components render through the chunk no longer match the vendor-computed values the compiled pattern depends on."
+}

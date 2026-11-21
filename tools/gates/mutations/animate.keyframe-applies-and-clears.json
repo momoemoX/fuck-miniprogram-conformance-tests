@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": "#page-kf { width: 20px; height: 12px; opacity: 1; }",
+  "replace": "#page-kf { width: 21px; height: 12px; opacity: 1; }",
+  "why": "The keyframe target's base width changes, so the width the case asserts after clearAnimation no longer matches."
+}

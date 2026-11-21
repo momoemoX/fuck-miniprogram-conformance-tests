@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "catch:ping=\"advCatchMid\"",
+  "replace": "bind:ping=\"advCatchMid\"",
+  "why": "The mid catch becomes a bind, so propagation is no longer stopped and an extra outer entry appears in the trace the case asserts."
+}

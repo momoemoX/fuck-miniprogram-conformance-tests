@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bind:probe=\"boundaryAncestor\"",
+  "replace": "bind:probe=\"boundaryAncestorX\"",
+  "why": "The ancestor listener binds an unknown handler, so the composed bubble no longer reaches the outermost tree and the crossing trace the case asserts loses its last entry."
+}

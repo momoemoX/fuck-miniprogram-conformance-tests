@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "onUnload() {\n    this.record(\"unload\");\n  },",
+  "replace": "onUnload() {\n    this.record(\"unload\");\n    this.record(\"unload\");\n  },",
+  "why": "The navigation fixture page records the unload phase twice, so the case's assertion that redirectTo unloads the replaced page exactly once no longer matches."
+}

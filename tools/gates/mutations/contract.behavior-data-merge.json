@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/base.js",
+  "find": "data: { settings: { base: true, priority: \"base\" } },",
+  "replace": "data: { settings: { base: false, priority: \"base\" } },",
+  "why": "The base behavior contributes a different settings flag, so the behavior data merge result the case asserts no longer matches."
+}

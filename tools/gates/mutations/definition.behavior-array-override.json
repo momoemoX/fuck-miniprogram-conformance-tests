@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "data: { blend: { own: 4 }, list: [\"own\"], derived: 0 },",
+  "replace": "data: { blend: { own: 4 }, list: [\"own\", \"extra\"], derived: 0 },",
+  "why": "The component's own list no longer overrides the behavior list to a single entry, so the override result the case asserts no longer matches."
+}

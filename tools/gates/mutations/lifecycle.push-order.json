@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.record(\"ready\");",
+  "replace": "this.record(\"readys\");",
+  "why": "The navigation fixture page records a renamed ready phase, so the documented push order (previous hide, then load/show/ready) the case asserts no longer matches."
+}

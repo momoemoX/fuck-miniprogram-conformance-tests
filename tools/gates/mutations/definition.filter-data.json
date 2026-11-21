@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "definition.data.filtered = \"inserted\";",
+  "replace": "definition.data.filtered = \"replaced\";",
+  "why": "The definitionFilter injects a different data value, so the filtered data the case asserts no longer matches."
+}

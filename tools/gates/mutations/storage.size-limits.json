@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "payloadBytes: 11534336,",
+  "replace": "payloadBytes: 1024,",
+  "why": "1024 bytes is far below the documented 1MB/0.7MB limits and the measured 10Mb total rejection, so the writes that must be rejected now resolve."
+}

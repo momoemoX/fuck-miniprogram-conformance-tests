@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "x=\"{{movableX}}\" y=\"{{movableY}}\"",
+  "replace": "x=\"{{0}}\" y=\"{{movableY}}\"",
+  "why": "Pins the movable-view x binding, so the documented programmatic x offset is no longer applied"
+}

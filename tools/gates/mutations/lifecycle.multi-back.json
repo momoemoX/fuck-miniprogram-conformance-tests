@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.suiteName = options.name;",
+  "replace": "this.suiteName = \"x-\" + options.name;",
+  "why": "The navigation fixture page records a different suiteName, so the case's assertion about which page instance a multi-level navigateBack lands on no longer matches."
+}

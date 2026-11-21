@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "uploadAbortPath: \"/delayed?ms=2000\"",
+  "replace": "uploadAbortPath: \"/plain\"",
+  "why": "Uploading to the instantly-responding /plain endpoint lets the task succeed before the 150ms abort fires, so the case observes success/complete instead of the documented interrupted-upload fail with the measured abort errMsg."
+}

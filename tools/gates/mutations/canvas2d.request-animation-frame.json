@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "wx:if=\"{{canvas2dMounted}}\"",
+  "replace": "wx:if=\"{{false}}\"",
+  "why": "The 2d canvas fixture never mounts, so the canvas node requestAnimationFrame/cancelAnimationFrame API the case asserts is unavailable."
+}

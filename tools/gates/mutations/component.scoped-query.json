@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.wxml",
+  "find": "data-flavor=\"{{flavor}}\"",
+  "replace": "data-flavor=\"{{flavor}}!\"",
+  "why": "The rendered dataset flavor carries a suffix, so the component-scoped query result the case asserts no longer matches."
+}

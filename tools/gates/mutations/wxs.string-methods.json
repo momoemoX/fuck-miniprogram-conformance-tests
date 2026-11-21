@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/format.wxs",
+  "find": "return value.trim().toUpperCase().split('-').join('/');",
+  "replace": "return value.trim().split('-').join('/');",
+  "why": "The WXS normalize function drops the case conversion, so the documented WXS string methods the case asserts no longer match."
+}

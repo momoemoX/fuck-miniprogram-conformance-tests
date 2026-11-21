@@ -1,0 +1,6 @@
+{
+  "file": "pack/async-widget/index.js",
+  "find": "triggerEvent(\"widgetready\"",
+  "replace": "triggerEvent(\"widgetreadyx\"",
+  "why": "The async widget fixture emits a renamed event, so the page's bind:widgetready never fires and the case's property/event propagation assertions fail."
+}

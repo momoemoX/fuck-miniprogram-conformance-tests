@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "wx:for=\"{{groups}}\"",
+  "replace": "wx:for=\"{{groups.length ? groups : [{ label: 'z', items: [9] }]}}\"",
+  "why": "The suite page renders a placeholder group for an empty list, contradicting the documented behaviour that an empty list renders nothing."
+}

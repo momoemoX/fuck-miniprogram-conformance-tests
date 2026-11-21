@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "\"a, b\": function (a, b) {",
+  "replace": "\"a\": function (a, b) {",
+  "why": "The multi-field observer key only watches a, so a batched a/b setData no longer delivers both current values as the case asserts."
+}

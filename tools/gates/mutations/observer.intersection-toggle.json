@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "top:{{watchedTop}}",
+  "replace": "top:1500px",
+  "why": "The watched node is pinned below the fold, so it never enters the viewport and the intersection toggle the case asserts never fires."
+}

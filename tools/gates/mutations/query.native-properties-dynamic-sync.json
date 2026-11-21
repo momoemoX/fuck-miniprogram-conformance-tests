@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<switch id=\"q-switch\" checked=\"{{qSwitchChecked}}\"/>",
+  "replace": "<switch id=\"q-switch\" checked=\"{{!qSwitchChecked}}\"/>",
+  "why": "The probed switch's checked binding is inverted, so the before/after property sync pairs the case asserts no longer match."
+}

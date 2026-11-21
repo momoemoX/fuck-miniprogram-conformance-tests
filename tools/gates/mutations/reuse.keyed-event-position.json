@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "this.triggerEvent(\"row\", { code: this.properties.code, draft: this.data.draft });",
+  "replace": "this.triggerEvent(\"row\", { draft: this.data.draft });",
+  "why": "The reuse item omits the code from its event payload, so the documented event payload the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "<template is=\"{{templateName}}\" data=\"{{...payload}}\"/>",
+  "replace": "<template is=\"{{templateName}}\" data=\"{{...payloadX}}\"/>",
+  "why": "The template probe spreads an unknown object into the template, so argument updates the case writes are no longer observable."
+}

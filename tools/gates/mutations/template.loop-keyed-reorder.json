@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.js",
+  "find": "label: \"pear\" ",
+  "replace": "label: \"pear-keyed\" ",
+  "why": "The template probe changes an entry label, so the reversed list rendering the case asserts no longer matches its documented values."
+}

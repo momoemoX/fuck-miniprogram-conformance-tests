@@ -1,0 +1,6 @@
+{
+  "file": "components/family/child.js",
+  "find": "return this.getRelationNodes('./parent');",
+  "replace": "return [];",
+  "why": "family() no longer returns the linked parent nodes, so the parent identity the case asserts no longer holds."
+}

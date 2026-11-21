@@ -1,0 +1,6 @@
+{
+  "file": "indie/page/index.js",
+  "find": "sameAsApp: Boolean(app) && defaultApp === app,",
+  "replace": "sameAsApp: false,",
+  "why": "The independent subpackage page no longer reports whether getApp() is the same instance as the default App, breaking the case's in-stack identity assertion."
+}

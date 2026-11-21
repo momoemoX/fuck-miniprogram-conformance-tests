@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/counter.wxs",
+  "find": "function value(tag) {\n  return counter;\n}",
+  "replace": "function value(tag) {\n  return 0;\n}",
+  "why": "The counter WXS reader stops reporting the module state, so the shared-instance observation between two same-source WXS tags is no longer possible."
+}

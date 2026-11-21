@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/templates.wxml",
+  "find": "name=\"alternate\"",
+  "replace": "name=\"alternatex\"",
+  "why": "The template probe renames the alternate template, so the dynamic is= selection the case switches to finds no template."
+}

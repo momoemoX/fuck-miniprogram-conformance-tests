@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "id=\"keyed-{{item.code}}\"",
+  "replace": "id=\"keyed-{{item.label}}\"",
+  "why": "The reuse fixture keys the item ids by label, so the case's keyed-a selector finds nothing and the state-follows-key observation cannot be made."
+}

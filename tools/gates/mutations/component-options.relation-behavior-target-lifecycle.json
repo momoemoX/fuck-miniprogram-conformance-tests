@@ -1,0 +1,6 @@
+{
+  "file": "components/tree-rel/beh-root.js",
+  "find": "this.events.push([\"linked\", target.properties.label]);",
+  "replace": "this.events.push([\"linked2\", target.properties.label]);",
+  "why": "The behavior-target relation records a different linked marker, so the lifecycle event the case asserts no longer matches."
+}

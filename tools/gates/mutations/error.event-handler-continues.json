@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "throw new Error(\"suite-boom-marker\");",
+  "replace": "throw new Error(\"suite-doom-marker\");",
+  "why": "The suite page fixture handler throws a different marker, so the case's watch for the expected error message times out and the event-handler-continues behaviour is unobservable."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/image-fixtures.js",
+  "find": "compressSrc: \"/fixtures/visual-sample.png\",",
+  "replace": "compressSrc: \"/fixtures/visual-sample-missing.png\",",
+  "why": "A missing source image must reject compressImage, flipping the resolved temp-path outcome."
+}

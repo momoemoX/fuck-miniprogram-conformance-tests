@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "this.pageScrollTrace.push(Math.round(event.scrollTop));",
+  "replace": "this.pageScrollTrace.push(0);",
+  "why": "The suite page fixture records a constant scroll position, so the case's observation that onPageScroll reports the programmatic scroll positions no longer matches."
+}

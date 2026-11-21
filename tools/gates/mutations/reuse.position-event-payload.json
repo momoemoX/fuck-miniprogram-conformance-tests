@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "id=\"position-{{index}}\" kind=\"position\" code=\"{{item.code}}\" label=\"{{item.label}}\"\n    data-position=\"{{index}}\" bind:row=\"receive\"/>",
+  "replace": "id=\"position-{{index}}\" kind=\"position\" code=\"{{item.code}}\" label=\"{{item.label}}\"\n    data-position=\"{{index + 5}}\" bind:row=\"receive\"/>",
+  "why": "The reuse fixture offsets the positional dataset index, so the event payload position the case asserts no longer matches."
+}

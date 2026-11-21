@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<template name=\"beta\"><view id=\"dynamic\" data-value=\"second\"/></template>",
+  "replace": "<template name=\"beta\"><view id=\"dynamic\" data-value=\"secondx\"/></template>",
+  "why": "The suite page changes the beta template's content, so the dynamic template switch the case asserts no longer matches."
+}

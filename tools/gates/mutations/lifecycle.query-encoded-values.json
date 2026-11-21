@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.suiteOptions = options;",
+  "replace": "this.suiteOptions = {};",
+  "why": "The navigation fixture page discards the decoded query options, so the case's assertions on percent-encoded query values reaching onLoad no longer match."
+}

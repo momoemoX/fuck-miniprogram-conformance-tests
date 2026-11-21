@@ -1,0 +1,6 @@
+{
+  "file": "components/family/parent.js",
+  "find": "this.linkedNames.push(child.properties.name);",
+  "replace": "this.linkedNames.push('linked');",
+  "why": "The linked callback records a constant name, so the linked node names the case asserts no longer match."
+}

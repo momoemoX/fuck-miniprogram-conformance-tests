@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "hugeDelayMs: 2147483647,",
+  "replace": "hugeDelayMs: 100,",
+  "why": "A 100ms delay fires within the observation window, flipping the recorded clamping behaviour of a >32-bit delay."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/runtime-fixtures.js",
+  "find": "encryptData: { payload: \"suite-encrypt-payload\", marker: 7 },",
+  "replace": "encryptData: { payload: \"tampered-payload\", marker: 7 },",
+  "why": "The encrypted roundtrip must return exactly the data written; tampering with the fixture payload breaks the equality."
+}

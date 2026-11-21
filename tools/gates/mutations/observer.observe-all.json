@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"io-m2\"",
+  "replace": "id=\"io-m9\"",
+  "why": "One of the three observed nodes changes its id, so the observeAll id list the case asserts no longer matches."
+}

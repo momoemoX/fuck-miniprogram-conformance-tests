@@ -1,0 +1,6 @@
+{
+  "file": "components/page-event-probe/index.js",
+  "find": "app.pageEventTrace.push([this.data.tag, \"routeDone\"]);",
+  "replace": "app.pageEventTrace.push([this.data.tag, \"routeDone2\"]);",
+  "why": "The component pageLifetimes routeDone records a different event name, so the routeDone trace the case asserts no longer matches."
+}

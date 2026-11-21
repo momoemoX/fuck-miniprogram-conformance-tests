@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "array=\"{{definitionInputs.array}}\"",
+  "replace": "array=\"{{definitionInputs.text}}\"",
+  "why": "The array attribute is bound to the empty text input, so the replacement array the case asserts no longer reaches the component."
+}

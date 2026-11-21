@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/shared.js",
+  "find": "current = value;",
+  "replace": "current = 0;",
+  "why": "The shared fixture module's writer discards the written value, so the case's assertion that a write through one require path is visible through another no longer matches."
+}

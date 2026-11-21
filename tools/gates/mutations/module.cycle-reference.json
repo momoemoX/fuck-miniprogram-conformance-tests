@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/cycle/right.js",
+  "find": "exports.left = left;",
+  "replace": "Object.defineProperty(exports, \"left\", { get() { return require(\"./left\"); } });",
+  "why": "The cyclic fixture now re-exports the live completed module instead of the cycle-time partial snapshot, so the case's observation that a require cycle exposes a different partial object (identity !== the final exports) flips to true."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".page-tilde-cls { display: block; width: 43px; height: 2px; }",
+  "replace": ".page-tilde-cls { display: block; width: 44px; height: 2px; }",
+  "why": "The page-referenced (~) class width changes, so the page class reference width the case asserts no longer matches."
+}

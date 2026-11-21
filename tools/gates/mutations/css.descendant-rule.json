@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxss",
+  "find": ".wrapper #child-rule { width: 19px; height: 23px; }",
+  "replace": ".wrapper #child-rule { width: 20px; height: 23px; }",
+  "why": "The descendant selector's declared width changes, so the matched descendant size the case asserts no longer matches."
+}

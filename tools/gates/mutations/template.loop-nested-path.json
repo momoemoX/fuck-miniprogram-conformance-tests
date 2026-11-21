@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "wx:for=\"{{group.items}}\"",
+  "replace": "wx:for=\"{{group.itemsX}}\"",
+  "why": "The template probe no longer binds the nested items array, so the nested path update the case writes never renders."
+}

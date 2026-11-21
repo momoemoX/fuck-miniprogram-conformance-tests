@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "model:flag=\"{{modelFlag}}\"",
+  "replace": "model:flag=\"{{modelFlagX}}\"",
+  "why": "The suite page binds the boolean model to an unknown field, so the falsy-value round-trip the case asserts never reaches the parent."
+}

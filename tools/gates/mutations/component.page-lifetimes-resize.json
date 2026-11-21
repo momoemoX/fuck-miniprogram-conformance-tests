@@ -1,0 +1,6 @@
+{
+  "file": "components/page-event-probe/index.js",
+  "find": "[this.data.tag, \"resize\", width > height ? \"landscape\" : \"portrait\"]",
+  "replace": "[this.data.tag, \"resized\", width > height ? \"landscape\" : \"portrait\"]",
+  "why": "The component pageLifetimes resize records a different event name, so the resize trace the case asserts no longer matches."
+}

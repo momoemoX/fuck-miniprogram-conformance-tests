@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-idx=\"{{item}}\"",
+  "replace": "data-idx=\"{{item + 10}}\"",
+  "why": "The selectAll dataset values shift, so the dataset order the case asserts no longer matches."
+}

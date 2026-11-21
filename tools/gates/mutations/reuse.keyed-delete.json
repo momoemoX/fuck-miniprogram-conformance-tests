@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-item/index.js",
+  "find": "this.owner.record(\"detached\", this.properties.kind, this.properties.code);",
+  "replace": "this.owner.record(\"gone\", this.properties.kind, this.properties.code);",
+  "why": "The reuse item records detachments under a different phase name, so the detached list the case asserts stays empty."
+}

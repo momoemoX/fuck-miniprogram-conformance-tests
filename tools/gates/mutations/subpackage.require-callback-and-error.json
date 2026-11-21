@@ -1,0 +1,6 @@
+{
+  "file": "pack/async-mod.js",
+  "find": "tag: \"pack-async\",",
+  "replace": "tag: \"pack-async-cb\",",
+  "why": "The async subpackage module changes its exported tag, so the callback-style require the case exercises resolves a different value."
+}

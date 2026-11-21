@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "downloadMissingPath: \"/missing\"",
+  "replace": "downloadMissingPath: \"/plain\"",
+  "why": "Downloading /plain returns 200 with body \"raw text\" instead of the fixture's 404 \"missing\" fallthrough, so neither the asserted statusCode 404 nor the file content match and the documented any-status-resolves-via-success behaviour is no longer exercised."
+}

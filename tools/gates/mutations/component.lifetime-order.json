@@ -1,0 +1,6 @@
+{
+  "file": "components/state/index.js",
+  "find": "this.visits = [\"created\"];",
+  "replace": "this.visits = [\"legacy\"];",
+  "why": "The created lifetime seeds a different marker, so the documented created/attached/ready order the case asserts no longer matches."
+}

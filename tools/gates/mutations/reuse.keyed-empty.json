@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.js",
+  "find": "this.transitions.push({ phase, kind, code });",
+  "replace": "this.transitions.push({ phase, kind, code: code + \"x\" });",
+  "why": "The reuse fixture suffixes every recorded code, so the detached code list the case asserts no longer matches."
+}

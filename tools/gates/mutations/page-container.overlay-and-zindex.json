@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": "<view id=\"pc-inner\" style=\"height:40px\">Inside</view>",
+  "replace": "<view id=\"pc-inner\" style=\"height:41px\">Inside</view>",
+  "why": "The container content height changes, so the inner size the case asserts no longer matches."
+}

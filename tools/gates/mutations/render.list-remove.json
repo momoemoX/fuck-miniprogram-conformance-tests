@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "wx:for=\"{{group.items}}\"",
+  "replace": "wx:for=\"{{group.itemsX}}\"",
+  "why": "The suite page no longer binds the nested items, so the list removal the case writes never renders."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-probe/index.wxml",
+  "find": "<wxs module=\"mirror\" src=\"../../fixtures/counter.wxs\"/>",
+  "replace": "<wxs module=\"mirrorX\" src=\"../../fixtures/counter.wxs\"/>",
+  "why": "The wxs probe renames its mirror module, so the read binding the case observes no longer resolves and isolation cannot be checked."
+}

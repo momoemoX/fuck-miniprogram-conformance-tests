@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "id=\"native-radio\" checked=\"{{control.radio}}\"",
+  "replace": "id=\"native-radio\" checked=\"true\"",
+  "why": "The radio checked attribute becomes a literal, so the bound property no longer follows page data."
+}

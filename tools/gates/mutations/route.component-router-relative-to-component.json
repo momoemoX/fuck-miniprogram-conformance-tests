@@ -1,0 +1,6 @@
+{
+  "file": "components/router-probe/index.js",
+  "find": "resolve(\"fail:\" + Boolean(error && error.errMsg)),",
+  "replace": "resolve(\"fail:false\"),",
+  "why": "The router probe no longer reports whether a failed relative navigation carried an errMsg, so the case's assertion that component-relative resolution fails informatively no longer matches."
+}

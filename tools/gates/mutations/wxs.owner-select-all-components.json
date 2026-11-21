@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "chips[i].setStyle({ width: 20 + i * 10 + \"px\" });",
+  "replace": "chips[i].setStyle({ width: 20 + i * 5 + \"px\" });",
+  "why": "The WXS handler computes different chip widths, so the selectAllComponents batch styling the case asserts no longer matches."
+}

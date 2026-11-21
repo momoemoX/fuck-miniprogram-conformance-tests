@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "errorTimeoutMs: 100",
+  "replace": "errorTimeoutMs: 5000",
+  "why": "With a 5000ms timeout the request finishes before the 800ms delayed fixture responds, so success/complete arrive and the case no longer observes the documented client-side timeout (fail before the server response)."
+}

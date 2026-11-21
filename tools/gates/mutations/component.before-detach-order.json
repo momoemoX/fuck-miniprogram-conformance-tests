@@ -1,0 +1,6 @@
+{
+  "file": "components/move-probe/index.js",
+  "find": "this.trace(\"detached\");",
+  "replace": "this.trace(\"removed\");",
+  "why": "The detached lifetime records a different phase marker, so the detach trace the case asserts no longer matches."
+}

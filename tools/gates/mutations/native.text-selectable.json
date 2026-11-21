@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "selectable=\"{{control.text}}\"",
+  "replace": "selectable=\"{{false}}\"",
+  "why": "The text selectable attribute is pinned false, so the second bound value (true) the case asserts no longer reaches the control."
+}

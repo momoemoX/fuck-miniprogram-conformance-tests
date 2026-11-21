@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<include src=\"../../fixtures/stamp.wxml\"/>",
+  "replace": "<include src=\"../../fixtures/row.wxml\"/>",
+  "why": "The suite page includes a file without the stamp node, so the rendered value the case reads after the setData callback no longer exists."
+}

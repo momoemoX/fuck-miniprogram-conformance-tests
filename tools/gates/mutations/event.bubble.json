@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view bind:notice=\"middle\">",
+  "replace": "<view bind:notice=\"middle2\">",
+  "why": "The middle listener binds an unknown handler, so the bubbling trace the case asserts loses its middle entry."
+}

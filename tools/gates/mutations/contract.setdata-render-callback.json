@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.wxml",
+  "find": "data-a=\"{{a}}\"",
+  "replace": "data-a=\"{{b}}\"",
+  "why": "The contract probe renders a different field into the dataset, so the render-after-callback observation the case asserts no longer matches."
+}

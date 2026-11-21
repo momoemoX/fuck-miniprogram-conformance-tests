@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "downloadHeadersPath: \"/bytes\"",
+  "replace": "downloadHeadersPath: \"/plain\"",
+  "why": "The /plain fixture route returns before the X-Suite-Color header is attached, so the onHeadersReceived header object no longer contains the asserted violet header and the case fails."
+}

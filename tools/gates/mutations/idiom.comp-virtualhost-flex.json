@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-comp/index.js",
+  "find": "virtualHost: true,",
+  "replace": "virtualHost: false,",
+  "why": "Without virtualHost the wrapper tag produces a real node that becomes the flex item, so the two inner leaves stack vertically instead of sitting side by side in the surrounding flex row."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<video id=\"node-video\" style=\"width:60px;height:40px\"/>",
+  "replace": "<video id=\"node-video-x\" style=\"width:60px;height:40px\"/>",
+  "why": "The video node id changes, so the SelectorQuery context() lookup the case asserts resolves to nothing."
+}

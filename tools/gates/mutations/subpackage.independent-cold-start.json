@@ -1,0 +1,6 @@
+{
+  "file": "indie/page/index.js",
+  "find": "const moduleGetAppType = typeof getApp();",
+  "replace": "const moduleGetAppType = typeof getApp;",
+  "why": "The independent subpackage page records typeof getApp (a function) instead of calling getApp(), so the documented getApp() === undefined before the main package loads is no longer observable."
+}

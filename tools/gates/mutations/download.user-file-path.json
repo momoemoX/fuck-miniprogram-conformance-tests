@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "downloadSourcePath: \"/bytes\"",
+  "replace": "downloadSourcePath: \"/plain\"",
+  "why": "Downloading the text/plain /plain body instead of the /bytes fixture writes different content into the user-data file, so the asserted byte content [0, 255, 13] no longer matches the file the DownloadTask reported as filePath."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.wxml",
+  "find": "data-buf=\"{{inspect.describe(bufVal)}}\"",
+  "replace": "data-buf=\"static\"",
+  "why": "The serial probe renders a constant for the buffer column, so the documented ArrayBuffer serialization the case asserts no longer matches."
+}

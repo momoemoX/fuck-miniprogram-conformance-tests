@@ -1,0 +1,6 @@
+{
+  "file": "components/event-advanced/host.wxml",
+  "find": "mark:leaf=\"leaf\"",
+  "replace": "mark:leaf=\"leaf2\"",
+  "why": "The leaf mark changes its value, so the in-component mark set the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.record(\"show\");",
+  "replace": "this.record(\"shows\");",
+  "why": "The navigation fixture page records a renamed show phase, so the documented back order (unload then show) the case asserts no longer matches."
+}

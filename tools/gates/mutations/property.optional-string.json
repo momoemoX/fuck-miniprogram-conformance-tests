@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "flexible: { type: Number, optionalTypes: [String] },",
+  "replace": "flexible: { type: Number },",
+  "why": "The flexible property drops its String optionalTypes, so a string assignment is no longer accepted and the case's expected value no longer matches."
+}

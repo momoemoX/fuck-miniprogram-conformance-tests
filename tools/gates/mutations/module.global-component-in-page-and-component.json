@@ -1,0 +1,6 @@
+{
+  "file": "app.json",
+  "find": "\"global-probe\": \"/components/global-probe/index\"",
+  "replace": "\"global-probe\": \"/components/error-probe/index\"",
+  "why": "app.json's global usingComponents entry now points at a different component, so the case's assertion that the globally registered component resolves inside both a page and a component no longer matches."
+}

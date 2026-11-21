@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "<checkbox id=\"native-cb-b\" value=\"b\" checked=\"{{control.checkboxB}}\"/>",
+  "replace": "<checkbox id=\"native-cb-b\" value=\"bb\" checked=\"{{control.checkboxB}}\"/>",
+  "why": "The group change detail carries checkbox value attributes; renaming b to bb changes the reported value set."
+}

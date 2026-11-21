@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.wxml",
+  "find": "data-number=\"{{quantity}}\"",
+  "replace": "data-number=\"{{quantity + 1}}\"",
+  "why": "The rendered dataset renders a shifted number, so the coerced rendered values the case asserts no longer match."
+}

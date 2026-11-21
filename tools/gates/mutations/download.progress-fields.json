@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "downloadProgressPath: \"/large\"",
+  "replace": "downloadProgressPath: \"/bytes\"",
+  "why": "Downloading the 3-byte /bytes fixture instead of the 524288-byte /large payload makes totalBytesExpectedToWrite report 3 instead of the asserted Content-Length 524288, so the progress-relation assertion fails."
+}

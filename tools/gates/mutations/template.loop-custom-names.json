@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{position + ':' + entry.code + ':' + entry.label}}\"",
+  "replace": "data-value=\"{{position + ':' + entry.code}}\"",
+  "why": "The template probe drops the item label from the loop rendering, so the custom for-item/for-index names the case asserts are no longer observable."
+}

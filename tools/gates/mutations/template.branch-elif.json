@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"one\"",
+  "replace": "data-value=\"onex\"",
+  "why": "The template probe changes the wx:elif branch content, so the documented elif branch the case asserts no longer matches."
+}

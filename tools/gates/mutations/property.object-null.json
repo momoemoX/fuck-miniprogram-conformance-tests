@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "object: Object,",
+  "replace": "",
+  "why": "The object property declaration is removed, so neither assign reaches data and the null the case asserts reads back as undefined."
+}

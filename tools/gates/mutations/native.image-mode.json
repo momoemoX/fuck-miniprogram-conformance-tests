@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "mode=\"{{control.image}}\"",
+  "replace": "mode=\"aspectFit\"",
+  "why": "The image mode attribute becomes a literal, so the second bound value the case asserts no longer reaches the control."
+}

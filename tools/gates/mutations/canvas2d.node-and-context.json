@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "type=\"2d\" id=\"canvas-2d\"",
+  "replace": "type=\"webgl\" id=\"canvas-2d\"",
+  "why": "The fixture canvas is no longer a 2d canvas, so the node/context surface (getContext, createImage, createImageData) the case asserts no longer matches."
+}

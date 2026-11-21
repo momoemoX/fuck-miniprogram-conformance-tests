@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "pairs: { a: 2, b: 5 },",
+  "replace": "pairs: { a: 2, b: 6 },",
+  "why": "The suite page changes an object entry, so the documented object iteration the case asserts no longer matches."
+}

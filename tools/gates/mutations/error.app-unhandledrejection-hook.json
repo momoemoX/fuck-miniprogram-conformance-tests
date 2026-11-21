@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "this.appRejections = this.appRejections || []",
+  "replace": "this.appRejectionsX = this.appRejectionsX || []",
+  "why": "App.onUnhandledRejection no longer records into appRejections, so the case's assertion that the App-level hook receives unhandled rejections loses its observation channel."
+}

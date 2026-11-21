@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "uploadExpectedFileBytes: 524288,",
+  "replace": "uploadExpectedFileBytes: 524289,",
+  "why": "The documented totalBytesExpectedToSend equals the written file size; detaching the assertion constant by one byte flips the equality relation while the write stays unchanged."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"bound\" class=\"state-instance\"",
+  "replace": "id=\"bound\"",
+  "why": "One of the two state instances loses the state-instance class, so the selectAllComponents count the case asserts no longer matches."
+}

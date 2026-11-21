@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": "<view id=\"rem-box\" style=\"width:3rem;height:12px\"/>",
+  "replace": "<view id=\"rem-box\" style=\"width:4rem;height:12px\"/>",
+  "why": "The rem-sized box uses a different rem width, so the root-font-size-driven widths the case asserts no longer match."
+}

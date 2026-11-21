@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"model-probe-peer\" model:value=\"{{modelText}}\"",
+  "replace": "id=\"model-probe-peer\" model:value=\"{{modelTextX}}\"",
+  "why": "The suite page binds the peer probe to an unknown field, so the shared parent field the case asserts no longer reaches the second child."
+}

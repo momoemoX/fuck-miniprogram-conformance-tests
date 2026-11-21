@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "settings: { own: true, priority: \"own\" },",
+  "replace": "settings: { own: true, priority: \"owned\" },",
+  "why": "The own settings default carries a different priority, so the untouched second instance's data isolation value the case asserts no longer matches."
+}

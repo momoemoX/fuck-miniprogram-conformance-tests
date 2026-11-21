@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/nested/reader.js",
+  "find": "module.exports = require(\"../shared\");",
+  "replace": "module.exports = Object.assign({}, require(\"../shared\"));",
+  "why": "The nested fixture re-exports a copy of the shared module instead of the module itself, so the case's assertion that a relative parent require resolves to the same singleton fails."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "data-value=\"{{submitted.value}}\"",
+  "replace": "data-value=\"{{submitted.value + 1}}\"",
+  "why": "The controls fixture renders an offset value, so the render snapshot the case compares against the logic-layer data no longer matches."
+}

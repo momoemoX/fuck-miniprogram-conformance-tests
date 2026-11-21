@@ -1,0 +1,6 @@
+{
+  "file": "components/family/child.js",
+  "find": "relations: { './parent': {type:'parent'} },",
+  "replace": "relations: { './parent': {type:'child'} },",
+  "why": "The child declares a mismatched relation type, so the re-created node no longer links and the reinsert trace the case asserts no longer matches."
+}

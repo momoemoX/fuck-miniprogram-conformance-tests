@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "invalidUrl: \"notaurl\"",
+  "replace": "invalidUrl: \"http://127.0.0.1:8123/plain\"",
+  "why": "Replacing the malformed url with a valid fixture URL lets the request complete normally, so the measured invalid-url rejection surface (sync throw or fail errMsg) is never exercised and the case fails."
+}

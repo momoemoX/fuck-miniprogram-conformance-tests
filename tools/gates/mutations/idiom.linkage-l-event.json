@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-linkage/parent.wxml",
+  "find": "bind:__l=\"__l\"",
+  "replace": "bind:__lx=\"__l\"",
+  "why": "The lifecycle-link binding no longer matches the child's triggerEvent(\"__l\"), so the parent-side __l method never runs and the linkage record stays empty."
+}

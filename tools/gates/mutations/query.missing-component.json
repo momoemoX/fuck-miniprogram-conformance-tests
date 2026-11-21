@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"decimal-field\"",
+  "replace": "id=\"not-present\"",
+  "why": "The mounted format-field component takes the probed id, so selectComponent no longer returns null and the missing-component result the case asserts flips."
+}

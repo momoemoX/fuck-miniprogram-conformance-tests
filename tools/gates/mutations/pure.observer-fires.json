@@ -1,0 +1,6 @@
+{
+  "file": "components/pure-state/index.js",
+  "find": "    _counter(value) {",
+  "replace": "    _counterGhost(value) {",
+  "why": "The pure-field observer key no longer matches the counter field, so the observation the case asserts never fires."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "wx:for=\"{{fruit}}\"",
+  "replace": "wx:for=\"{{fruits}}\"",
+  "why": "The suite page fixture list no longer binds the fruit data, so the reordered list the case writes never renders and the expected sequence is empty."
+}

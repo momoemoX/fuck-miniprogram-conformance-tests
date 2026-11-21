@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view bind:notice=\"outer\" capture-bind:notice=\"outerCapture\">",
+  "replace": "<view bind:notice=\"outer\">",
+  "why": "The outer capture listener is removed, so the documented capture-then-bubble order the case asserts loses its first entry."
+}

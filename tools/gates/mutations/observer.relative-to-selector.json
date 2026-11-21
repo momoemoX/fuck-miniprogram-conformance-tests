@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "top:40px;left:{{ioTargetLeft}}px",
+  "replace": "top:2000px;left:{{ioTargetLeft}}px",
+  "why": "The observed target is pinned far below the viewport, so it never intersects the reference node and no relative-to events are delivered."
+}

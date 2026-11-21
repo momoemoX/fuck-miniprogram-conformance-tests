@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxs-events.wxs",
+  "find": "  return false;",
+  "replace": "  return true;",
+  "why": "The WXS responder stops returning false, so the touch event bubbles to the logic layer and the documented return-false-stops-bubbling behaviour breaks."
+}

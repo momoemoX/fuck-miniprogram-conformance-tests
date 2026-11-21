@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bind:ping=\"advBindOuter\"",
+  "replace": "bind:ping=\"advBindOuter2\"",
+  "why": "The outer regular bind binds an unknown handler, so the mixed bind/mut-bind order the case asserts loses its last entry."
+}

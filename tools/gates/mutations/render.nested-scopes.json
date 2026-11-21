@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-value=\"{{group.label + item}}\"",
+  "replace": "data-value=\"{{item}}\"",
+  "why": "The suite page drops the outer scope from the nested rendering, so the nested wx:for scope the case asserts is no longer observable."
+}

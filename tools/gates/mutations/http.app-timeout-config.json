@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/http-fixtures.js",
+  "find": "appTimeoutUrl: \"/delayed?ms=4500\",",
+  "replace": "appTimeoutUrl: \"/plain\",",
+  "why": "An instantly-answering endpoint cannot be cut off by the app.json networkTimeout, flipping the timeout outcome."
+}

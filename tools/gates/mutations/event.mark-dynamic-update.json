@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "mark:dyn=\"{{advDynMark}}\"",
+  "replace": "mark:dyn=\"static\"",
+  "why": "The dynamic mark becomes a literal, so the mark no longer follows page data updates and the three-step trace the case asserts no longer matches."
+}

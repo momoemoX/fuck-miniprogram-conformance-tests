@@ -1,0 +1,6 @@
+{
+  "file": "components/reuse-list/index.wxml",
+  "find": "wx:for=\"{{positions}}\" class=\"position\"",
+  "replace": "wx:for=\"{{positions}}\" wx:key=\"code\" class=\"position\"",
+  "why": "The reuse fixture adds a wx:key to its positional list, so instances follow keys instead of positions and the documented positional reuse identity breaks."
+}

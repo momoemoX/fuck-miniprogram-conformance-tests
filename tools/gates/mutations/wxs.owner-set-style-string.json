@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "strBox.setStyle(\"width:44px;height:14px;\");",
+  "replace": "strBox.setStyle(\"width:45px;height:14px;\");",
+  "why": "The WXS handler applies a different inline style string, so the setStyle string form the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/formatters/decimal.js",
+  "find": "display() {return 'base10/' + this.data.amount.toString(10);}",
+  "replace": "display() {return 'base10x/' + this.data.amount.toString(10);}",
+  "why": "The default formatter renders a different prefix, so the default generic result the case asserts no longer matches."
+}

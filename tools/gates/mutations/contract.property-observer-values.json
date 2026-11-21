@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "this.propertyChanges.push([value, previous]);",
+  "replace": "this.propertyChanges.push([value]);",
+  "why": "The property observer no longer records the previous value, so the observer value pairs the case asserts no longer match."
+}

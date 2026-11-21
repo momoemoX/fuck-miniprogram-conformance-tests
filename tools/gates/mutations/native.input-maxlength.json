@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "maxlength=\"{{control.input}}\"",
+  "replace": "maxlength=\"7\"",
+  "why": "The input maxlength attribute becomes a literal, so the second bound value the case asserts no longer reaches the control."
+}

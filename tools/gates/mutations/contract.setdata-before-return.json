@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "b: 2,",
+  "replace": "b: 22,",
+  "why": "The contract probe starts with a different b value, so the synchronous setData visibility the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "id=\"native-checkbox\" checked=\"{{control.checkbox}}\"",
+  "replace": "id=\"native-checkbox\" checked=\"{{true}}\"",
+  "why": "The checkbox checked attribute is pinned true, so the second bound value (false) the case asserts no longer reaches the control."
+}

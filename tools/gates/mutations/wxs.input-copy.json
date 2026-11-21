@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/format.wxs",
+  "find": "  value.items.push(7);",
+  "replace": "",
+  "why": "The WXS copy probe no longer mutates the copied argument, so the documented copy-in behaviour of WXS function arguments the case asserts no longer matches."
+}

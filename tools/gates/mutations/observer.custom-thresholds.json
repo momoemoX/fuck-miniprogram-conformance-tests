@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"io-root\" style=\"position:fixed;top:0;left:200px;width:100px;height:100px\"",
+  "replace": "id=\"io-root\" style=\"position:fixed;top:0;left:205px;width:100px;height:100px\"",
+  "why": "The reference root shifts so the case's step positions produce different overlap ratios, and the threshold-crossing sequence the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "return this.data.filtered;",
+  "replace": "return \"static\";",
+  "why": "The filter-installed method no longer reads the filtered data, so the method result the case asserts no longer matches."
+}

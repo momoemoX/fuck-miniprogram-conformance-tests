@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/style-page-apply.js",
+  "find": "styleIsolation: \"page-apply-shared\",",
+  "replace": "styleIsolation: \"isolated\",",
+  "why": "The page-apply-shared mode is replaced by isolated, so the page rule no longer applies inside the component and the width the case asserts changes."
+}

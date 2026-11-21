@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "module.exports.upper = function(s) { return s.toUpperCase(); }",
+  "replace": "module.exports.upper = function(s) { return s; }",
+  "why": "The inline WXS module drops the case conversion, so the documented inline WXS module behaviour the case asserts no longer matches."
+}

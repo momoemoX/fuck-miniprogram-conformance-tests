@@ -1,0 +1,6 @@
+{
+  "file": "pages/tab/index.js",
+  "find": "this.setData({ visits: this.data.visits + 1 });",
+  "replace": "this.setData({ visits: this.data.visits + 2 });",
+  "why": "The tab fixture page counts two visits per show, so the case's assertion that switchTab reuses the same tab page instance (visit count continuing 1 then 2) no longer matches."
+}

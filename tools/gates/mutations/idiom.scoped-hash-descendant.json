@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-scoped/index.wxss",
+  "find": ".idiom-scoped-root.data-v9x2k1 .idiom-scoped-leaf { width: 64px; height: 6px; }",
+  "replace": ".idiom-scoped-root.data-v9x2k1 .idiom-scoped-leaf { width: 72px; height: 6px; }",
+  "why": "The descendant rule under the compound data-v hash selector no longer produces the recorded width, so the hash-scoped subtree stops matching the compiled scoped-style contract."
+}

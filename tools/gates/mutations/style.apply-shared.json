@@ -1,0 +1,6 @@
+{
+  "file": "components/styles/sharing.js",
+  "find": "options:{styleIsolation:'apply-shared'}",
+  "replace": "options:{styleIsolation:'isolated'}",
+  "why": "The component no longer applies shared page styles, so the page-rule width the case asserts falls back to the local width."
+}

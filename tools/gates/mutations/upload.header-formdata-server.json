@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "uploadHeaderValue: \"olive\"",
+  "replace": "uploadHeaderValue: \"mutated-header\"",
+  "why": "The custom request header now arrives at the fixture server with a different value than the asserted \"olive\" literal, so the server-echoed uploadHeader no longer matches and the case fails."
+}

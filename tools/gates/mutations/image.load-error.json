@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "imageMissingSrc: \"/fixtures/visual-sample-missing.png\",",
+  "replace": "imageMissingSrc: \"/fixtures/visual-sample.png\",",
+  "why": "Pointing the error probe at an existing image means binderror never fires and the case fails to observe it."
+}

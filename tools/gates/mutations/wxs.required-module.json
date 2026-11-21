@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/arithmetic.wxs",
+  "find": "var total = 0;",
+  "replace": "var total = 1;",
+  "why": "The WXS module required by format.wxs changes its sum, so the documented required-module composition the case asserts no longer matches."
+}

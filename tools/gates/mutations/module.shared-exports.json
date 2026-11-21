@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/module-consumer.js",
+  "find": "return state.counter;",
+  "replace": "return -1 + state.counter;",
+  "why": "The consumer fixture no longer reads the shared module's counter faithfully, so the case's assertion that two require paths share one module state breaks."
+}

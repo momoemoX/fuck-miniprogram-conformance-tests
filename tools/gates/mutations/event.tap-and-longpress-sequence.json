@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "bindtap=\"evtTouch\" bindlongpress=\"evtTouch\"",
+  "replace": "bindtap=\"evtTouch\"",
+  "why": "The longpress binding is removed, so the longpress sequence the case asserts never completes."
+}

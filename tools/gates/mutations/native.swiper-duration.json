@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "duration=\"{{control.swiper}}\"",
+  "replace": "duration=\"180\"",
+  "why": "The swiper duration attribute becomes a literal, so the second bound value the case asserts no longer reaches the control."
+}

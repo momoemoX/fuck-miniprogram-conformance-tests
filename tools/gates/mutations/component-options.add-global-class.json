@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/global-class.js",
+  "find": "addGlobalClass: true,",
+  "replace": "addGlobalClass: false,",
+  "why": "Without addGlobalClass the app/page classes no longer apply inside the component, so the global-class widths the case asserts fall back to the local rule."
+}

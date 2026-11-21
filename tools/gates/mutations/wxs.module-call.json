@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/format.wxs",
+  "find": "function label(value) { return '[' + value + ']'; }",
+  "replace": "function label(value) { return '(' + value + ')'; }",
+  "why": "The WXS module changes its output format, so the documented WXS module function call the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/stamp.wxml",
+  "find": "id=\"stamp\"",
+  "replace": "id=\"stamp-x\"",
+  "why": "One of the batch-selected node ids changes, so the exec result row that must carry id=stamp comes back null."
+}

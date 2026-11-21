@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "socketUnreachableUrl: \"ws://127.0.0.1:9\"",
+  "replace": "socketUnreachableUrl: \"ws://127.0.0.1:8124\"",
+  "why": "Pointing the case at the live echo server lets the connection open successfully, so onError never fires for an unreachable port and the case reports [false, ...] instead of the documented error event with the measured errMsg."
+}

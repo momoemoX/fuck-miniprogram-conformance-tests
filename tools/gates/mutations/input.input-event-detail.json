@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/batch3-fixtures.js",
+  "find": "inputAssert: \"suite-input\",",
+  "replace": "inputAssert: \"assert-mismatch\",",
+  "why": "The assertion constant must match what the driver types; detaching it flips the typed-value relation while the write stays identical."
+}

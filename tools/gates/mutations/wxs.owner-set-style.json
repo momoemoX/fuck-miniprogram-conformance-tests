@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "width: 20 + newVal * 10 + \"px\",",
+  "replace": "width: 20 + newVal * 5 + \"px\",",
+  "why": "The WXS handler computes a different width, so the instance.setStyle result the case asserts no longer matches."
+}

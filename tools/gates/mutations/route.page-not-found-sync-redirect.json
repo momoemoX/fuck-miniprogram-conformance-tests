@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "\"/pages/suite/index?fromNotFound=1\"",
+  "replace": "\"/pages/suite/index?fromNotFound=2\"",
+  "why": "The fixture's synchronous recovery redirect loses the documented fromNotFound=1 marker, so the entry options the case reads after the cold redirect no longer match."
+}

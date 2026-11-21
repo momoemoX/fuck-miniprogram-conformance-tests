@@ -1,0 +1,6 @@
+{
+  "file": "components/event-boundary/index.wxml",
+  "find": "<inner-boundary wx:if=\"{{nested}}\" id=\"inner\"/>",
+  "replace": "<inner-boundary wx:if=\"{{nested}}\" id=\"inner\" bind:probe=\"inside\"/>",
+  "why": "The inner component's own tag gains a probe listener, so a non-bubbling event is now recorded and the default no-bubbling isolation the case asserts no longer holds."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "pages/tab/index.js",
+  "find": "if (journey) journey(this.data.visits);",
+  "replace": "if (journey) journey(this.data.visits + 1);",
+  "why": "The tab fixture page reports a visit count off by one, so the case's assertion that reLaunch opens the tab page once with the expected visit report no longer matches."
+}

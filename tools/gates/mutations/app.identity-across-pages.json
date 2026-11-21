@@ -1,0 +1,6 @@
+{
+  "file": "pages/lifecycle/index.js",
+  "find": "this.appToken = app ? app.crossToken : null;",
+  "replace": "this.appToken = app ? \"mutated-token\" : null;",
+  "why": "The navigation fixture page no longer copies getApp().crossToken, so the case's check that the App instance is shared with a newly opened page loses its identity propagation."
+}

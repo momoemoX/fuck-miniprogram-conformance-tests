@@ -1,0 +1,6 @@
+{
+  "file": "components/group-probe/seen.wxs",
+  "find": "ownerInstance.callMethod(\"onSeen\", newValue);",
+  "replace": "ownerInstance.callMethod(\"onSeen\", newValue + 1);",
+  "why": "The WXS change:prop observer reports shifted values, so the separated and grouped setData traces the case asserts no longer match."
+}

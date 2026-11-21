@@ -1,0 +1,6 @@
+{
+  "file": "pages/comp-page/index.js",
+  "find": "value: \"none\",",
+  "replace": "value: \"some\",",
+  "why": "The Component()-page fixture changes the default value of the code property, so the case's assertion on documented property defaults when the query omits them no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/family/parent.js",
+  "find": "getRelationNodes('./child')",
+  "replace": "getRelationNodes('./nope')",
+  "why": "names() queries a relation path that is not declared, so the child membership the case asserts no longer matches."
+}

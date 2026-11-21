@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/constructor.js",
+  "find": "module.exports = Counter;",
+  "replace": "module.exports = function Wrapped() { return new Counter(); };",
+  "why": "The fixture module exports a wrapper that constructs instances of an inner constructor, so instances of one require are no longer instanceof the exported callable."
+}

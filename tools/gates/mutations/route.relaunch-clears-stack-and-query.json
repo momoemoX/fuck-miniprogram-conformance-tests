@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "app.reLaunchProbe.onSuiteUnload();",
+  "replace": "app.reLaunchProbe.onSuiteUnloadMissed();",
+  "why": "The suite page fixture no longer notifies the reLaunch probe when it unloads, so the case's assertion that reLaunch unloads every page including the suite page no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/idioms-values.js",
+  "find": "ehSidA: \"sid-alpha\"",
+  "replace": "ehSidA: \"sid-alpha-x\"",
+  "why": "The data-sid routing key for the first node is renamed, so the single dispatched handler records a sid that no longer matches the compiled node identity table."
+}

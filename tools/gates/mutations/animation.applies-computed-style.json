@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "animation=\"{{animData}}\"",
+  "replace": "",
+  "why": "The animation binding is removed from #animated, so the keyframe data never reaches the node and the computed transform the case waits for never appears."
+}

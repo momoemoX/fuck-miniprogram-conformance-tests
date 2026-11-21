@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "socketLateSendPayload: \"suite-socket-late\"",
+  "replace": "socketLateSendPayload: \"mutated-late\"",
+  "why": "The pre-close echo roundtrip now returns \"mutated-late\" instead of the asserted \"suite-socket-late\" literal, so the case fails before the post-close send surface (fail errMsg / throw / no-op) can be measured."
+}

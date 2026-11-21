@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "size=\"{{iconSize}}\"",
+  "replace": "size=\"{{20}}\"",
+  "why": "Hard-coding the icon size breaks the documented size-to-box scaling relation the case asserts."
+}

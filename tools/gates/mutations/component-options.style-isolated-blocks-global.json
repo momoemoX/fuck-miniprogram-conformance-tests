@@ -1,0 +1,6 @@
+{
+  "file": "components/options-probe/style-isolated.js",
+  "find": "styleIsolation: \"isolated\",",
+  "replace": "styleIsolation: \"shared\",",
+  "why": "The isolated mode is replaced by shared, so the app-level class now leaks into the component and the blocked widths the case asserts no longer hold."
+}

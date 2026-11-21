@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "generic:formatter=\"hex-format\"",
+  "replace": "generic:formatter=\"hex-format-x\"",
+  "why": "The generic formatter binding points at an unregistered component, so the hex override result the case asserts falls back to the default formatter."
+}

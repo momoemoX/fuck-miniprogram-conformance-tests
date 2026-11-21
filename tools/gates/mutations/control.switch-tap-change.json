@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "      switch: false,",
+  "replace": "      switch: true,",
+  "why": "The switch fixture starts from the bound false state; starting true flips the value the first tap reports."
+}

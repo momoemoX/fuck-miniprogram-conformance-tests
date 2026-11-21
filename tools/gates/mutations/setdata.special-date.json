@@ -1,0 +1,6 @@
+{
+  "file": "components/serial-probe/index.wxml",
+  "find": "data-date=\"{{inspect.describe(dateVal)}}\"",
+  "replace": "data-date=\"static\"",
+  "why": "The serial probe renders a constant for the date column, so the documented Date serialization the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/net-fixtures.js",
+  "find": "socketServerCloseRequest: \"suite-close:3001:server-closing\"",
+  "replace": "socketServerCloseRequest: \"suite-closeX:3001:server-closing\"",
+  "why": "The mutated request no longer matches the echo server's suite-close: prefix, so the server never closes the link, no server-initiated close event arrives and the case reports its no-server-close sentinel instead of the asserted code 3001 / reason \"server-closing\"."
+}

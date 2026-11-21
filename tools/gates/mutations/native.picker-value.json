@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "value=\"{{control.picker}}\"",
+  "replace": "value=\"0\"",
+  "why": "The picker value attribute becomes a literal, so the second bound value the case asserts no longer reaches the control."
+}

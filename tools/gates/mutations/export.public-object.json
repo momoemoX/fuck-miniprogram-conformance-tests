@@ -1,0 +1,6 @@
+{
+  "file": "components/export-probe/index.js",
+  "find": "exported: true,",
+  "replace": "exported: false,",
+  "why": "The exported object no longer reports exported=true, so the export payload the case asserts no longer matches."
+}

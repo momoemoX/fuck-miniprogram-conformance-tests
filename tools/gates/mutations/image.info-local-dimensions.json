@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/image-fixtures.js",
+  "find": "localImage: \"/fixtures/visual-sample.png\",",
+  "replace": "localImage: \"/fixtures/visual-sample-missing.png\",",
+  "why": "A missing packaged image cannot resolve to the measured 60x30 dimensions; the documented width/height flip to an error path."
+}

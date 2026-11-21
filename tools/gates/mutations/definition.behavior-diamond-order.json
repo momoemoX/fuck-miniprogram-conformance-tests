@@ -1,0 +1,6 @@
+{
+  "file": "components/definition-probe/index.js",
+  "find": "behaviors: [left, right, filter],",
+  "replace": "behaviors: [right, left, filter],",
+  "why": "The diamond behavior list registers right before left, so the documented behavior execution order the case asserts no longer matches."
+}

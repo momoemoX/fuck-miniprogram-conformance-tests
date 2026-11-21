@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-flat/index.wxml",
+  "find": "data-value=\"{{item.a}}:{{item.b}}:{{item.d}}\"",
+  "replace": "data-value=\"{{item.a}}:{{item.q}}:{{item.d}}\"",
+  "why": "The flattened per-item single-letter field b is renamed to the missing q, so row rendering no longer follows the render-computed single-letter row objects (item.a/item.b/item.d)."
+}

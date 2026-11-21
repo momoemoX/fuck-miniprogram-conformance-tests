@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "free=\"{{definitionInputs.free}}\"",
+  "replace": "free=\"{{definitionInputs.text}}\"",
+  "why": "The free attribute is bound to the empty text input instead of the false input, so the false value the case asserts no longer reaches the component."
+}

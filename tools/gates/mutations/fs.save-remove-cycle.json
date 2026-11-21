@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "canvas-id=\"swatch\"",
+  "replace": "canvas-id=\"swatch-x\"",
+  "why": "The legacy canvas id changes, so the canvasToTempFilePath export the save/remove cycle starts from can no longer resolve its source canvas."
+}

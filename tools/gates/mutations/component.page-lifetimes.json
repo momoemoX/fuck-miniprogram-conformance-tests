@@ -1,0 +1,6 @@
+{
+  "file": "components/page-probe/index.js",
+  "find": "this.report(\"show\");",
+  "replace": "this.report(\"shown\");",
+  "why": "The component pageLifetimes show reports a different event name, so the page show/hide trace the case asserts no longer matches."
+}

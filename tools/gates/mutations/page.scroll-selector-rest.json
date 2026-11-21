@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/ui-fixtures.js",
+  "find": "scrollToSelectorArgs: { selector: \"#run\", duration: 0 },",
+  "replace": "scrollToSelectorArgs: { selector: \"#suite-nonexistent\", duration: 0 },",
+  "why": "A selector that matches nothing changes the documented selector-form scroll outcome, so the measured rest-position relation no longer holds."
+}

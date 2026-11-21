@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "data-role=\"touch\"",
+  "replace": "data-role=\"touch2\"",
+  "why": "The touch target's dataset role changes, so the documented currentTarget dataset field the case asserts no longer matches."
+}

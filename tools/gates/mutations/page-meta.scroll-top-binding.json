@@ -1,0 +1,6 @@
+{
+  "file": "pages/meta-page/index.wxml",
+  "find": " scroll-top=\"{{metaScrollTop}}\"",
+  "replace": "",
+  "why": "The page-meta scroll-top binding is removed, so the bound scroll position never scrolls the page and the scroll log the case waits for stays empty."
+}

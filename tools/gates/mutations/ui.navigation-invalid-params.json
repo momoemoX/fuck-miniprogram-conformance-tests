@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/ui-fixtures.js",
+  "find": "navInvalidTitle: {},",
+  "replace": "navInvalidTitle: { title: \"suite\" },",
+  "why": "Providing the documented required title changes the failing title leg into a resolving one, flipping the measured pair."
+}

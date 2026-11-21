@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "canvas-id=\"swatch\"",
+  "replace": "canvas-id=\"swatch-x\"",
+  "why": "The legacy canvas id changes, so canvasToTempFilePath has no source canvas and the PNG export the case asserts fails."
+}

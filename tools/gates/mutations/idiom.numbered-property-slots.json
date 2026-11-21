@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-numprops/index.wxml",
+  "find": "data-name=\"{{xs.b(i.p1, 'none')}}\"",
+  "replace": "data-name=\"{{i.p1}}\"",
+  "why": "The numbered-slot default applier is bypassed, so an absent i.p1 slot no longer renders the documented fallback and the phase without p1 loses its name value."
+}

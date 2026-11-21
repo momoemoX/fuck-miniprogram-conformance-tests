@@ -1,0 +1,6 @@
+{
+  "file": "components/contract/index.js",
+  "find": "this.pairs.push([a, b]);",
+  "replace": "this.pairs.push([a, b + 1]);",
+  "why": "The multi-field observer records a shifted b, so the current-value pair delivered on a single-field update no longer matches."
+}

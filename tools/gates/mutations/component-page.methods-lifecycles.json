@@ -1,0 +1,6 @@
+{
+  "file": "pages/comp-page/index.js",
+  "find": "this.phases.push(\"onLoad\");",
+  "replace": "this.phases.push(\"onLoads\");",
+  "why": "The Component()-page fixture records a renamed onLoad phase, so the documented Component-page methods/lifetimes order the case asserts no longer matches."
+}

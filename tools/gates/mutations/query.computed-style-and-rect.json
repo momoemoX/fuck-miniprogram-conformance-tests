@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "border-radius:6px",
+  "replace": "border-radius:7px",
+  "why": "The probed node's border-radius changes, so the computedStyle value the case asserts no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/template-probe/index.wxml",
+  "find": "data-value=\"{{'left}}right'}}\"",
+  "replace": "data-value=\"{{'leftXright'}}\"",
+  "why": "The template probe removes the braces inside the string literal, so the documented brace-escaping behaviour the case asserts is no longer exercised."
+}

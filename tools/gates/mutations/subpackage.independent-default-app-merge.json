@@ -1,0 +1,6 @@
+{
+  "file": "indie/page/index.js",
+  "find": "defaultApp.indieMark = \"set-before-main\";",
+  "replace": "defaultApp.indieMark = \"mutated-before-main\";",
+  "why": "The independent subpackage page no longer writes the expected marker onto the default App object, so the documented merge of cold-start mutations into the main App() is unobservable."
+}

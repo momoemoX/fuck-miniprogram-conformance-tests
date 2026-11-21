@@ -1,0 +1,6 @@
+{
+  "file": "components/idiom-tmpl/utils.wxs",
+  "find": "return stack === '' ? 'view' : stack + ',view';",
+  "replace": "return stack;",
+  "why": "The WXS depth tracker no longer extends the container stack, so nested dispatches stay at level-0 templates and the rendered kind@path markers flatten instead of recording the recursion depth."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/error-probe/index.js",
+  "find": "value === \"throw-observer\"",
+  "replace": "value === \"throw-observer-never\"",
+  "why": "The probe observer no longer throws for the wired value, so the case's observation that a throwing observer is reported and the component recovers can no longer be exercised."
+}

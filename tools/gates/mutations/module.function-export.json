@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/modules/function.js",
+  "find": "return left + \"/\" + right;",
+  "replace": "return right + \"/\" + left;",
+  "why": "The fixture function module swaps its argument order, so the case's assertion on the exported function's behaviour no longer matches."
+}

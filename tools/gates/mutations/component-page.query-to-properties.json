@@ -1,0 +1,6 @@
+{
+  "file": "pages/comp-page/index.wxml",
+  "find": "data-count=\"{{count}}\"",
+  "replace": "data-count=\"999\"",
+  "why": "The Component()-page fixture no longer renders its count property into the node dataset, so the case's assertion that query parameters land in properties and render breaks."
+}

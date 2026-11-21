@@ -1,0 +1,6 @@
+{
+  "file": "components/animate-probe/index.wxss",
+  "find": "  width: 24px;",
+  "replace": "  width: 25px;",
+  "why": "The component-scoped keyframe target's base width changes, so the width the case asserts after clearAnimation no longer matches."
+}

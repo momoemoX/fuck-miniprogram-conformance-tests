@@ -1,0 +1,6 @@
+{
+  "file": "components/wxs-responder/handler.wxs",
+  "find": "flag.addClass(\"wide\")",
+  "replace": "flag.addClass(\"widex\")",
+  "why": "The WXS handler toggles a class the fixture styles never match, so the addClass/removeClass observation the case asserts no longer changes."
+}

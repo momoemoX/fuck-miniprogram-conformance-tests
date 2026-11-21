@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/idioms-values.js",
+  "find": "interpHandlerA: \"__idiomTapA\"",
+  "replace": "interpHandlerA: \"__idiomTapAX\"",
+  "why": "The data-bound handler name no longer matches any page method, so the interpolated bindtap=\"{{...}}\" never dispatches and the tap trace stays empty."
+}

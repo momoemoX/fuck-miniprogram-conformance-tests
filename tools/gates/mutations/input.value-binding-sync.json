@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "id=\"bound-input\" value=\"{{boundInput}}\"",
+  "replace": "id=\"bound-input\" value=\"{{boundInput}}x\"",
+  "why": "The bound input's value binding carries a suffix, so the rendered property value the case asserts no longer matches the data."
+}
