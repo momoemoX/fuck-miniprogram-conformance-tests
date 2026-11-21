@@ -5377,5 +5377,90 @@ module.exports = {
   "worker.arraybuffer-transfer": [
     12,
     12
-  ]
+  ],
+  "storage.batch-sync-roundtrip": {
+    "isArray": true,
+    "values": [
+      "alpha",
+      42,
+      {
+        "ok": true,
+        "list": [
+          1,
+          2
+        ]
+      }
+    ],
+    "absentEmpty": true,
+    "singleMatches": true
+  },
+  "storage.batch-async-roundtrip": {
+    "setOk": true,
+    "getOk": true,
+    "values": [
+      "beta",
+      [
+        "x",
+        9
+      ]
+    ],
+    "absentEmpty": true
+  },
+  "window.resize-listener-and-off": {
+    "beforeOff": [
+      "landscape",
+      "portrait"
+    ],
+    "afterOffCount": 0
+  },
+  "observer.wx-create-intersection": {
+    "sawInside": true,
+    "sawOutside": true,
+    "afterDisconnect": 0
+  },
+  "audio.web-audio-context-graph": {
+    "hasSampleRate": true,
+    "gainValue": 0.25,
+    "bufferLength": 128,
+    "sampleEcho": 0.5
+  },
+  "cache.manager-rules-and-match": {
+    "hasRuleId": true,
+    "hitMatched": true,
+    "missMatched": false,
+    "afterDeleteMatched": false
+  },
+  "runtime.idle-callback-and-cancel": {
+    "fired": true,
+    "deadlineValid": true,
+    "cancelledFired": false
+  },
+  "route.after-page-unload-and-off": {
+    "beforeOff": [
+      "pages/lifecycle/index"
+    ],
+    "afterOffCount": 0
+  },
+  "network.udp-loopback-roundtrip": {
+    "validPort": true,
+    "received": "suite-udp-ping"
+  },
+  "network.tcp-fixture-http-read": {
+    "statusOk": true,
+    "hasBody": true
+  },
+  "socket.global-echo-and-close": {
+    "sequence": [
+      "open",
+      "suite-global-socket"
+    ],
+    "closeInfo": {
+      "code": 1000,
+      "reason": "global-done"
+    }
+  },
+  "socket.global-error-unreachable": {
+    "errored": true,
+    "hasErrMsg": true
+  }
 };

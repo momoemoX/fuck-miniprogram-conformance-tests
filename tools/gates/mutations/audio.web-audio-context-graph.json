@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "webAudioGain: 0.25,",
+  "replace": "webAudioGain: 0.75,",
+  "why": "Changing the GainNode gain input flips the observed gainValue."
+}

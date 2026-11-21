@@ -1627,6 +1627,30 @@
         }
       ],
       "rationale": "The suite calls wx.removeTabBarBadge through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "batchSetStorage",
+      "kind": "suite-dynamic",
+      "to": "wx.batchSetStorage",
+      "evidence": [
+        {
+          "file": "cases/api-longtail.js",
+          "line": 48
+        }
+      ],
+      "rationale": "The suite calls wx.batchSetStorage through cases/support.js call(wx, ...)."
+    },
+    {
+      "member": "batchGetStorage",
+      "kind": "suite-dynamic",
+      "to": "wx.batchGetStorage",
+      "evidence": [
+        {
+          "file": "cases/api-longtail.js",
+          "line": 49
+        }
+      ],
+      "rationale": "The suite calls wx.batchGetStorage through cases/support.js call(wx, ...)."
     }
   ]
 }

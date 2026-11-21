@@ -4366,6 +4366,78 @@
       "status": "PASS",
       "expected": "[12,12]",
       "actual": "[12,12]"
+    },
+    {
+      "id": "storage.batch-sync-roundtrip",
+      "status": "PASS",
+      "expected": "{\"isArray\":true,\"values\":[\"alpha\",42,{\"ok\":true,\"list\":[1,2]}],\"absentEmpty\":true,\"singleMatches\":true}",
+      "actual": "{\"isArray\":true,\"values\":[\"alpha\",42,{\"ok\":true,\"list\":[1,2]}],\"absentEmpty\":true,\"singleMatches\":true}"
+    },
+    {
+      "id": "storage.batch-async-roundtrip",
+      "status": "PASS",
+      "expected": "{\"setOk\":true,\"getOk\":true,\"values\":[\"beta\",[\"x\",9]],\"absentEmpty\":true}",
+      "actual": "{\"setOk\":true,\"getOk\":true,\"values\":[\"beta\",[\"x\",9]],\"absentEmpty\":true}"
+    },
+    {
+      "id": "window.resize-listener-and-off",
+      "status": "PASS",
+      "expected": "{\"beforeOff\":[\"landscape\",\"portrait\"],\"afterOffCount\":0}",
+      "actual": "{\"beforeOff\":[\"landscape\",\"portrait\"],\"afterOffCount\":0}"
+    },
+    {
+      "id": "observer.wx-create-intersection",
+      "status": "PASS",
+      "expected": "{\"sawInside\":true,\"sawOutside\":true,\"afterDisconnect\":0}",
+      "actual": "{\"sawInside\":true,\"sawOutside\":true,\"afterDisconnect\":0}"
+    },
+    {
+      "id": "audio.web-audio-context-graph",
+      "status": "PASS",
+      "expected": "{\"hasSampleRate\":true,\"gainValue\":0.25,\"bufferLength\":128,\"sampleEcho\":0.5}",
+      "actual": "{\"hasSampleRate\":true,\"gainValue\":0.25,\"bufferLength\":128,\"sampleEcho\":0.5}"
+    },
+    {
+      "id": "cache.manager-rules-and-match",
+      "status": "PASS",
+      "expected": "{\"hasRuleId\":true,\"hitMatched\":true,\"missMatched\":false,\"afterDeleteMatched\":false}",
+      "actual": "{\"hasRuleId\":true,\"hitMatched\":true,\"missMatched\":false,\"afterDeleteMatched\":false}"
+    },
+    {
+      "id": "runtime.idle-callback-and-cancel",
+      "status": "PASS",
+      "expected": "{\"fired\":true,\"deadlineValid\":true,\"cancelledFired\":false}",
+      "actual": "{\"fired\":true,\"deadlineValid\":true,\"cancelledFired\":false}"
+    },
+    {
+      "id": "route.after-page-unload-and-off",
+      "status": "PASS",
+      "expected": "{\"beforeOff\":[\"pages/lifecycle/index\"],\"afterOffCount\":0}",
+      "actual": "{\"beforeOff\":[\"pages/lifecycle/index\"],\"afterOffCount\":0}"
+    },
+    {
+      "id": "network.udp-loopback-roundtrip",
+      "status": "PASS",
+      "expected": "{\"validPort\":true,\"received\":\"suite-udp-ping\"}",
+      "actual": "{\"validPort\":true,\"received\":\"suite-udp-ping\"}"
+    },
+    {
+      "id": "network.tcp-fixture-http-read",
+      "status": "PASS",
+      "expected": "{\"statusOk\":true,\"hasBody\":true}",
+      "actual": "{\"statusOk\":true,\"hasBody\":true}"
+    },
+    {
+      "id": "socket.global-echo-and-close",
+      "status": "PASS",
+      "expected": "{\"sequence\":[\"open\",\"suite-global-socket\"],\"closeInfo\":{\"code\":1000,\"reason\":\"global-done\"}}",
+      "actual": "{\"sequence\":[\"open\",\"suite-global-socket\"],\"closeInfo\":{\"code\":1000,\"reason\":\"global-done\"}}"
+    },
+    {
+      "id": "socket.global-error-unreachable",
+      "status": "PASS",
+      "expected": "{\"errored\":true,\"hasErrMsg\":true}",
+      "actual": "{\"errored\":true,\"hasErrMsg\":true}"
     }
   ]
 }

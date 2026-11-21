@@ -4,7 +4,7 @@ A black-box test suite for independent implementations of the Mini Program base 
 
 ## Run
 
-The suite holds **725 observed cases** across **72 in-scope clauses** (87.8% usage-weighted coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
+The suite holds **737 observed cases** across **74 in-scope clauses** (87.8% usage-weighted coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
 
 1. Open the repository root as a Mini Program project. Select base library **3.7.12** and launch `pages/suite/index` with a fresh page stack.
 2. Tap **Run suite**. The navigation cases open another page and return automatically.

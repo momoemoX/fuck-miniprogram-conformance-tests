@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "udpPayload: \"suite-udp-ping\",",
+  "replace": "udpPayload: \"mutated-udp-ping\",",
+  "why": "Changing the UDP datagram payload changes the message echoed back on loopback."
+}

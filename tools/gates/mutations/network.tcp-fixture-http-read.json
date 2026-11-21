@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "tcpRequestPath: \"/plain\",",
+  "replace": "tcpRequestPath: \"/missing\",",
+  "why": "Requesting /missing over TCP returns HTTP 404 without the expected body, flipping statusOk and hasBody."
+}

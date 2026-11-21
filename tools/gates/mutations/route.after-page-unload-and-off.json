@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "unloadTargetRoute: \"pages/lifecycle/index\",",
+  "replace": "unloadTargetRoute: \"pages/surface/index\",",
+  "why": "Navigating to a different route changes the unloaded page path reported by onAfterPageUnload."
+}

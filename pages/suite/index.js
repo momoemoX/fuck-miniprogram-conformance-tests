@@ -61,6 +61,7 @@ const { imageInfo } = require("../../cases/image-info");
 const { idiomsView } = require("../../cases/idioms-view");
 const { idiomsComposition } = require("../../cases/idioms-composition");
 const { idiomsStyling } = require("../../cases/idioms-styling");
+const { apiLongtail } = require("../../cases/api-longtail");
 const { httpErrors } = require("../../cases/http-errors");
 const { uploadAdvanced } = require("../../cases/upload-advanced");
 const { downloadAdvanced } = require("../../cases/download-advanced");
@@ -317,6 +318,7 @@ Page({
       await idiomsView(this, check);
       await idiomsComposition(this, check);
       await idiomsStyling(this, check);
+      await apiLongtail(this, config, check);
       // Destructive-stack reLaunch cases replace this page instance with a fresh
       // pages/suite/index, so they MUST run last after every case that uses `this`.
       await reLaunchBoundaries(check);

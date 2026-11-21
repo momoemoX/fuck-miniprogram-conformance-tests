@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "resizeTargetOrientation: \"landscape\",",
+  "replace": "resizeTargetOrientation: \"portrait\",",
+  "why": "Requesting portrait while already portrait avoids an orientation change so onWindowResize does not report landscape."
+}

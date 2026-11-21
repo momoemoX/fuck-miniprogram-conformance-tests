@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "{ key: \"suite_batch_async_str\", value: \"beta\" },",
+  "replace": "{ key: \"suite_batch_async_str\", value: \"mutated\" },",
+  "why": "Mutating the written async batch value flips the dataList returned by batchGetStorage."
+}

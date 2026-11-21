@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "cacheRule: \"GET /plain\",",
+  "replace": "cacheRule: \"GET /never-match\",",
+  "why": "Registering a non-matching rule flips hitMatched from true to false."
+}

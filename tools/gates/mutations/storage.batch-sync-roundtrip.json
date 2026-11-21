@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "{ key: \"suite_batch_sync_str\", value: \"alpha\" },",
+  "replace": "{ key: \"suite_batch_sync_str\", value: \"mutated\" },",
+  "why": "Mutating the written batch value flips the read-back values array and single-key match."
+}

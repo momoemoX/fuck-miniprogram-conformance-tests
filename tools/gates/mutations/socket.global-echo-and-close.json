@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "globalSocketPayload: \"suite-global-socket\",",
+  "replace": "globalSocketPayload: \"mutated-global-socket\",",
+  "why": "Changing the payload sent via sendSocketMessage changes the echoed message received by onSocketMessage."
+}

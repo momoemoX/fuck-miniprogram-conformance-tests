@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "globalSocketUnreachableUrl: \"ws://127.0.0.1:9\",",
+  "replace": "globalSocketUnreachableUrl: \"ws://127.0.0.1:8124\",",
+  "why": "Pointing at the live echo server lets the connection succeed instead of firing onSocketError."
+}

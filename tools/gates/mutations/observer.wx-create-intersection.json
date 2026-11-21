@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "wxIoInsideLeft: 240,",
+  "replace": "wxIoInsideLeft: 20,",
+  "why": "Keeping the target outside #io-root prevents the intersection ratio from ever reaching 1."
+}

@@ -1,6 +1,6 @@
 # Usage Frequency Report
 
-Generated 2026-11-21T11:10:43.466Z from 55 corpus repositories
+Generated 2026-11-21T11:50:26.451Z from 55 corpus repositories
 (55-repo corpus, sparse-cloned at pinned commits by research/usage/fetch.cjs, scanned by
 research/usage/scan.cjs).
 
@@ -87,13 +87,13 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 72 | `worklet` | 3 | 36 | no | — |
 | 73 | `getUserProfile` | 3 | 14 | no | ⬜ |
 | 74 | `hideKeyboard` | 3 | 12 | yes | — |
-| 75 | `onSocketClose` | 3 | 9 | no | — |
+| 75 | `onSocketClose` | 3 | 9 | yes | ✅ |
 | 76 | `requestSubscribeMessage` | 3 | 9 | no | — |
 | 77 | `canIUse` | 3 | 8 | yes | — |
-| 78 | `onSocketMessage` | 3 | 8 | no | — |
-| 79 | `sendSocketMessage` | 3 | 8 | no | — |
+| 78 | `onSocketMessage` | 3 | 8 | yes | ✅ |
+| 79 | `sendSocketMessage` | 3 | 8 | yes | ✅ |
 | 80 | `onNeedPrivacyAuthorization` | 3 | 7 | no | — |
-| 81 | `onSocketOpen` | 3 | 7 | no | — |
+| 81 | `onSocketOpen` | 3 | 7 | yes | ✅ |
 | 82 | `removeTabBarBadge` | 3 | 7 | yes | — |
 | 83 | `setNavigationBarColor` | 3 | 6 | yes | — |
 | 84 | `setTabBarBadge` | 3 | 6 | yes | — |
@@ -110,7 +110,7 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 95 | `requirePrivacyAuthorize` | 2 | 12 | no | — |
 | 96 | `onAccelerometerChange` | 2 | 9 | yes | — |
 | 97 | `canvasGetImageData` | 2 | 8 | yes | — |
-| 98 | `closeSocket` | 2 | 8 | no | — |
+| 98 | `closeSocket` | 2 | 8 | yes | ✅ |
 | 99 | `createMapContext` | 2 | 8 | no | — |
 | 100 | `createAudioContext` | 2 | 7 | no | — |
 
@@ -246,13 +246,13 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 
 ## Weighted coverage
 
-Recomputed 2026-11-21T11:10:43.715Z by node tools/usage-coverage.cjs from ranking.json and a fresh scan of this repository.
+Recomputed 2026-11-21T11:50:26.709Z by node tools/usage-coverage.cjs from ranking.json and a fresh scan of this repository.
 Weights are real corpus usage (API calls / component uses); state judgement comes from
 research/usage/coverage-rules.cjs with the curated research/usage/feature-clauses.json mapping.
 
 | Category | Weighted coverage | Features covered | Excluded (out-of-scope only) |
 | --- | ---: | ---: | ---: |
-| API | 50.5% | 37/170 | 22 |
+| API | 51.1% | 46/170 | 22 |
 | Components | 100% | 32/33 | 1 |
 | Framework | 79% | 71/2016 | 13 |
 | **Overall** | **87.8%** | | |

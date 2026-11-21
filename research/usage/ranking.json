@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T11:10:43.466Z",
+  "generatedAt": "2026-11-21T11:50:26.451Z",
   "reposScanned": 55,
   "api": [
     {
@@ -524,8 +524,8 @@
       "name": "onSocketClose",
       "projects": 3,
       "calls": 9,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "requestSubscribeMessage",
@@ -545,15 +545,15 @@
       "name": "onSocketMessage",
       "projects": 3,
       "calls": 8,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "sendSocketMessage",
       "projects": 3,
       "calls": 8,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "onNeedPrivacyAuthorization",
@@ -566,8 +566,8 @@
       "name": "onSocketOpen",
       "projects": 3,
       "calls": 7,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "removeTabBarBadge",
@@ -685,8 +685,8 @@
       "name": "closeSocket",
       "projects": 2,
       "calls": 8,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "createMapContext",
@@ -713,8 +713,8 @@
       "name": "onSocketError",
       "projects": 2,
       "calls": 5,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "arrayBufferToBase64",
@@ -762,8 +762,8 @@
       "name": "createIntersectionObserver",
       "projects": 2,
       "calls": 2,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "getLaunchOptionsSync",
@@ -986,8 +986,8 @@
       "name": "onWindowResize",
       "projects": 1,
       "calls": 2,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "openChannelsEvent",
@@ -1042,8 +1042,8 @@
       "name": "createCacheManager",
       "projects": 1,
       "calls": 1,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "createCameraContext",

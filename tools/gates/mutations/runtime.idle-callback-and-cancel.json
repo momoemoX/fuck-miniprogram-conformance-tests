@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/api-longtail-fixtures.js",
+  "find": "idleShouldCancel: true,",
+  "replace": "idleShouldCancel: false,",
+  "why": "Skipping cancelIdleCallback lets the cancelled callback fire, flipping cancelledFired from false to true."
+}

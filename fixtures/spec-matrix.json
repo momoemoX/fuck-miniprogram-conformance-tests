@@ -428,10 +428,13 @@
           "status": "covered",
           "contract": "For navigateTo the listeners fire as onBeforeAppRoute, onBeforePageLoad, onAfterPageLoad, onAppRoute, onAppRouteDone; for navigateBack as onBeforeAppRoute, onBeforePageUnload, onAppRoute, onAppRouteDone. All events of one route share a routeEventId that differs between routes.",
           "sources": [
-            "https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/route-event-listener.html"
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/app-service/route-event-listener.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.onAfterPageUnload.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-route/wx.offAfterPageUnload.html"
           ],
           "cases": [
-            "route.listeners-navigate-and-back"
+            "route.listeners-navigate-and-back",
+            "route.after-page-unload-and-off"
           ],
           "gaps": []
         },
@@ -1352,7 +1355,8 @@
             "observer.relative-to-margins",
             "observer.custom-thresholds",
             "observer.initial-ratio",
-            "observer.observe-all"
+            "observer.observe-all",
+            "observer.wx-create-intersection"
           ],
           "gaps": []
         },
@@ -1477,7 +1481,11 @@
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.setStorage.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.clearStorage.html",
-            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorageInfo.html"
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.getStorageInfo.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchSetStorageSync.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchGetStorageSync.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchSetStorage.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.batchGetStorage.html"
           ],
           "cases": [
             "storage.roundtrip-text",
@@ -1506,7 +1514,9 @@
             "storage.key-type-coercion",
             "storage.encrypt-roundtrip",
             "storage.size-limits",
-            "storage.info-keys-change"
+            "storage.info-keys-change",
+            "storage.batch-sync-roundtrip",
+            "storage.batch-async-roundtrip"
           ],
           "gaps": []
         },
@@ -1604,6 +1614,26 @@
           ],
           "gaps": [
             "The native tabBar API success path (setTabBarBadge and other tabBar style APIs) is untestable while the suite app uses a custom tabBar (ROUTE-09); it needs a separate app configuration with a native tabBar."
+          ]
+        },
+        {
+          "id": "API-06",
+          "priority": "P1",
+          "status": "covered",
+          "title": "Window resize listeners, idle callbacks & CacheManager rule matching",
+          "contract": "wx.onWindowResize delivers orientation-driven window size changes and wx.offWindowResize stops delivery; wx.requestIdleCallback delivers a deadline object with timeRemaining() and didTimeout while wx.cancelIdleCallback cancels pending callbacks; wx.createCacheManager registers rules via addRule(), matches URLs via match(), and stops matching after deleteRule().",
+          "cases": [
+            "window.resize-listener-and-off",
+            "runtime.idle-callback-and-cancel",
+            "cache.manager-rules-and-match"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.onWindowResize.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/window/wx.offWindowResize.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.requestIdleCallback.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.cancelIdleCallback.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/cachemanager/wx.createCacheManager.html"
           ]
         }
       ]
@@ -1734,11 +1764,19 @@
           "status": "covered",
           "contract": "wx.connectSocket delivers text and binary frames and closes cleanly.",
           "sources": [
-            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.connectSocket.html"
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.connectSocket.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketOpen.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketMessage.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.sendSocketMessage.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketClose.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.closeSocket.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.onSocketError.html"
           ],
           "cases": [
             "socket.text-echo",
-            "socket.binary-echo"
+            "socket.binary-echo",
+            "socket.global-echo-and-close",
+            "socket.global-error-unreachable"
           ],
           "gaps": []
         },
@@ -1752,7 +1790,8 @@
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/InnerAudioContext.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/VideoContext.html",
-            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.createBufferURL.html"
+            "https://developers.weixin.qq.com/miniprogram/dev/api/storage/wx.createBufferURL.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/audio/wx.createWebAudioContext.html"
           ],
           "cases": [
             "audio.recorder-singleton",
@@ -1768,7 +1807,8 @@
             "video.context-seek-timeupdate-ended",
             "image.info-local-dimensions",
             "image.compress-local",
-            "image.load-error"
+            "image.load-error",
+            "audio.web-audio-context-graph"
           ],
           "gaps": []
         },
@@ -1884,6 +1924,22 @@
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.connectSocket.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/SocketTask.html"
+          ]
+        },
+        {
+          "id": "NET-10",
+          "priority": "P2",
+          "status": "covered",
+          "title": "Raw UDP & TCP sockets (createUDPSocket / createTCPSocket)",
+          "contract": "wx.createUDPSocket binds a local port and delivers loopback datagrams via send()/onMessage(); wx.createTCPSocket connects to a local TCP server, writes raw bytes via write(), and receives response chunks via onMessage() before close().",
+          "cases": [
+            "network.udp-loopback-roundtrip",
+            "network.tcp-fixture-http-read"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/udp/wx.createUDPSocket.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/tcp/wx.createTCPSocket.html"
           ]
         }
       ]
