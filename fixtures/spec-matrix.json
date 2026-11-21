@@ -298,7 +298,8 @@
             "lifecycle.same-route-new-instance",
             "lifecycle.failed-navigation-preserves-page",
             "lifecycle.reopen-creates-fresh-page",
-            "route.redirect-replaces-top"
+            "route.redirect-replaces-top",
+            "navigator.tap-route"
           ],
           "gaps": []
         },
@@ -397,7 +398,9 @@
             "page.reach-bottom",
             "page.scroll-to-selector",
             "ui.pull-down-refresh",
-            "ui.scroll-top"
+            "ui.scroll-top",
+            "page.scroll-selector-rest",
+            "page.scroll-selector-animated"
           ],
           "gaps": []
         },
@@ -641,6 +644,28 @@
             "setdata.large-payload"
           ],
           "gaps": []
+        },
+        {
+          "id": "WXML-08",
+          "priority": "P1",
+          "automatable": true,
+          "status": "covered",
+          "title": "Compiled view-layer idioms (compacted bindings, recursive tmpl, WXS-computed is, numbered slots)",
+          "contract": "reproduced from Taro/uni-app compiled output (research/usage/compiled-idioms.json): single-letter compacted bindings with dynamic list keys, interpolated event handler strings (and the empty-string disable), a tmpl_<level>_<kind> recursive template tree driven through dynamic is, WXS-computed template names, and numbered property slots (i.p0..pN) applied via a WXS default applier. Docs:",
+          "cases": [
+            "idiom.flat-letter-bindings",
+            "idiom.flat-letter-list-flatten",
+            "idiom.interpolated-handler-string",
+            "idiom.interpolated-handler-empty-noop",
+            "idiom.tmpl-recursive-tree",
+            "idiom.wxs-computed-template-name",
+            "idiom.numbered-property-slots"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/reference/wxml/template.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxs/"
+          ]
         }
       ]
     },
@@ -814,7 +839,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "covered",
-          "contract": "capture-catch: stops propagation during the capture phase without affecting bubbling; custom events carry type, timeStamp, target, currentTarget, mark and detail but no touches; touch events carry touches/changedTouches with identifier, pageX/pageY, clientX/clientY and force; a tap is delivered as touchstart, touchend, tap and a long press as touchstart, longpress, touchend.",
+          "contract": "capture-catch: stops propagation during the capture phase without affecting bubbling; custom events carry type, timeStamp, target, currentTarget, mark and detail; touch events carry touches/changedTouches whose Touch objects have the documented identifier, pageX/pageY and clientX/clientY (only documented fields are compared, so runtime extras such as the simulator's force do not decide results); a tap is delivered as touchstart, touchend, tap and a long press as touchstart, longpress, touchend.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/event-binding.html",
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/event-object.html",
@@ -1068,6 +1093,29 @@
           ],
           "cases": [],
           "gaps": []
+        },
+        {
+          "id": "COMP-11",
+          "priority": "P1",
+          "automatable": true,
+          "status": "covered",
+          "title": "Compiled component-linkage idioms (u-i/u-p/bind:__l, eh dispatcher, self-reference, createComponent entry, export-sfc)",
+          "contract": "reproduced from Taro/uni-app compiled output: dash-case u-i/u-p attributes arrive as camelCase uI/uP properties with bind:__l linkage events, a single eh page dispatcher routes taps by data-sid with runtime-attached handler names, a self-referencing component with virtualHost+addGlobalClass recurses by depth, wx.createComponent-style entry registration works, and an _export_sfc descriptor merge behaves like an ordinary method. Docs:",
+          "cases": [
+            "idiom.linkage-u-props",
+            "idiom.linkage-l-event",
+            "idiom.eh-single-dispatcher",
+            "idiom.comp-self-reference",
+            "idiom.comp-virtualhost-flex",
+            "idiom.wx-createcomponent-entrypoint",
+            "idiom.export-sfc-descriptor"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/properties.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/event-system.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/component-tree-visit.html"
+          ]
         }
       ]
     },
@@ -1171,6 +1219,28 @@
             "style.wxss-import"
           ],
           "gaps": []
+        },
+        {
+          "id": "WXSS-06",
+          "priority": "P1",
+          "automatable": true,
+          "status": "covered",
+          "title": "Compiled styling idioms (vendor chunk, wx://form-field, scoped hash classes, json styleIsolation, externalClasses)",
+          "contract": "reproduced from compiled output: a shared vendor module stays a single instance across component consumers, a factory-built form field participates in wx://form-field submission, data-v scoped class suffixes compose with descendant selectors, json-declared styleIsolation apply-shared reads page styles while an isolated control does not, and factory-assembled externalClasses map host classes onto component internals. Docs:",
+          "cases": [
+            "idiom.vendor-chunk-shared-state",
+            "idiom.vendor-chunk-single-instance",
+            "idiom.form-field-behavior-submit",
+            "idiom.scoped-hash-descendant",
+            "idiom.style-isolation-json-apply-shared",
+            "idiom.external-classes-factory"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/style.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/external-classes.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/form.html"
+          ]
         }
       ]
     },
@@ -1184,7 +1254,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "All 34 cataloged built-in components report documented attribute defaults, reflect bound sample values, match v2 computed host styles and pass visual reference checks (61 committed visual refs verified via tools/visual/verify.cjs).",
+          "contract": "All 34 cataloged built-in components report documented attribute defaults, reflect bound sample values, match v2 computed host styles and pass visual reference checks (61 committed visual refs verified via tools/visual/verify.cjs). Gesture-driven interactions (swiper drag switching, scroll-view drag scrolling, refresher pull, autoplay switching) are not automatable with automator synthetic touches; only the data-driven current contract is covered here. movable-view honours programmatic x/y offsets in px (control.movable-view-offset); dragging it is part of the same non-automatable gesture family.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/component/"
           ],
@@ -1200,7 +1270,18 @@
             "native.picker-value",
             "native.text-selectable",
             "native.image-mode",
-            "native.swiper-duration"
+            "native.swiper-duration",
+            "control.switch-tap-change",
+            "control.checkbox-group-change",
+            "control.radio-group-exclusive",
+            "control.disabled-button-blocks-tap",
+            "control.form-submit-reset",
+            "control.label-for-toggles-checkbox",
+            "swiper.current-controlled",
+            "richtext.nodes-array-and-entities",
+            "icon.size-scales-box",
+            "progress.activeend-fires",
+            "control.movable-view-offset"
           ],
           "casePrefixes": [
             "component.defaults.",
@@ -1295,7 +1376,10 @@
             "animate.partial-clear-preserves-remaining",
             "animate.override-previous-keyframe",
             "animate.scroll-driven-keyframe",
-            "animate.missing-selector-no-throw"
+            "animate.missing-selector-no-throw",
+            "animation.transform-chain",
+            "animation.opacity-color",
+            "animation.step-options"
           ],
           "gaps": []
         },
@@ -1333,7 +1417,8 @@
             "canvas2d.composite-destination-out",
             "canvas2d.path2d-support",
             "canvas2d.draw-offscreen-canvas",
-            "canvas2d.image-onerror"
+            "canvas2d.image-onerror",
+            "canvas.pattern-shadow-dash"
           ],
           "gaps": []
         },
@@ -1417,7 +1502,11 @@
             "storage.special-date",
             "storage.special-arraybuffer",
             "storage.special-sparse-array",
-            "storage.large-payload-limit"
+            "storage.large-payload-limit",
+            "storage.key-type-coercion",
+            "storage.encrypt-roundtrip",
+            "storage.size-limits",
+            "storage.info-keys-change"
           ],
           "gaps": []
         },
@@ -1448,7 +1537,8 @@
             "random.requested-lengths",
             "clipboard.roundtrip",
             "clock.monotonic",
-            "system.next-tick"
+            "system.next-tick",
+            "timer.huge-delay"
           ],
           "gaps": []
         },
@@ -1458,7 +1548,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "covered",
-          "contract": "wx.createWorker exchanges messages including nested objects and stops answering after terminate().",
+          "contract": "wx.createWorker exchanges messages including nested objects, an ArrayBuffer arrives as a 12-byte copy while the sender keeps its buffer (clone, not transfer; measured on 3.7.12), and the worker stops answering after terminate().",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/workers.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/worker/wx.createWorker.html"
@@ -1466,7 +1556,8 @@
           "cases": [
             "worker.message-roundtrip",
             "worker.message-shapes",
-            "worker.terminate-stops"
+            "worker.terminate-stops",
+            "worker.arraybuffer-transfer"
           ],
           "gaps": []
         },
@@ -1476,7 +1567,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "partial",
-          "contract": "Split system/window/device/account/setting/authorize APIs return documented shapes and valid enums; navigation bar, loading, toast and background style callbacks resolve :ok.",
+          "contract": "Split system/window/device/account/setting/authorize APIs return documented shapes and valid enums; navigation bar, loading, toast and background style callbacks resolve :ok. Parameter validation for the interaction family is not enforced on 3.7.12 (bogus icon and missing title both resolve).",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getWindowInfo.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getDeviceInfo.html",
@@ -1507,7 +1598,9 @@
             "ui.navigation-bar-color",
             "ui.loading-roundtrip",
             "ui.toast-roundtrip",
-            "ui.background-style"
+            "ui.background-style",
+            "ui.navigation-invalid-params",
+            "system.can-i-use-forms"
           ],
           "gaps": [
             "The native tabBar API success path (setTabBarBadge and other tabBar style APIs) is untestable while the suite app uses a custom tabBar (ROUTE-09); it needs a separate app configuration with a native tabBar."
@@ -1560,7 +1653,9 @@
             "fs.async-tree",
             "fs.save-remove-cycle",
             "fs.save-download-async",
-            "fs.save-download-sync"
+            "fs.save-download-sync",
+            "fs.error-paths",
+            "fs.saved-lifecycle"
           ],
           "gaps": []
         },
@@ -1623,7 +1718,11 @@
             "http.concurrent-requests",
             "http.abort-inflight-and-idempotent",
             "http.abort-isolated-in-concurrency",
-            "http.abort-after-complete-noop"
+            "http.abort-after-complete-noop",
+            "http.method-full-set",
+            "http.data-type-response-type-combos",
+            "http.header-merge-and-case",
+            "http.app-timeout-config"
           ],
           "gaps": []
         },
@@ -1666,7 +1765,10 @@
             "buffer-url.create-unique-and-revoke",
             "buffer-url.image-load-and-revoke",
             "video.context-play-pause",
-            "video.context-seek-timeupdate-ended"
+            "video.context-seek-timeupdate-ended",
+            "image.info-local-dimensions",
+            "image.compress-local",
+            "image.load-error"
           ],
           "gaps": []
         },
@@ -1676,7 +1778,7 @@
           "priority": "P1",
           "automatable": "interactive",
           "status": "partial",
-          "contract": "Attribute-driven focus and value bindings work automatically; real typing, blur, form submission/reset, wx://form-field, dialogs and touch/longpress sequences are verified in pages/input/index.",
+          "contract": "Attribute-driven focus and value bindings work automatically; real typing, blur, form submission/reset, wx://form-field, dialogs and touch/longpress sequences are verified in pages/input/index. The upload progress cadence is made observable by a throttle parameter on the fixture server; localhost uploads complete between ticks otherwise.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/component/input.html",
             "https://developers.weixin.qq.com/miniprogram/dev/component/form.html",
@@ -1684,7 +1786,10 @@
           ],
           "cases": [
             "input.focus-events",
-            "input.value-binding-sync"
+            "input.value-binding-sync",
+            "input.input-event-detail",
+            "input.textarea-mirrors-input",
+            "input.keyboard-selection-range"
           ],
           "gaps": [
             "Re-record the 17 interactive checks in pages/input/index (real typing, form submit/reset, wx://form-field, modal and action sheet dialogs) on base library 3.7.12; they are still recorded on the historical 3.7.0 host and need a person at the developer tool.",
@@ -1705,6 +1810,81 @@
           ],
           "cases": [],
           "gaps": []
+        },
+        {
+          "id": "NET-06",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "title": "wx.request error paths (DNS, refused, timeout, invalid URL)",
+          "contract": "request failures deliver fail+complete (never success); the 3.7.12 errMsgs are request:fail timeout for unresolvable hosts and request-level timeouts, an empty-reason request:fail for refused connections, and request:fail invalid url \\\"<url>\\\" for unparseable URLs without a synchronous throw. Docs:",
+          "cases": [
+            "http.error.dns-fail",
+            "http.error.conn-refused",
+            "http.error.timeout",
+            "http.error.invalid-url"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/request/wx.request.html"
+          ]
+        },
+        {
+          "id": "NET-07",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "title": "UploadTask surface (progress fields, header/formData delivery, abort)",
+          "contract": "uploadFile drives UploadTask.onProgressUpdate with the documented number fields progress/totalBytesSent/totalBytesExpectedToSend (totalBytesExpectedToSend equals the file size — the server body additionally carries multipart boundaries), custom headers and formData reach the wire (header values echoed server-side, multipart content-type set, Referer prefixed https://servicewechat.com), and abort() fails the task with uploadFile:fail abort. Docs:",
+          "cases": [
+            "upload.progress-fields",
+            "upload.header-formdata-server",
+            "upload.abort-midflight"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/upload/wx.uploadFile.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/upload/UploadTask.html"
+          ]
+        },
+        {
+          "id": "NET-08",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "title": "DownloadTask surface (filePath, progress, headers, HTTP error codes)",
+          "contract": "downloadFile writes to a filePath under wx.env.USER_DATA_PATH with res.filePath matching the target and the file content matching the response body, onProgressUpdate carries the documented progress/totalBytesWritten/totalBytesExpectedToWrite fields that settle on the response Content-Length, onHeadersReceived delivers response headers, and any server response with a body (including 404) resolves success with that statusCode. Docs:",
+          "cases": [
+            "download.user-file-path",
+            "download.progress-fields",
+            "download.headers-received",
+            "download.http-error-404"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/download/wx.downloadFile.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/download/DownloadTask.html"
+          ]
+        },
+        {
+          "id": "NET-09",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "title": "SocketTask surface (concurrency, close code/reason, server close, late send, dial errors)",
+          "contract": "two concurrent SocketTasks echo independently, close({code, reason}) delivers both fields through onClose, a server-initiated close delivers its code/reason, send() after close fails with SocketTask.send:fail SocketTask.readyState is not OPEN, and dialing an unreachable port fires onError. Docs:",
+          "cases": [
+            "socket.concurrent-echo",
+            "socket.close-code-reason",
+            "socket.server-close",
+            "socket.send-after-close",
+            "socket.error-unreachable"
+          ],
+          "gaps": [],
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/wx.connectSocket.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/network/websocket/SocketTask.html"
+          ]
         }
       ]
     }

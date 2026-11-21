@@ -1,0 +1,32 @@
+[
+  {
+    "id": "app.foreground-stable-during-navigation",
+    "group": "census",
+    "reason": "mutation did not change the case outcome: the case only asserts the absence of app show/hide events during in-app navigation (negative window), and the runtime never fires those hooks, so no fixture-side mutation can flip the result"
+  },
+  {
+    "id": "app.page-not-found-not-fired",
+    "group": "census",
+    "reason": "mutation did not change the case outcome: the case only asserts that App.onPageNotFound stays empty after a failed navigateTo (negative assertion); 3.7.12 fires neither the App nor the wx not-found hook, so the mirrored-recording mutation still passes"
+  },
+  {
+    "id": "route.page-not-found-in-app-isolation",
+    "group": "census",
+    "reason": "mutation did not change the case outcome: every observed delta is a negative assertion (no not-found events, failed route callbacks only); making App.onPageNotFound recover unconditionally still passes because the runtime never fires the hook for undeclared routes"
+  },
+  {
+    "id": "route.listeners-navigate-and-back",
+    "group": "census",
+    "reason": "比较了文档外字段: the case records routeEventId from wx.onBeforeAppRoute/onAppRoute family events and asserts id sharing across one route, but routeEventId is not part of the documented route-listener event surface (only name/openType/path are); it is a 3.7.12-observed field"
+  },
+  {
+    "id": "ui.tabbar-badge-fails-with-custom-tabbar",
+    "group": "census",
+    "reason": "比较了文档外字段: the case compares the exact errMsg strings 'setTabBarBadge:fail custom Tabbar' / 'removeTabBarBadge:fail custom Tabbar'; the documentation only says the native tabBar badge APIs do not work with a custom tabBar and does not specify the errMsg text"
+  },
+  {
+    "id": "wxs.event-responder-touch-sets-style",
+    "group": "census",
+    "reason": "比较了文档外字段: the case compares the exact computed transform string 'matrix(1, 0, 0, 1, 30, 0)' returned by createSelectorQuery computedStyle; the documented WXS instance.setStyle/transform surface does not specify the computed matrix serialization, which is a renderer detail"
+  }
+]

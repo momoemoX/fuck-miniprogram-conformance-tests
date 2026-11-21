@@ -1,4 +1,4 @@
-const { update, query } = require("./support");
+const { update, query, waitUntil } = require("./support");
 
 async function controls(page, check) {
   // Each native node receives a bound public property. Read it after two distinct updates.
@@ -66,6 +66,27 @@ async function controls(page, check) {
       ];
     } finally {
       await update(page, { branch: true });
+    }
+  });
+  // Documented (movable-view x/y): the offset of the view inside its movable-area, in px.
+  // Programmatic x/y is the controllable half of the contract; drag is not automatable.
+  await check("control.movable-view-offset", [24, 18], async () => {
+    const measure = async () => {
+      const area = await query(page, "#movable-area-box", { rect: true });
+      const view = await query(page, "#movable-view-probe", { rect: true });
+      if (!area || !view) return null;
+      return [Math.round(view.left - area.left), Math.round(view.top - area.top)];
+    };
+    try {
+      await update(page, { movableMounted: true, movableX: 0, movableY: 0 });
+      await update(page, { movableX: 24, movableY: 18 });
+      const settledAt = await waitUntil(async () => {
+        const offsets = await measure();
+        return offsets && offsets[0] === 24 && offsets[1] === 18 ? offsets : null;
+      });
+      return settledAt || (await measure());
+    } finally {
+      await update(page, { movableMounted: false, movableX: 0, movableY: 0 });
     }
   });
 }

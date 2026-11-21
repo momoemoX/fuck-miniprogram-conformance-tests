@@ -12,14 +12,23 @@ async function withEventFixture(page, run) {
   }
 }
 
+const round = (value) => (typeof value === "number" ? Math.round(value) : null);
+
+// Only the fields the event-object documentation lists are compared; runtimes may attach
+// more (the 3.7.12 simulator adds Touch.force), which must not decide the result.
 function describeTouchEvent(event) {
   const point = (event.changedTouches || [])[0] || {};
   return {
     type: event.type,
     touches: (event.touches || []).length,
     changedTouches: (event.changedTouches || []).length,
-    pointKeys: Object.keys(point).sort(),
-    pageX: typeof point.pageX === "number" ? Math.round(point.pageX) : null,
+    point: {
+      identifier: typeof point.identifier,
+      pageX: round(point.pageX),
+      pageY: round(point.pageY),
+      clientX: round(point.clientX),
+      clientY: round(point.clientY),
+    },
     targetId: event.target && event.target.id,
     role: event.currentTarget && event.currentTarget.dataset ? event.currentTarget.dataset.role : null,
     timeStamp: typeof event.timeStamp,
@@ -42,7 +51,8 @@ async function eventObject(page, check) {
     }),
   );
 
-  // The nearer mark:zone on the host overrides the outer one; custom events carry no touches.
+  // The nearer mark:zone on the host overrides the outer one. Only documented event fields
+  // are compared; whether a custom event carries touches is not specified.
   await check(
     "event.custom-event-object-fields",
     {
@@ -52,8 +62,6 @@ async function eventObject(page, check) {
       currentTarget: ["eo-outer", "outer"],
       mark: { zone: "host" },
       detail: { source: "host" },
-      touches: "undefined",
-      changedTouches: "undefined",
     },
     () =>
     withEventFixture(page, async (trace) => {
@@ -67,20 +75,17 @@ async function eventObject(page, check) {
         currentTarget: [event.currentTarget.id, event.currentTarget.dataset.role],
         mark: event.mark,
         detail: event.detail,
-        touches: typeof event.touches,
-        changedTouches: typeof event.changedTouches,
       };
     }),
   );
 
   if (!driverEnabled()) return;
 
-  const touchRow = (type, touches, pageX) => ({
+  const touchRow = (type, touches, x) => ({
     type,
     touches,
     changedTouches: 1,
-    pointKeys: ["clientX", "clientY", "force", "identifier", "pageX", "pageY"],
-    pageX,
+    point: { identifier: "number", pageX: x, pageY: 10, clientX: x, clientY: 10 },
     targetId: "touch-box",
     role: "touch",
     timeStamp: "number",

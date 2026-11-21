@@ -1,0 +1,19 @@
+// Compiled-framework idiom: dynamic-template-is-via-wxs (taro; 93 occurrences in
+// research/usage/compiled-idioms.json, e.g. base.wxml `<template is="{{xs.a(c, item.nn, l)}}">`
+// with utils.wxs `return 'tmpl_' + l + '_' + n`). Minimal re-implementation: the template
+// name is computed in WXS from the accumulated view-container stack, so every recursion
+// hop resolves its template through a WXS-computed string at render time.
+function a(stack, kind) {
+  var level = stack === '' ? 0 : stack.split(',').length;
+  return 'tmpl_' + level + '_' + kind;
+}
+
+// Entering a view container extends the tracked stack; leaves pass it through.
+function f(stack, kind) {
+  if (kind === 'view') {
+    return stack === '' ? 'view' : stack + ',view';
+  }
+  return stack;
+}
+
+module.exports = { a: a, f: f };

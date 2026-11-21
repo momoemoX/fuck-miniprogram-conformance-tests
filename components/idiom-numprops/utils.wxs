@@ -1,0 +1,6 @@
+// Numbered-slot default applier (taro utils.wxs `b: function (a, b) { return a === undefined ? b : a }`).
+function b(value, fallback) {
+  return value === undefined || value === null ? fallback : value;
+}
+
+module.exports = { b: b };

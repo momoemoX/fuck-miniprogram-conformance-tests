@@ -1593,8 +1593,8 @@ module.exports = {
     "hideToast:ok"
   ],
   "ui.tabbar-badge-fails-with-custom-tabbar": [
-    "setTabBarBadge:fail custom Tabbar",
-    "removeTabBarBadge:fail custom Tabbar"
+    "setTabBarBadge:fail",
+    "removeTabBarBadge:fail"
   ],
   "ui.background-style": [
     "ok",
@@ -4377,11 +4377,6 @@ module.exports = {
         "navigateBack",
         "pages/suite/index"
       ]
-    ],
-    [
-      true,
-      true,
-      true
     ]
   ],
   "route.custom-tab-bar-per-page-instance": [
@@ -4424,7 +4419,10 @@ module.exports = {
         }
       ]
     ],
-    "matrix(1, 0, 0, 1, 30, 0)"
+    {
+      "transformApplied": true,
+      "translateX": 30
+    }
   ],
   "wxs.event-responder-return-false-stops-bubbling": [
     [
@@ -4463,9 +4461,7 @@ module.exports = {
     },
     "detail": {
       "source": "host"
-    },
-    "touches": "undefined",
-    "changedTouches": "undefined"
+    }
   },
   "event.touch-object-fields": [
     [
@@ -4473,15 +4469,13 @@ module.exports = {
         "type": "touchstart",
         "touches": 1,
         "changedTouches": 1,
-        "pointKeys": [
-          "clientX",
-          "clientY",
-          "force",
-          "identifier",
-          "pageX",
-          "pageY"
-        ],
-        "pageX": 12,
+        "point": {
+          "identifier": "number",
+          "pageX": 12,
+          "pageY": 10,
+          "clientX": 12,
+          "clientY": 10
+        },
         "targetId": "touch-box",
         "role": "touch",
         "timeStamp": "number"
@@ -4490,15 +4484,13 @@ module.exports = {
         "type": "touchmove",
         "touches": 1,
         "changedTouches": 1,
-        "pointKeys": [
-          "clientX",
-          "clientY",
-          "force",
-          "identifier",
-          "pageX",
-          "pageY"
-        ],
-        "pageX": 24,
+        "point": {
+          "identifier": "number",
+          "pageX": 24,
+          "pageY": 10,
+          "clientX": 24,
+          "clientY": 10
+        },
         "targetId": "touch-box",
         "role": "touch",
         "timeStamp": "number"
@@ -4507,15 +4499,13 @@ module.exports = {
         "type": "touchend",
         "touches": 0,
         "changedTouches": 1,
-        "pointKeys": [
-          "clientX",
-          "clientY",
-          "force",
-          "identifier",
-          "pageX",
-          "pageY"
-        ],
-        "pageX": 24,
+        "point": {
+          "identifier": "number",
+          "pageX": 24,
+          "pageY": 10,
+          "clientX": 24,
+          "clientY": 10
+        },
         "targetId": "touch-box",
         "role": "touch",
         "timeStamp": "number"
@@ -4832,5 +4822,560 @@ module.exports = {
   "subpackage.independent-default-app-merge": [
     "set-before-main",
     true
+  ],
+  "ui.navigation-invalid-params": [
+    {
+      "rejected": "setNavigationBarTitle:fail"
+    },
+    {
+      "resolved": "setNavigationBarColor:ok"
+    }
+  ],
+  "http.method-full-set": [
+    {
+      "method": "PUT",
+      "statusCode": 200
+    },
+    {
+      "method": "DELETE",
+      "statusCode": 200
+    },
+    {
+      "method": "",
+      "statusCode": 204
+    },
+    {
+      "method": "",
+      "statusCode": 200
+    }
+  ],
+  "http.data-type-response-type-combos": [
+    {
+      "dataType": "json",
+      "responseType": "text",
+      "isString": true,
+      "isArrayBuffer": false,
+      "isObject": false,
+      "length": 8
+    },
+    {
+      "dataType": "text",
+      "responseType": "text",
+      "isString": true,
+      "isArrayBuffer": false,
+      "isObject": false,
+      "length": 8
+    },
+    {
+      "dataType": "json",
+      "responseType": "arraybuffer",
+      "isString": false,
+      "isArrayBuffer": true,
+      "isObject": false,
+      "length": 8
+    },
+    {
+      "dataType": "text",
+      "responseType": "arraybuffer",
+      "isString": false,
+      "isArrayBuffer": true,
+      "isObject": false,
+      "length": 8
+    }
+  ],
+  "http.header-merge-and-case": {
+    "violet": "violet",
+    "plum": "plum",
+    "hasContentType": true
+  },
+  "http.app-timeout-config": {
+    "failed": true,
+    "withinBudget": true
+  },
+  "image.info-local-dimensions": {
+    "width": 60,
+    "height": 30,
+    "pathEndsWith": "visual-sample.png"
+  },
+  "image.compress-local": {
+    "hasTempPath": true,
+    "widthBound": true,
+    "heightBound": true
+  },
+  "storage.key-type-coercion": {
+    "numericWrite": {
+      "resolved": true
+    },
+    "viaString": "",
+    "boolWrite": {
+      "resolved": true
+    },
+    "boolLookup": ""
+  },
+  "storage.encrypt-roundtrip": [
+    {
+      "payload": "suite-encrypt-payload",
+      "marker": 7
+    },
+    true,
+    {
+      "errMsg": "getStorage:ok",
+      "hasData": false
+    }
+  ],
+  "storage.size-limits": {
+    "plain": {
+      "rejected": "setStorage:fail"
+    },
+    "encrypted": {
+      "rejected": "setStorage:fail"
+    }
+  },
+  "storage.info-keys-change": {
+    "keysGrow": true,
+    "sizeGrows": true,
+    "roundtrip": "probe-value",
+    "restored": true
+  },
+  "system.can-i-use-forms": [
+    true,
+    true,
+    false
+  ],
+  "timer.huge-delay": {
+    "firedWithinWindow": false
+  },
+  "animation.transform-chain": {
+    "transform": "matrix(1.29904, 0.75, -0.25, 0.433013, 10, 20)"
+  },
+  "animation.opacity-color": {
+    "opacity": "0.3",
+    "backgroundColor": "rgb(255, 0, 0)"
+  },
+  "animation.step-options": {
+    "transform": "matrix(1, 0, 0, 1, 18, 0)"
+  },
+  "control.switch-tap-change": [
+    {
+      "value": true
+    },
+    {
+      "value": false
+    }
+  ],
+  "control.checkbox-group-change": [
+    [
+      "a"
+    ],
+    [
+      [
+        "a",
+        "b"
+      ]
+    ]
+  ],
+  "control.radio-group-exclusive": [
+    "a",
+    [
+      "b"
+    ]
+  ],
+  "control.disabled-button-blocks-tap": [
+    0,
+    1
+  ],
+  "control.form-submit-reset": {
+    "submitted": {
+      "email": "suite@example.com",
+      "notify": true
+    },
+    "reset": true
+  },
+  "control.label-for-toggles-checkbox": [
+    [
+      "a"
+    ]
+  ],
+  "swiper.current-controlled": [
+    {
+      "kind": "change",
+      "current": 2,
+      "source": ""
+    },
+    {
+      "kind": "animationfinish",
+      "current": 2,
+      "source": ""
+    }
+  ],
+  "idiom.flat-letter-bindings": [
+    "flare",
+    3,
+    "many",
+    [
+      "r1:1:k1",
+      "r2:2:k2",
+      "r3:3:k3"
+    ],
+    [
+      "r1:1:k1",
+      "r2:9:k2",
+      "r3:3:k3"
+    ]
+  ],
+  "idiom.flat-letter-list-flatten": [
+    "r3:3:k3",
+    "r2:9:k2",
+    "r1:1:k1"
+  ],
+  "idiom.interpolated-handler-string": [
+    "A",
+    "B"
+  ],
+  "idiom.interpolated-handler-empty-noop": [
+    0,
+    0,
+    [
+      "B"
+    ]
+  ],
+  "idiom.tmpl-recursive-tree": [
+    "text@:alpha",
+    "view@view",
+    "text@view:beta",
+    "view@view,view",
+    "text@view,view:gamma",
+    "text@:delta"
+  ],
+  "idiom.wxs-computed-template-name": [
+    [
+      "text@:alpha",
+      "view@view",
+      "text@view:beta",
+      "view@view,view",
+      "text@view,view:gamma",
+      "text@:delta"
+    ],
+    [
+      "view@view",
+      "text@view:omega",
+      "button@:press"
+    ]
+  ],
+  "idiom.numbered-property-slots": [
+    58,
+    "alpha",
+    3,
+    0,
+    88,
+    "none",
+    "fallback",
+    "alt"
+  ],
+  "idiom.linkage-u-props": [
+    "idiom-child-7f2",
+    "pine",
+    "oak#5"
+  ],
+  "idiom.linkage-l-event": [
+    "idiom-child-7f2",
+    "pine",
+    1
+  ],
+  "idiom.eh-single-dispatcher": [
+    {
+      "sid": "sid-alpha",
+      "id": "uid-alpha",
+      "type": "tap"
+    },
+    {
+      "sid": "sid-beta",
+      "id": "sid-beta",
+      "type": "tap"
+    }
+  ],
+  "idiom.comp-self-reference": [
+    [
+      3,
+      2,
+      1,
+      0
+    ],
+    "idiom-comp-3",
+    true
+  ],
+  "idiom.comp-virtualhost-flex": [
+    true,
+    true
+  ],
+  "idiom.wx-createcomponent-entrypoint": [
+    true,
+    "function",
+    "relay-ok",
+    "pine",
+    true,
+    false
+  ],
+  "idiom.export-sfc-descriptor": [
+    {
+      "a": "pine",
+      "b": 0
+    },
+    {
+      "a": "pine",
+      "b": 4
+    },
+    {
+      "a": "pine",
+      "b": 4
+    }
+  ],
+  "idiom.vendor-chunk-shared-state": [
+    "alpha/elm",
+    "beta/elm",
+    3,
+    2,
+    [
+      "alpha:elm",
+      "beta:elm",
+      "fir",
+      "oak"
+    ]
+  ],
+  "idiom.vendor-chunk-single-instance": [
+    2,
+    3,
+    3,
+    true
+  ],
+  "idiom.form-field-behavior-submit": [
+    {
+      "type": "submit",
+      "value": {
+        "idiomField": "orchard-7"
+      }
+    }
+  ],
+  "idiom.scoped-hash-descendant": [
+    120,
+    64,
+    66
+  ],
+  "idiom.style-isolation-json-apply-shared": [
+    31,
+    1,
+    11,
+    0
+  ],
+  "idiom.external-classes-factory": [
+    31,
+    43
+  ],
+  "http.error.dns-fail": [
+    [
+      "fail",
+      "complete"
+    ],
+    true
+  ],
+  "http.error.conn-refused": [
+    [
+      "fail",
+      "complete"
+    ],
+    true
+  ],
+  "http.error.timeout": [
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "http.error.invalid-url": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true
+  ],
+  "upload.header-formdata-server": [
+    "olive",
+    true,
+    true,
+    true,
+    true
+  ],
+  "upload.abort-midflight": [
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "download.user-file-path": [
+    200,
+    true,
+    [
+      0,
+      255,
+      13
+    ]
+  ],
+  "download.progress-fields": [
+    200,
+    true,
+    true,
+    true
+  ],
+  "download.headers-received": [
+    "violet",
+    true
+  ],
+  "download.http-error-404": [
+    [
+      "success",
+      "complete"
+    ],
+    404,
+    "missing"
+  ],
+  "socket.concurrent-echo": [
+    [
+      "open",
+      "suite-socket-alpha",
+      1000
+    ],
+    [
+      "open",
+      "suite-socket-beta",
+      1000
+    ]
+  ],
+  "socket.close-code-reason": [
+    1000,
+    "suite-done",
+    true
+  ],
+  "socket.server-close": [
+    3001,
+    "server-closing"
+  ],
+  "socket.send-after-close": [
+    true,
+    "fail",
+    true
+  ],
+  "socket.error-unreachable": [
+    true,
+    true
+  ],
+  "page.scroll-selector-rest": {
+    "restReached": true
+  },
+  "page.scroll-selector-animated": {
+    "animated": true,
+    "finalNearTarget": true
+  },
+  "upload.progress-fields": [
+    200,
+    true,
+    true,
+    true,
+    true
+  ],
+  "input.input-event-detail": {
+    "typedValue": "suite-input",
+    "valueMatches": true,
+    "secondValue": "suite-input-over-max-length"
+  },
+  "input.textarea-mirrors-input": {
+    "valueDelivered": true
+  },
+  "navigator.tap-route": {
+    "route": "pages/surface/index",
+    "from": "navigator-fixture",
+    "depthDelta": 1
+  },
+  "image.load-error": {
+    "loadDetail": {},
+    "errorFired": true
+  },
+  "progress.activeend-fires": {
+    "firedWhenInactive": false,
+    "firedWhenActive": true
+  },
+  "icon.size-scales-box": {
+    "smallWidth": 20,
+    "growsWithSize": true
+  },
+  "richtext.nodes-array-and-entities": {
+    "arrayRendered": true,
+    "stringFormAccepted": true
+  },
+  "fs.error-paths": {
+    "readFileMissing": {
+      "resolved": false
+    },
+    "accessMissing": {
+      "resolved": false
+    },
+    "mkdirExisting": {
+      "resolved": false
+    },
+    "statMissing": {
+      "resolved": false
+    },
+    "rmdirNonEmpty": {
+      "resolved": false
+    },
+    "readdirFile": {
+      "resolved": false
+    },
+    "unlinkDir": {
+      "resolved": false
+    }
+  },
+  "canvas.pattern-shadow-dash": {
+    "patternOk": true,
+    "shadowEcho": {
+      "blur": 6,
+      "color": "#204080",
+      "offsetX": 3
+    },
+    "dashEcho": [
+      8,
+      4
+    ],
+    "fillColour": {
+      "r": 32,
+      "g": 64,
+      "b": 128,
+      "a": 255
+    },
+    "outOfBounds": "resolved"
+  },
+  "input.keyboard-selection-range": {
+    "start": "number",
+    "end": "number"
+  },
+  "fs.saved-lifecycle": {
+    "savedToPath": "string",
+    "localSaveFail": true,
+    "listContains": true,
+    "entrySizeMatches": true,
+    "removed": "ok",
+    "hasFileList": true
+  },
+  "control.movable-view-offset": [
+    24,
+    18
+  ],
+  "worker.arraybuffer-transfer": [
+    12,
+    12
   ]
 };

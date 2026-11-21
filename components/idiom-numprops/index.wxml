@@ -1,0 +1,10 @@
+<wxs module="xs" src="./utils.wxs"/>
+<view
+  id="idiom-np-main"
+  hidden="{{xs.b(i.p0, false)}}"
+  data-name="{{xs.b(i.p1, 'none')}}"
+  data-scale="{{i.p2}}"
+  style="{{i.st}}"
+  class="idiom-np-base {{i.cl}}"
+/>
+<view id="idiom-np-alt" data-name="{{xs.b(i.p3, 'fallback')}}" style="{{i.st2}}"/>

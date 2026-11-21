@@ -1,4 +1,5 @@
 const { call } = require("./support");
+const uiFixtures = require("../fixtures/ui-fixtures");
 
 // Documented values of DeviceInfo.platform.
 const PLATFORMS = ["ios", "android", "ohos", "windows", "mac", "devtools"];
@@ -108,6 +109,28 @@ async function system(check) {
         });
       }),
   );
+  // invalid navigation-bar parameters. Contrast with the toast family, which
+  // accepts missing titles and bogus icons on 3.7.12. Documented (research/
+  // contracts/api/setNavigationBarTitle.json, setNavigationBarColor.json): title is a
+  // required string; color/frontColor take HexColor values. The failure behaviour for
+  // values outside those types is undocumented — 3.7.12 rejects the missing title with a
+  // parameter error and accepts the bogus colour (both recorded below).
+  await check("ui.navigation-invalid-params", [{ rejected: "setNavigationBarTitle:fail" }, { resolved: "setNavigationBarColor:ok" }], async () => {
+    const failPrefix = (error) => {
+      const msg = String(error && error.message ? error.message : error);
+      const idx = msg.indexOf(":fail");
+      return idx !== -1 ? msg.slice(0, idx + 5) : msg;
+    };
+    const titleOutcome = await call(wx, "setNavigationBarTitle", uiFixtures.navInvalidTitle)
+      .then((result) => ({ resolved: result.errMsg }))
+      .catch((error) => ({ rejected: failPrefix(error) }));
+    const colorOutcome = await call(wx, "setNavigationBarColor", uiFixtures.navInvalidColor)
+      .then((result) => ({ resolved: result.errMsg }))
+      .catch((error) => ({ rejected: failPrefix(error) }));
+    // Restore the documented-good colour so later cases see the default navigation bar.
+    await call(wx, "setNavigationBarColor", uiFixtures.navValidColor).catch(() => null);
+    return [titleOutcome, colorOutcome];
+  });
   await check("system.setting-shape", [true, true], () => {
     const setting = wx.getSystemSetting();
     return [
@@ -138,10 +161,11 @@ async function system(check) {
     return [show.errMsg, hide.errMsg];
   });
   // The suite app uses a custom tabBar (app.json tabBar.custom), with which the native
-  // tabBar badge APIs are documented to stop working; 3.7.12 fails them explicitly.
+  // tabBar badge APIs are documented to stop working. The exact failure text is not
+  // documented, so the case asserts only the method:fail prefix (census finding).
   await check(
     "ui.tabbar-badge-fails-with-custom-tabbar",
-    ["setTabBarBadge:fail custom Tabbar", "removeTabBarBadge:fail custom Tabbar"],
+    ["setTabBarBadge:fail", "removeTabBarBadge:fail"],
     async () => {
       const errMsgOf = (method, options) =>
         new Promise((resolve) =>
@@ -150,7 +174,7 @@ async function system(check) {
             success: (result) => resolve(result.errMsg),
             fail: (error) => resolve(error.errMsg),
           }),
-        );
+        ).then((errMsg) => errMsg.slice(0, errMsg.indexOf(":fail") + 5));
       return [
         await errMsgOf("setTabBarBadge", { index: 0, text: "1" }),
         await errMsgOf("removeTabBarBadge", { index: 0 }),

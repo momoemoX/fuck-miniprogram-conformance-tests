@@ -47,7 +47,21 @@
     "host-style-probe": "/components/host-style-probe/index",
     "ext-bar": "/components/ext-chain/bar",
     "caret-parent": "/components/caret-style/parent",
-    "import-probe": "/components/import-probe/index"
+    "import-probe": "/components/import-probe/index",
+    "idiom-flat": "/components/idiom-flat/index",
+    "idiom-tmpl": "/components/idiom-tmpl/index",
+    "idiom-numprops": "/components/idiom-numprops/index",
+    "idiom-linkage-parent": "/components/idiom-linkage/parent",
+    "idiom-comp": "/components/idiom-comp/index",
+    "idiom-entry": "/components/idiom-entry/index",
+    "idiom-export": "/components/idiom-export/index",
+    "idiom-vendor-alpha": "/components/idiom-vendor/alpha",
+    "idiom-vendor-beta": "/components/idiom-vendor/beta",
+    "idiom-formfield": "/components/idiom-formfield/index",
+    "idiom-scoped": "/components/idiom-scoped/index",
+    "idiom-jsonstyle": "/components/idiom-jsonstyle/index",
+    "idiom-jsonstyle-strict": "/components/idiom-jsonstyle/strict",
+    "idiom-extclass": "/components/idiom-extclass/index"
   },
   "componentPlaceholder": {
     "async-widget": "view"

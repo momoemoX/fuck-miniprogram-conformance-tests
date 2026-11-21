@@ -48,8 +48,45 @@ http
         }),
       );
     }
+    if (url.pathname === "/upload-meta") {
+      // consumes a body of any size (unlike the 64KB-capped /upload) so
+      // uploadFile can drive onProgressUpdate with a large fixture file, and echoes
+      // the request metadata the upload cases assert on server-side. ?throttle=N holds
+      // each received chunk for N ms so a localhost upload stays in flight long enough
+      // for onProgressUpdate to tick several times.
+      const throttleMs = Number(url.searchParams.get("throttle")) || 0;
+      const parts = [];
+      let size = 0;
+      for await (const chunk of request) {
+        size += chunk.length;
+        if (size > 8 * 1024 * 1024) return response.writeHead(413).end();
+        parts.push(chunk);
+        if (throttleMs) await new Promise((resolve) => setTimeout(resolve, throttleMs));
+      }
+      // latin1 keeps the multipart body (which contains raw file bytes) 1:1 decodable.
+      const text = Buffer.concat(parts).toString("latin1");
+      const fieldNames = [];
+      for (const match of text.matchAll(/name="([^"]*)"/g)) fieldNames.push(match[1]);
+      return response.writeHead(200, { "Content-Type": "application/json" }).end(
+        JSON.stringify({
+          size,
+          uploadHeader: request.headers["x-suite-upload"] || null,
+          contentType: request.headers["content-type"] || "",
+          referer: request.headers.referer || "",
+          fieldNames,
+        }),
+      );
+    }
     if (url.pathname === "/plain")
       return response.writeHead(200, { "Content-Type": "text/plain" }).end("raw text");
+    if (url.pathname === "/headers") {
+      // Reflects every received request header (Node lowercases names) so the header
+      // merge/case-insensitivity cases can assert what actually reached the wire.
+      const received = {};
+      for (const [name, value] of Object.entries(request.headers)) received[name] = value;
+      response.writeHead(200, { "Content-Type": "application/json" });
+      return response.end(JSON.stringify({ received }));
+    }
     if (url.pathname === "/delayed") {
       const rawMs = Number(url.searchParams.get("ms"));
       const waitMs = Number.isFinite(rawMs) ? Math.min(10000, Math.max(0, rawMs)) : 1500;

@@ -1,0 +1,74 @@
+<!-- Compiled-framework idiom fixtures (04). Included once by pages/suite/index.wxml
+     Every block mounts on demand
+     through its own data flag so runSelected and arbitrary case order never leak state.
+     Page-level tap targets live here because the driver can only locate page-level elements. -->
+
+<!-- single-letter-binding-compaction component -->
+<idiom-flat wx:if="{{idiomViewMounted}}" id="idiom-flat"/>
+
+<!-- interpolated-event-handler-bindings (uni-app bind*="{{expr}}" with string values;
+     the empty-string ternary mirrors vant conditional-handler-attribute). Handlers resolve to
+     page methods the case attaches at runtime, matching the compiled string-dispatch shape. -->
+<view wx:if="{{idiomViewMounted}}" aria-hidden="true">
+  <view id="idiom-interp-a" class="idiom-tap" style="width:60px;height:20px" bindtap="{{idiomTapHandlerA}}"/>
+  <view id="idiom-interp-empty" class="idiom-tap" style="width:60px;height:20px" bindtap="{{idiomTapHandlerEmpty}}"/>
+  <view id="idiom-interp-cond" class="idiom-tap" style="width:60px;height:20px" bindtap="{{idiomCond ? '__idiomTapB' : ''}}"/>
+</view>
+
+<!-- tmpl-recursive-template-tree / dynamic-template-is-via-wxs; the page-style single
+     invocation lives inside the component (index.wxml imports base.wxml and calls taro_tmpl once). -->
+<idiom-tmpl wx:if="{{idiomViewMounted}}" id="idiom-tmpl"/>
+
+<!-- numbered-property-bindings; the i property carries the numbered slots i.p0..i.pN. -->
+<idiom-numprops wx:if="{{idiomViewMounted}}" id="idiom-numprops"/>
+
+<!-- u-i-u-p-bind-l-component-linkage parent (registers idiom-linkage-child itself). -->
+<idiom-linkage-parent wx:if="{{idiomCompMounted}}" id="idiom-linkage" child-id="{{idiomChildId}}" child-props="{{idiomChildProps}}"/>
+<idiom-export wx:if="{{idiomCompMounted}}" id="idiom-export" label="{{idiomExportLabel}}"/>
+<idiom-entry wx:if="{{idiomCompMounted}}" id="idiom-entry"/>
+
+<!-- eh-universal-event-dispatcher page shape (taro base.wxml
+     `bindtap="eh" ... id="{{i.uid||i.sid}}" data-sid="{{i.sid}}"`). Both nodes bind the same
+     handler name; the case attaches the dispatcher method to the page instance at runtime,
+     mirroring the compiled runtime-owned handler, and routes by data-sid. -->
+<view wx:if="{{idiomCompMounted}}" aria-hidden="true">
+  <view id="idiom-eh-a" class="idiom-tap" style="width:60px;height:20px" data-sid="{{idiomSidA}}" id="{{idiomUidA || idiomSidA}}" bindtap="__idiomEh"/>
+  <view id="idiom-eh-b" class="idiom-tap" style="width:60px;height:20px" data-sid="{{idiomSidB}}" id="{{idiomUidB || idiomSidB}}" bindtap="__idiomEh"/>
+</view>
+
+<!-- comp-self-referencing-wrapper-virtualHost. depth 0 doubles as the flex probe:
+     with virtualHost the two inner leaves are the flex items; without it the wrapper node
+     becomes the item and the leaves stack. -->
+<view wx:if="{{idiomCompMounted}}" style="display:flex;width:120px">
+  <idiom-comp id="idiom-comp-vh" depth="{{0}}"/>
+</view>
+<idiom-comp wx:if="{{idiomCompMounted}}" id="idiom-comp-root" depth="{{idiomCompDepth}}"/>
+
+<!-- common-vendor-shared-runtime-chunk (two components + the case module all
+     requiring components/idiom-vendor/vendor.js). -->
+<idiom-vendor-alpha wx:if="{{idiomStyleMounted}}" id="idiom-vendor-alpha" seed="{{idiomVendorSeed}}"/>
+<idiom-vendor-beta wx:if="{{idiomStyleMounted}}" id="idiom-vendor-beta" seed="{{idiomVendorSeed}}"/>
+
+<!-- data-v-scoped-class-suffix (compound hash selectors + descendant rules inside
+     the component's isolated style scope; page-side isolation itself is covered by the
+     existing style.* cases). -->
+<idiom-scoped wx:if="{{idiomStyleMounted}}" id="idiom-scoped"/>
+
+<!-- styleIsolation-apply-shared-config declared in the component json. Both nodes
+     use the page class small-external; only the apply-shared instance may pick it up. -->
+<block wx:if="{{idiomStyleMounted}}">
+  <idiom-jsonstyle id="idiom-jsonstyle"/>
+  <idiom-jsonstyle-strict id="idiom-jsonstyle-strict"/>
+</block>
+
+<!-- externalClasses-mapped-from-classes. The classes are passed the way compiled
+     component-lib tags do (dash-case external class attributes). -->
+<idiom-extclass wx:if="{{idiomStyleMounted}}" id="idiom-extclass" size-class="small-external" custom-class="page-tilde-cls"/>
+
+<!-- wx-form-field-behavior-registration. The submit handler resolves to a page
+     method the case attaches at runtime (compiled frameworks own their handlers); the tap
+     target is a page-level button because the driver only locates page-level elements. -->
+<form wx:if="{{idiomStyleMounted}}" id="idiom-form" bindsubmit="__idiomFormSubmit">
+  <idiom-formfield id="idiom-form-field" name="{{idiomFieldName}}" value="{{idiomFieldValue}}"/>
+  <button id="idiom-form-submit" form-type="submit" style="width:80px;height:24px">Submit</button>
+</form>

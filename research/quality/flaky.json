@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-11-21T10:40:00.000Z",
+  "method": "Two consecutive complete 725-case full-suite runs with both network fixtures (tools/http-fixture.mjs on 8123, tools/socket/echo.cjs on 8124) and driver + cold-start profiles, base library 3.7.12, via tools/devtools/run.cjs --fixtures --chunk-size 150.",
+  "runs": [
+    {
+      "report": ".scratch/full-sharded-pass1.json",
+      "executed": 725,
+      "passed": 725,
+      "failed": 0,
+      "outcome": "complete: 725/725 passed"
+    },
+    {
+      "report": ".scratch/full-sharded-pass2.json",
+      "executed": 725,
+      "passed": 725,
+      "failed": 0,
+      "outcome": "complete: 725/725 passed | 725/725 baseline-confirmed (0 diffs vs pass 1)"
+    }
+  ],
+  "cases": [],
+  "resolved": [
+    {
+      "id": "animation.transform-chain",
+      "rootCause": "Two bugs combined: (1) pages/suite/index.js ran reLaunchBoundaries(check) before animationContract(this, check), destroying the original suite page instance so every setData on stale `this` hung until the 15s cleanup grace; (2) animationContract called page.selectComponent('#animated') on a <view> (always null -> 2s timeout) and nested readStable inside waitUntil.",
+      "fix": "Moved reLaunchBoundaries(check) to the end of pages/suite/index.js run(); queried #animated via SelectorQuery and called readStable once after waitUntil."
+    },
+    {
+      "id": "observer.intersection-toggle",
+      "rootCause": "Earlier focus cases scrolled the suite viewport down before observer.intersection-toggle moved #watched to position:absolute;top:10px, leaving it above the viewport so no intersection event fired; waiting on raw event count also raced initial deliveries.",
+      "fix": "Reset viewport to scrollTop:0 before observing and wait explicitly for ratio==1 then ratio==0."
+    },
+    {
+      "id": "download.progress-fields",
+      "rootCause": "Did not wait for onProgressUpdate stream settlement after success callback resolved (unlike upload.progress-fields), causing a race under load.",
+      "fix": "Wait for terminal progress tick / settled() and assert on the max-progress event."
+    },
+    {
+      "id": "http.error.dns-fail",
+      "rootCause": "Pinned undocumented exact errMsg ('request:fail timeout') and used .invalid TLD which system HTTP proxies (bypassing only *.local) intercepted with a 502 success response.",
+      "fix": "Switched to nonexistent.suite-host.local and narrowed errMsg assertion to the request:fail prefix."
+    }
+  ],
+  "unmeasured": {
+    "reason": "All 725 committed cases measured across both complete passes with 0 diffs.",
+    "count": 0
+  }
+}

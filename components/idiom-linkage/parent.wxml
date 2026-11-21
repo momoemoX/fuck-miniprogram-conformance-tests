@@ -1,0 +1,4 @@
+<view class="idiom-linkage">
+  <idiom-linkage-child id="idiom-linkage-child" u-i="{{childId}}" u-p="{{childProps}}" bind:__l="__l"/>
+  <view id="idiom-link-echo" data-sid="{{linkedSid}}" data-label="{{linkedLabel}}"/>
+</view>

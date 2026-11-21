@@ -1,0 +1,6 @@
+<view class="idiom-flat">
+  <view id="idiom-flat-text" data-value="{{a}}"/>
+  <view id="idiom-flat-count" data-value="{{b}}"/>
+  <view wx:if="{{b > 2}}" id="idiom-flat-when" data-value="many"/>
+  <view wx:for="{{c}}" wx:key="d" class="idiom-flat-row" data-value="{{item.a}}:{{item.b}}:{{item.d}}"/>
+</view>

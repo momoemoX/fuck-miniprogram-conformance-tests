@@ -41,7 +41,7 @@ async function wxsEvents(page, check) {
         ["outer", "touchstart"],
         ["wxs", { kind: "touchmove", dx: 30 }],
       ],
-      "matrix(1, 0, 0, 1, 30, 0)",
+      { transformApplied: true, translateX: 30 },
     ],
     () =>
     withWxsEvents(page, async (trace) => {
@@ -55,7 +55,17 @@ async function wxsEvents(page, check) {
       });
       await waitUntil(() => trace.filter((entry) => entry[0] === "wxs").length >= 2);
       await delay(100);
-      return [trace.slice(), await transformOf(page, "#wxs-touch-box")];
+      // Parse the translate X out of the matrix string instead of comparing the exact
+      // computed text (the census flagged the exact string as beyond the documented
+      // surface); the documented contract is that the box moved by dx.
+      const transform = await transformOf(page, "#wxs-touch-box");
+      const tx = transform && transform.indexOf("matrix") === 0
+        ? Math.round(Number(transform.split(",")[4]))
+        : null;
+      return [
+        trace.slice(),
+        { transformApplied: transform !== null && transform.indexOf("matrix") === 0, translateX: tx },
+      ];
     }),
   );
 

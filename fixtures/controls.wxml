@@ -1,18 +1,54 @@
 <view>
   <button id="native-button" disabled="{{control.button}}">Button fixture</button>
-  <switch id="native-switch" checked="{{control.switch}}"/>
-  <slider id="native-slider" value="{{control.slider}}"/>
+  <switch id="native-switch" checked="{{control.switch}}" bindchange="onControlSwitchChange"/>
+  <slider id="native-slider" value="{{control.slider}}" step="10" max="100" bindchanging="onNativeSliderChanging" bindchange="onNativeSliderChange"/>
   <progress id="native-progress" percent="{{control.progress}}"/>
   <checkbox id="native-checkbox" checked="{{control.checkbox}}"/>
   <radio id="native-radio" checked="{{control.radio}}"/>
-  <input id="native-input" maxlength="{{control.input}}"/>
-  <textarea id="native-textarea" maxlength="{{control.textarea}}"/>
+  <input id="native-input" maxlength="{{control.input}}" value="{{formEmail}}" focus="{{inputFocus}}" bindinput="onNativeInput" bindconfirm="onNativeInputConfirm" bindblur="onNativeInputBlur"/>
+  <textarea id="native-textarea" maxlength="{{control.textarea}}" value="{{textareaValue}}" bindinput="onNativeTextareaInput" bindblur="onNativeTextareaBlur"/>
   <picker id="native-picker" range="{{['one','two']}}" value="{{control.picker}}"><view>Picker fixture</view></picker>
   <text id="native-text" selectable="{{control.text}}">Sample</text>
   <image id="native-image" mode="{{control.image}}" style="height:1px;width:1px"/>
   <swiper id="native-swiper" duration="{{control.swiper}}" style="height:1px"><swiper-item/><swiper-item/></swiper>
   <view id="rpx-ruler" style="width:375rpx;height:1px"/>
+  <navigator id="native-navigator" url="/pages/surface/index?from=navigator-fixture" open-type="navigate" style="display:block;width:60px;height:20px">Go surface</navigator>
+  <image id="load-image" src="{{loadImageSrc}}" bindload="onImageLoad" binderror="onImageError" style="width:30px;height:15px"/>
+  <rich-text id="native-rich" nodes="{{richNodes}}"/>
+  <text id="decode-text" decode="{{decodeOn}}" user-select="{{false}}">a&lt;b&amp;c</text>
+  <progress id="active-progress" percent="{{activePercent}}" active="{{activeOn}}" bindactiveend="onProgressActiveEnd" style="width:120px"/>
+  <icon id="native-icon" type="success" size="{{iconSize}}"/>
+  <swiper id="driver-swiper" current="{{driverSwiperCurrent}}" circular="{{driverSwiperCircular}}" autoplay="{{driverSwiperAutoplay}}" interval="{{driverSwiperInterval}}" bindchange="onDriverSwiperChange" bindanimationfinish="onDriverSwiperAnimationFinish" style="height:220px;width:640px">
+    <swiper-item><view id="driver-swiper-face-a" class="driver-swiper-face" data-face="a" style="height:100%;background:#e8f0fe">A</view></swiper-item>
+    <swiper-item><view class="driver-swiper-face" data-face="b" style="height:100%;background:#fde8e8">B</view></swiper-item>
+    <swiper-item><view class="driver-swiper-face" data-face="c" style="height:100%;background:#e8fde8">C</view></swiper-item>
+  </swiper>
+  <scroll-view id="driver-scroll" scroll-y refresher-enabled="{{driverRefresherEnabled}}" refresher-triggered="{{driverRefresherTriggered}}" bindscroll="onDriverScroll" bindrefresherrefresh="onDriverRefresherRefresh" bindscrolltolower="onDriverScrollToLower" style="height:200px;width:640px">
+    <view style="height:800px;background:linear-gradient(#eef,#fee)"/>
+  </scroll-view>
   <view class="wrapper"><view id="child-rule"/></view>
   <view id="submitted" data-value="{{submitted.value}}"/>
+  <checkbox-group id="native-checkbox-group" bindchange="onControlGroupChange">
+    <checkbox id="native-cb-a" value="a" checked="{{control.checkbox}}"/>
+    <checkbox id="native-cb-b" value="b" checked="{{control.checkboxB}}"/>
+  </checkbox-group>
+  <radio-group id="native-radio-group" bindchange="onControlGroupChange">
+    <label for="radio-choice-a"><radio id="radio-choice-a" value="a" checked="{{control.radio}}"/>Alpha</label>
+    <label for="radio-choice-b"><radio id="radio-choice-b" value="b"/>Beta</label>
+  </radio-group>
+  <form id="native-form" bindsubmit="onNativeFormSubmit" bindreset="onNativeFormReset">
+    <input id="form-input" name="email" value="{{formEmail}}"/>
+    <switch id="form-switch" name="notify" checked="{{formNotify}}"/>
+    <button id="form-submit-btn" form-type="submit">Submit</button>
+    <button id="form-reset-btn" form-type="reset">Reset</button>
+  </form>
+  <label id="cb-a-label" for="native-cb-a">Toggle alpha</label>
+  <button id="tap-counter-btn" bindtap="onTapCounterTap" disabled="{{control.button}}">Tap counter</button>
+  <view id="tap-counter-view" data-count="{{tapCount}}">{{tapCount}}</view>
+  <view wx:if="{{movableMounted}}" id="movable-area-probe">
+    <movable-area id="movable-area-box" style="width:200px;height:200px">
+      <movable-view id="movable-view-probe" x="{{movableX}}" y="{{movableY}}" direction="all" style="width:20px;height:20px"/>
+    </movable-area>
+  </view>
   <view wx:if="{{branch}}" id="branch"/>
 </view>

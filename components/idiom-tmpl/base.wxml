@@ -1,0 +1,33 @@
+<wxs module="xs" src="./utils.wxs"/>
+<template name="taro_tmpl">
+  <block wx:for="{{root.cn}}" wx:key="sid">
+    <template is="{{xs.a('', item.nn)}}" data="{{i:item, d:xs.f('', item.nn)}}"/>
+  </block>
+</template>
+
+<template name="tmpl_0_text">
+  <text class="idiom-tmpl-node" data-kind="text" data-path="{{d}}" data-v="{{i.v}}">{{i.v}}</text>
+</template>
+<template name="tmpl_0_button">
+  <button class="idiom-tmpl-node" data-kind="button" data-path="{{d}}" data-v="{{i.v}}">{{i.v}}</button>
+</template>
+<template name="tmpl_0_view">
+  <view class="idiom-tmpl-node" data-kind="view" data-path="{{d}}">
+    <block wx:for="{{i.cn}}" wx:key="sid">
+      <template is="{{xs.a(d, item.nn)}}" data="{{i:item, d:xs.f(d, item.nn)}}"/>
+    </block>
+  </view>
+</template>
+<template name="tmpl_1_text">
+  <text class="idiom-tmpl-node" data-kind="text" data-path="{{d}}" data-v="{{i.v}}">{{i.v}}</text>
+</template>
+<template name="tmpl_1_view">
+  <view class="idiom-tmpl-node" data-kind="view" data-path="{{d}}">
+    <block wx:for="{{i.cn}}" wx:key="sid">
+      <template is="{{xs.a(d, item.nn)}}" data="{{i:item, d:xs.f(d, item.nn)}}"/>
+    </block>
+  </view>
+</template>
+<template name="tmpl_2_text">
+  <text class="idiom-tmpl-node" data-kind="text" data-path="{{d}}" data-v="{{i.v}}">{{i.v}}</text>
+</template>

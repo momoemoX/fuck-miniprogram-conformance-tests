@@ -89,6 +89,26 @@ async function platform(check) {
         });
       }),
   );
+  // Documented (Worker.postMessage): messages may be arbitrary JavaScript objects; the
+  // page does not specify ArrayBuffer ownership. Measured on 3.7.12: the worker receives
+  // a 12-byte copy and the sender keeps its 12 bytes (clone, not transfer).
+  await check("worker.arraybuffer-transfer", [12, 12], () =>
+    new Promise((resolve, reject) => {
+      const worker = wx.createWorker("workers/calculator.js");
+      const buffer = new ArrayBuffer(12);
+      new Uint8Array(buffer).set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+      const timeout = setTimeout(() => {
+        worker.terminate();
+        reject(new Error("Worker response timed out"));
+      }, 4000);
+      worker.onMessage((message) => {
+        clearTimeout(timeout);
+        worker.terminate();
+        resolve([message.byteLength, buffer.byteLength]);
+      });
+      worker.postMessage({ buffer });
+    }),
+  );
   await check("worker.terminate-stops", [true, false], async () => {
     const worker = wx.createWorker("workers/calculator.js");
     try {

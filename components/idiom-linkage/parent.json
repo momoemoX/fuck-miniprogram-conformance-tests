@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "idiom-linkage-child": "./child"
+  }
+}

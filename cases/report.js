@@ -30,6 +30,7 @@ const BASELINE_CONFIRMED = "Baseline-confirmed expectation (" + TARGET + ")";
 // switchTab stripping query instead of rejecting, simulator following manual redirects,
 // or beforeDetach not being delivered under the default component framework).
 const QUIRKS = new Set([
+  "image.load-error",
   "channel.off-listener",
   "route.switch-tab-query-stripped",
   "http.redirect-manual",

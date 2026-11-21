@@ -184,6 +184,7 @@
   </block>
   <view id="animated" animation="{{animData}}" style="width:10px;height:10px"/>
   <canvas wx:if="{{canvas2dMounted}}" type="2d" id="canvas-2d" style="width:40px;height:40px"/>
+  <canvas wx:if="{{canvasExtraMounted}}" type="2d" id="canvas-extra" style="width:120px;height:60px"/>
   <block wx:if="{{nodeQueryMounted}}">
     <scroll-view
       id="node-scroll"
@@ -236,7 +237,7 @@
   </block>
   <router-probe wx:if="{{routerMounted}}" id="router-probe"/>
   <block wx:if="{{moveMounted}}">
-    <move-probe wx:for="{{moveKeyed}}" wx:key="key" group="keyed" item-key="{{item.key}}"/>
+    <move-probe wx:for="{{moveKeyed}}" wx:key="key" group="keyed" item-key="{{item.key}}" class="move-keyed-probe"/>
     <move-probe wx:for="{{movePositional}}" group="positional" item-key="{{item.key}}"/>
   </block>
   <page-event-probe wx:if="{{pageEventMounted}}" tag="suite"/>
@@ -270,4 +271,5 @@
     </view>
     <view id="touch-box" data-role="touch" bindtouchstart="evtTouch" bindtouchmove="evtTouch" bindtouchend="evtTouch" bindtap="evtTouch" bindlongpress="evtTouch" style="width:80px;height:30px"/>
   </block>
+  <include src="../../fixtures/idioms.wxml"/>
 </view>

@@ -1,0 +1,5 @@
+/* Scoped-hash idiom: the hash suffix is compounded into the root selector and the
+   descendant rule hangs off the compound, exactly like the compiled data-v output. */
+.idiom-scoped-root.data-v9x2k1 { width: 120px; height: 10px; }
+.idiom-scoped-root.data-v9x2k1 .idiom-scoped-leaf { width: 64px; height: 6px; }
+.idiom-scoped-root .idiom-scoped-bare { width: 66px; height: 6px; }

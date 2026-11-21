@@ -52,6 +52,22 @@ const { wxsEvents } = require("../../cases/wxs-events");
 const { eventObject } = require("../../cases/event-object");
 const { componentLifetimes } = require("../../cases/component-lifetimes");
 const { styleContract } = require("../../cases/style-contract");
+const { runtimeLimits } = require("../../cases/runtime-limits");
+const { httpExtended } = require("../../cases/http-extended");
+const { controlsDriver } = require("../../cases/controls-driver");
+const { controlsSwiperScroll } = require("../../cases/controls-swiper-scroll");
+const { animationContract } = require("../../cases/animation-contract");
+const { imageInfo } = require("../../cases/image-info");
+const { idiomsView } = require("../../cases/idioms-view");
+const { idiomsComposition } = require("../../cases/idioms-composition");
+const { idiomsStyling } = require("../../cases/idioms-styling");
+const { httpErrors } = require("../../cases/http-errors");
+const { uploadAdvanced } = require("../../cases/upload-advanced");
+const { downloadAdvanced } = require("../../cases/download-advanced");
+const { socketAdvanced } = require("../../cases/socket-advanced");
+const { controlsInputs } = require("../../cases/inputs-driver");
+const { richAndFiles } = require("../../cases/rich-files");
+const { canvasLongtail } = require("../../cases/canvas-extra");
 const { storageSerialization } = require("../../cases/storage-serialization");
 const { mediaBoundaries, videoBoundaries } = require("../../cases/media-boundaries");
 const config = require("../../suite-config");
@@ -105,6 +121,9 @@ Page({
     serialMounted: false,
     mediaMounted: false,
     galleryMounted: false,
+    movableMounted: false,
+    movableX: 0,
+    movableY: 0,
     galleryFont: "",
     target: TARGET,
     reuseMounted: false,
@@ -144,6 +163,24 @@ Page({
     contractMounted: false,
     contractCount: 0,
     amount: 31,
+    formEmail: "",
+    formNotify: false,
+    tapCount: 0,
+    textareaValue: "",
+    inputFocus: false,
+    loadImageSrc: "/fixtures/visual-sample.png",
+    richNodes: [],
+    decodeOn: true,
+    activePercent: 0,
+    activeOn: false,
+    iconSize: 20,
+    canvasExtraMounted: false,
+    driverSwiperCurrent: 0,
+    driverSwiperCircular: false,
+    driverSwiperAutoplay: false,
+    driverSwiperInterval: 800,
+    driverRefresherEnabled: true,
+    driverRefresherTriggered: false,
     appleVisible: true,
     extClass: "small-external",
     started: false,
@@ -173,6 +210,7 @@ Page({
       slider: 0,
       progress: 0,
       checkbox: false,
+      checkboxB: false,
       radio: false,
       input: 10,
       textarea: 10,
@@ -260,10 +298,28 @@ Page({
       await eventObject(this, check);
       await componentLifetimes(this, check);
       await styleContract(this, check);
+      await controlsDriver(this, check);
+      await controlsSwiperScroll(this, check);
+      await controlsInputs(this, check);
+      await richAndFiles(this, check, config.fixtureUrl);
+      await canvasLongtail(this, check);
+      await runtimeLimits(this, check);
       if (config.fixtureUrl) await videoBoundaries(this, config.fixtureUrl, check);
-      await reLaunchBoundaries(check);
       if (config.socketUrl) await sockets(config.socketUrl, check);
+      if (config.socketUrl) await socketAdvanced(config.socketUrl, check);
+      if (config.fixtureUrl) await downloadAdvanced(config.fixtureUrl, check);
+      if (config.fixtureUrl) await uploadAdvanced(config.fixtureUrl, check);
+      if (config.fixtureUrl) await httpErrors(config.fixtureUrl, check);
       if (config.fixtureUrl) await http(config.fixtureUrl, check);
+      if (config.fixtureUrl) await httpExtended(config.fixtureUrl, check);
+      await animationContract(this, check);
+      await imageInfo(this, check);
+      await idiomsView(this, check);
+      await idiomsComposition(this, check);
+      await idiomsStyling(this, check);
+      // Destructive-stack reLaunch cases replace this page instance with a fresh
+      // pages/suite/index, so they MUST run last after every case that uses `this`.
+      await reLaunchBoundaries(check);
     } catch (error) {
       interrupted = String(error && error.message ? error.message : error);
     }
@@ -512,6 +568,70 @@ Page({
   },
   onAsyncWidgetReady(event) {
     if (this.asyncWidgetEvents) this.asyncWidgetEvents.push(event.detail);
+  },
+
+  // Fixture handlers for the driver-driven control cases (cases/controls-driver.js).
+  onControlSwitchChange(event) {
+    if (this.switchTrace) this.switchTrace.push({ value: event.detail.value });
+  },
+  onControlGroupChange(event) {
+    const value = event.detail.value;
+    if (this.controlGroupTrace) this.controlGroupTrace.push(Array.isArray(value) ? value.slice() : value);
+  },
+  onNativeFormSubmit(event) {
+    if (this.formTrace) this.formTrace.push({ value: event.detail.value });
+  },
+  onNativeFormReset(event) {
+    if (this.formTrace) this.formTrace.push({ type: "reset" });
+  },
+  onDriverSwiperChange(event) {
+    if (this.swiperTrace) this.swiperTrace.push({ kind: "change", current: event.detail.current, source: event.detail.source });
+  },
+  onDriverSwiperAnimationFinish(event) {
+    if (this.swiperTrace) this.swiperTrace.push({ kind: "animationfinish", current: event.detail.current, source: event.detail.source });
+  },
+  onDriverScroll(event) {
+    if (this.driverScrollTrace) this.driverScrollTrace.push({ top: Math.round(event.detail.scrollTop), height: Math.round(event.detail.scrollHeight) });
+  },
+  onDriverRefresherRefresh() {
+    if (this.driverScrollTrace) this.driverScrollTrace.push("refresherrefresh");
+  },
+  onDriverScrollToLower() {
+    if (this.driverScrollTrace) this.driverScrollTrace.push("tolower");
+  },
+  onNativeInput(event) {
+    if (this.inputTrace) this.inputTrace.push({ value: event.detail.value, cursor: event.detail.cursor, hasKeyCode: event.detail.keyCode !== undefined });
+  },
+  onNativeInputConfirm(event) {
+    if (this.inputTrace) this.inputTrace.push({ confirm: event.detail.value });
+  },
+  onNativeInputBlur(event) {
+    if (this.inputTrace) this.inputTrace.push({ blur: true, hasHeight: event.detail && event.detail.height !== undefined });
+  },
+  onNativeTextareaInput(event) {
+    if (this.textareaTrace) this.textareaTrace.push({ value: event.detail.value, cursor: event.detail.cursor });
+  },
+  onNativeTextareaBlur(event) {
+    if (this.textareaTrace) this.textareaTrace.push({ blur: true });
+  },
+  onNativeSliderChanging(event) {
+    if (this.sliderTrace) this.sliderTrace.push({ kind: "changing", value: event.detail.value });
+  },
+  onNativeSliderChange(event) {
+    if (this.sliderTrace) this.sliderTrace.push({ kind: "change", value: event.detail.value });
+  },
+  onImageLoad(event) {
+    if (this.imageTrace) this.imageTrace.push({ kind: "load", width: event.detail.width, height: event.detail.height });
+  },
+  onImageError(event) {
+    if (this.imageTrace) this.imageTrace.push({ kind: "error", errMsg: event.detail.errMsg });
+  },
+  onProgressActiveEnd(event) {
+    if (this.progressTrace) this.progressTrace.push({ curPercent: event.detail.curPercent });
+  },
+
+  onTapCounterTap() {
+    this.setData({ tapCount: this.data.tapCount + 1 });
   },
 
   showReport() {

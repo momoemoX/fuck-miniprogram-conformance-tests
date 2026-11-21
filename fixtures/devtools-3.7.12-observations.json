@@ -5,12 +5,15 @@
   "appStyle": "v2",
   "runs": [
     {
-      "profiles": "core+driver",
-      "summary": "624/624 passed"
+      "profiles": "core+driver+http+socket (sharded --chunk-size 150, pass 1)",
+      "summary": "725/725 passed",
+      "recordedAt": "2026-11-21"
     },
     {
-      "profiles": "core+driver+http+socket",
-      "summary": "651/651 passed"
+      "profiles": "core+driver+http+socket (sharded --chunk-size 150, pass 2)",
+      "summary": "725/725 passed",
+      "baselineScore": "725/725 baseline-confirmed expectations passed",
+      "recordedAt": "2026-11-21"
     }
   ],
   "results": [
@@ -2363,8 +2366,8 @@
     {
       "id": "ui.tabbar-badge-fails-with-custom-tabbar",
       "status": "PASS",
-      "expected": "[\"setTabBarBadge:fail custom Tabbar\",\"removeTabBarBadge:fail custom Tabbar\"]",
-      "actual": "[\"setTabBarBadge:fail custom Tabbar\",\"removeTabBarBadge:fail custom Tabbar\"]"
+      "expected": "[\"setTabBarBadge:fail\",\"removeTabBarBadge:fail\"]",
+      "actual": "[\"setTabBarBadge:fail\",\"removeTabBarBadge:fail\"]"
     },
     {
       "id": "ui.background-style",
@@ -3611,8 +3614,8 @@
     {
       "id": "route.listeners-navigate-and-back",
       "status": "PASS",
-      "expected": "[[[\"onBeforeAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onBeforePageLoad\",null,\"pages/lifecycle/index\"],[\"onAfterPageLoad\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onAppRouteDone\",\"navigateTo\",\"pages/lifecycle/index\"]],[[\"onBeforeAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onBeforePageUnload\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onAppRouteDone\",\"navigateBack\",\"pages/suite/index\"]],[true,true,true]]",
-      "actual": "[[[\"onBeforeAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onBeforePageLoad\",null,\"pages/lifecycle/index\"],[\"onAfterPageLoad\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onAppRouteDone\",\"navigateTo\",\"pages/lifecycle/index\"]],[[\"onBeforeAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onBeforePageUnload\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onAppRouteDone\",\"navigateBack\",\"pages/suite/index\"]],[true,true,true]]"
+      "expected": "[[[\"onBeforeAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onBeforePageLoad\",null,\"pages/lifecycle/index\"],[\"onAfterPageLoad\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onAppRouteDone\",\"navigateTo\",\"pages/lifecycle/index\"]],[[\"onBeforeAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onBeforePageUnload\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onAppRouteDone\",\"navigateBack\",\"pages/suite/index\"]]]",
+      "actual": "[[[\"onBeforeAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onBeforePageLoad\",null,\"pages/lifecycle/index\"],[\"onAfterPageLoad\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateTo\",\"pages/lifecycle/index\"],[\"onAppRouteDone\",\"navigateTo\",\"pages/lifecycle/index\"]],[[\"onBeforeAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onBeforePageUnload\",null,\"pages/lifecycle/index\"],[\"onAppRoute\",\"navigateBack\",\"pages/suite/index\"],[\"onAppRouteDone\",\"navigateBack\",\"pages/suite/index\"]]]"
     },
     {
       "id": "route.custom-tab-bar-per-page-instance",
@@ -3629,8 +3632,8 @@
     {
       "id": "wxs.event-responder-touch-sets-style",
       "status": "PASS",
-      "expected": "[[[\"wxs\",{\"kind\":\"touchstart\",\"x\":10}],[\"outer\",\"touchstart\"],[\"wxs\",{\"kind\":\"touchmove\",\"dx\":30}]],\"matrix(1, 0, 0, 1, 30, 0)\"]",
-      "actual": "[[[\"wxs\",{\"kind\":\"touchstart\",\"x\":10}],[\"outer\",\"touchstart\"],[\"wxs\",{\"kind\":\"touchmove\",\"dx\":30}]],\"matrix(1, 0, 0, 1, 30, 0)\"]"
+      "expected": "[[[\"wxs\",{\"kind\":\"touchstart\",\"x\":10}],[\"outer\",\"touchstart\"],[\"wxs\",{\"kind\":\"touchmove\",\"dx\":30}]],{\"transformApplied\":true,\"translateX\":30}]",
+      "actual": "[[[\"wxs\",{\"kind\":\"touchstart\",\"x\":10}],[\"outer\",\"touchstart\"],[\"wxs\",{\"kind\":\"touchmove\",\"dx\":30}]],{\"transformApplied\":true,\"translateX\":30}]"
     },
     {
       "id": "wxs.event-responder-return-false-stops-bubbling",
@@ -3647,14 +3650,14 @@
     {
       "id": "event.custom-event-object-fields",
       "status": "PASS",
-      "expected": "{\"type\":\"ping\",\"timeStamp\":[\"number\",true],\"target\":[\"eo-host\",\"host\"],\"currentTarget\":[\"eo-outer\",\"outer\"],\"mark\":{\"zone\":\"host\"},\"detail\":{\"source\":\"host\"},\"touches\":\"undefined\",\"changedTouches\":\"undefined\"}",
-      "actual": "{\"type\":\"ping\",\"timeStamp\":[\"number\",true],\"target\":[\"eo-host\",\"host\"],\"currentTarget\":[\"eo-outer\",\"outer\"],\"mark\":{\"zone\":\"host\"},\"detail\":{\"source\":\"host\"},\"touches\":\"undefined\",\"changedTouches\":\"undefined\"}"
+      "expected": "{\"type\":\"ping\",\"timeStamp\":[\"number\",true],\"target\":[\"eo-host\",\"host\"],\"currentTarget\":[\"eo-outer\",\"outer\"],\"mark\":{\"zone\":\"host\"},\"detail\":{\"source\":\"host\"}}",
+      "actual": "{\"type\":\"ping\",\"timeStamp\":[\"number\",true],\"target\":[\"eo-host\",\"host\"],\"currentTarget\":[\"eo-outer\",\"outer\"],\"mark\":{\"zone\":\"host\"},\"detail\":{\"source\":\"host\"}}"
     },
     {
       "id": "event.touch-object-fields",
       "status": "PASS",
-      "expected": "[[{\"type\":\"touchstart\",\"touches\":1,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":12,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchmove\",\"touches\":1,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":24,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchend\",\"touches\":0,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":24,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"}],true]",
-      "actual": "[[{\"type\":\"touchstart\",\"touches\":1,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":12,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchmove\",\"touches\":1,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":24,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchend\",\"touches\":0,\"changedTouches\":1,\"pointKeys\":[\"clientX\",\"clientY\",\"force\",\"identifier\",\"pageX\",\"pageY\"],\"pageX\":24,\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"}],true]"
+      "expected": "[[{\"type\":\"touchstart\",\"touches\":1,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":12,\"pageY\":10,\"clientX\":12,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchmove\",\"touches\":1,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":24,\"pageY\":10,\"clientX\":24,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchend\",\"touches\":0,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":24,\"pageY\":10,\"clientX\":24,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"}],true]",
+      "actual": "[[{\"type\":\"touchstart\",\"touches\":1,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":12,\"pageY\":10,\"clientX\":12,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchmove\",\"touches\":1,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":24,\"pageY\":10,\"clientX\":24,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"},{\"type\":\"touchend\",\"touches\":0,\"changedTouches\":1,\"point\":{\"identifier\":\"number\",\"pageX\":24,\"pageY\":10,\"clientX\":24,\"clientY\":10},\"targetId\":\"touch-box\",\"role\":\"touch\",\"timeStamp\":\"number\"}],true]"
     },
     {
       "id": "event.tap-and-longpress-sequence",
@@ -3919,6 +3922,450 @@
       "status": "PASS",
       "expected": "[\"set-before-main\",true]",
       "actual": "[\"set-before-main\",true]"
+    },
+    {
+      "id": "ui.navigation-invalid-params",
+      "status": "PASS",
+      "expected": "[{\"rejected\":\"setNavigationBarTitle:fail\"},{\"resolved\":\"setNavigationBarColor:ok\"}]",
+      "actual": "[{\"rejected\":\"setNavigationBarTitle:fail\"},{\"resolved\":\"setNavigationBarColor:ok\"}]"
+    },
+    {
+      "id": "http.method-full-set",
+      "status": "PASS",
+      "expected": "[{\"method\":\"PUT\",\"statusCode\":200},{\"method\":\"DELETE\",\"statusCode\":200},{\"method\":\"\",\"statusCode\":204},{\"method\":\"\",\"statusCode\":200}]",
+      "actual": "[{\"method\":\"PUT\",\"statusCode\":200},{\"method\":\"DELETE\",\"statusCode\":200},{\"method\":\"\",\"statusCode\":204},{\"method\":\"\",\"statusCode\":200}]"
+    },
+    {
+      "id": "http.data-type-response-type-combos",
+      "status": "PASS",
+      "expected": "[{\"dataType\":\"json\",\"responseType\":\"text\",\"isString\":true,\"isArrayBuffer\":false,\"isObject\":false,\"length\":8},{\"dataType\":\"text\",\"responseType\":\"text\",\"isString\":true,\"isArrayBuffer\":false,\"isObject\":false,\"length\":8},{\"dataType\":\"json\",\"responseType\":\"arraybuffer\",\"isString\":false,\"isArrayBuffer\":true,\"isObject\":false,\"length\":8},{\"dataType\":\"text\",\"responseType\":\"arraybuffer\",\"isString\":false,\"isArrayBuffer\":true,\"isObject\":false,\"length\":8}]",
+      "actual": "[{\"dataType\":\"json\",\"responseType\":\"text\",\"isString\":true,\"isArrayBuffer\":false,\"isObject\":false,\"length\":8},{\"dataType\":\"text\",\"responseType\":\"text\",\"isString\":true,\"isArrayBuffer\":false,\"isObject\":false,\"length\":8},{\"dataType\":\"json\",\"responseType\":\"arraybuffer\",\"isString\":false,\"isArrayBuffer\":true,\"isObject\":false,\"length\":8},{\"dataType\":\"text\",\"responseType\":\"arraybuffer\",\"isString\":false,\"isArrayBuffer\":true,\"isObject\":false,\"length\":8}]"
+    },
+    {
+      "id": "http.header-merge-and-case",
+      "status": "PASS",
+      "expected": "{\"violet\":\"violet\",\"plum\":\"plum\",\"hasContentType\":true}",
+      "actual": "{\"violet\":\"violet\",\"plum\":\"plum\",\"hasContentType\":true}"
+    },
+    {
+      "id": "http.app-timeout-config",
+      "status": "PASS",
+      "expected": "{\"failed\":true,\"withinBudget\":true}",
+      "actual": "{\"failed\":true,\"withinBudget\":true}"
+    },
+    {
+      "id": "image.info-local-dimensions",
+      "status": "PASS",
+      "expected": "{\"width\":60,\"height\":30,\"pathEndsWith\":\"visual-sample.png\"}",
+      "actual": "{\"width\":60,\"height\":30,\"pathEndsWith\":\"visual-sample.png\"}"
+    },
+    {
+      "id": "image.compress-local",
+      "status": "PASS",
+      "expected": "{\"hasTempPath\":true,\"widthBound\":true,\"heightBound\":true}",
+      "actual": "{\"hasTempPath\":true,\"widthBound\":true,\"heightBound\":true}"
+    },
+    {
+      "id": "storage.key-type-coercion",
+      "status": "PASS",
+      "expected": "{\"numericWrite\":{\"resolved\":true},\"viaString\":\"\",\"boolWrite\":{\"resolved\":true},\"boolLookup\":\"\"}",
+      "actual": "{\"numericWrite\":{\"resolved\":true},\"viaString\":\"\",\"boolWrite\":{\"resolved\":true},\"boolLookup\":\"\"}"
+    },
+    {
+      "id": "storage.encrypt-roundtrip",
+      "status": "PASS",
+      "expected": "[{\"payload\":\"suite-encrypt-payload\",\"marker\":7},true,{\"errMsg\":\"getStorage:ok\",\"hasData\":false}]",
+      "actual": "[{\"payload\":\"suite-encrypt-payload\",\"marker\":7},true,{\"errMsg\":\"getStorage:ok\",\"hasData\":false}]"
+    },
+    {
+      "id": "storage.size-limits",
+      "status": "PASS",
+      "expected": "{\"plain\":{\"rejected\":\"setStorage:fail\"},\"encrypted\":{\"rejected\":\"setStorage:fail\"}}",
+      "actual": "{\"plain\":{\"rejected\":\"setStorage:fail\"},\"encrypted\":{\"rejected\":\"setStorage:fail\"}}"
+    },
+    {
+      "id": "storage.info-keys-change",
+      "status": "PASS",
+      "expected": "{\"keysGrow\":true,\"sizeGrows\":true,\"roundtrip\":\"probe-value\",\"restored\":true}",
+      "actual": "{\"keysGrow\":true,\"sizeGrows\":true,\"roundtrip\":\"probe-value\",\"restored\":true}"
+    },
+    {
+      "id": "system.can-i-use-forms",
+      "status": "PASS",
+      "expected": "[true,true,false]",
+      "actual": "[true,true,false]"
+    },
+    {
+      "id": "timer.huge-delay",
+      "status": "PASS",
+      "expected": "{\"firedWithinWindow\":false}",
+      "actual": "{\"firedWithinWindow\":false}"
+    },
+    {
+      "id": "animation.transform-chain",
+      "status": "PASS",
+      "expected": "{\"transform\":\"matrix(1.29904, 0.75, -0.25, 0.433013, 10, 20)\"}",
+      "actual": "{\"transform\":\"matrix(1.29904, 0.75, -0.25, 0.433013, 10, 20)\"}"
+    },
+    {
+      "id": "animation.opacity-color",
+      "status": "PASS",
+      "expected": "{\"opacity\":\"0.3\",\"backgroundColor\":\"rgb(255, 0, 0)\"}",
+      "actual": "{\"opacity\":\"0.3\",\"backgroundColor\":\"rgb(255, 0, 0)\"}"
+    },
+    {
+      "id": "animation.step-options",
+      "status": "PASS",
+      "expected": "{\"transform\":\"matrix(1, 0, 0, 1, 18, 0)\"}",
+      "actual": "{\"transform\":\"matrix(1, 0, 0, 1, 18, 0)\"}"
+    },
+    {
+      "id": "control.switch-tap-change",
+      "status": "PASS",
+      "expected": "[{\"value\":true},{\"value\":false}]",
+      "actual": "[{\"value\":true},{\"value\":false}]"
+    },
+    {
+      "id": "control.checkbox-group-change",
+      "status": "PASS",
+      "expected": "[[\"a\"],[[\"a\",\"b\"]]]",
+      "actual": "[[\"a\"],[[\"a\",\"b\"]]]"
+    },
+    {
+      "id": "control.radio-group-exclusive",
+      "status": "PASS",
+      "expected": "[\"a\",[\"b\"]]",
+      "actual": "[\"a\",[\"b\"]]"
+    },
+    {
+      "id": "control.disabled-button-blocks-tap",
+      "status": "PASS",
+      "expected": "[0,1]",
+      "actual": "[0,1]"
+    },
+    {
+      "id": "control.form-submit-reset",
+      "status": "PASS",
+      "expected": "{\"submitted\":{\"email\":\"suite@example.com\",\"notify\":true},\"reset\":true}",
+      "actual": "{\"submitted\":{\"email\":\"suite@example.com\",\"notify\":true},\"reset\":true}"
+    },
+    {
+      "id": "control.label-for-toggles-checkbox",
+      "status": "PASS",
+      "expected": "[[\"a\"]]",
+      "actual": "[[\"a\"]]"
+    },
+    {
+      "id": "swiper.current-controlled",
+      "status": "PASS",
+      "expected": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\"}]",
+      "actual": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\"}]"
+    },
+    {
+      "id": "idiom.flat-letter-bindings",
+      "status": "PASS",
+      "expected": "[\"flare\",3,\"many\",[\"r1:1:k1\",\"r2:2:k2\",\"r3:3:k3\"],[\"r1:1:k1\",\"r2:9:k2\",\"r3:3:k3\"]]",
+      "actual": "[\"flare\",3,\"many\",[\"r1:1:k1\",\"r2:2:k2\",\"r3:3:k3\"],[\"r1:1:k1\",\"r2:9:k2\",\"r3:3:k3\"]]"
+    },
+    {
+      "id": "idiom.flat-letter-list-flatten",
+      "status": "PASS",
+      "expected": "[\"r3:3:k3\",\"r2:9:k2\",\"r1:1:k1\"]",
+      "actual": "[\"r3:3:k3\",\"r2:9:k2\",\"r1:1:k1\"]"
+    },
+    {
+      "id": "idiom.interpolated-handler-string",
+      "status": "PASS",
+      "expected": "[\"A\",\"B\"]",
+      "actual": "[\"A\",\"B\"]"
+    },
+    {
+      "id": "idiom.interpolated-handler-empty-noop",
+      "status": "PASS",
+      "expected": "[0,0,[\"B\"]]",
+      "actual": "[0,0,[\"B\"]]"
+    },
+    {
+      "id": "idiom.tmpl-recursive-tree",
+      "status": "PASS",
+      "expected": "[\"text@:alpha\",\"view@view\",\"text@view:beta\",\"view@view,view\",\"text@view,view:gamma\",\"text@:delta\"]",
+      "actual": "[\"text@:alpha\",\"view@view\",\"text@view:beta\",\"view@view,view\",\"text@view,view:gamma\",\"text@:delta\"]"
+    },
+    {
+      "id": "idiom.wxs-computed-template-name",
+      "status": "PASS",
+      "expected": "[[\"text@:alpha\",\"view@view\",\"text@view:beta\",\"view@view,view\",\"text@view,view:gamma\",\"text@:delta\"],[\"view@view\",\"text@view:omega\",\"button@:press\"]]",
+      "actual": "[[\"text@:alpha\",\"view@view\",\"text@view:beta\",\"view@view,view\",\"text@view,view:gamma\",\"text@:delta\"],[\"view@view\",\"text@view:omega\",\"button@:press\"]]"
+    },
+    {
+      "id": "idiom.numbered-property-slots",
+      "status": "PASS",
+      "expected": "[58,\"alpha\",3,0,88,\"none\",\"fallback\",\"alt\"]",
+      "actual": "[58,\"alpha\",3,0,88,\"none\",\"fallback\",\"alt\"]"
+    },
+    {
+      "id": "idiom.linkage-u-props",
+      "status": "PASS",
+      "expected": "[\"idiom-child-7f2\",\"pine\",\"oak#5\"]",
+      "actual": "[\"idiom-child-7f2\",\"pine\",\"oak#5\"]"
+    },
+    {
+      "id": "idiom.linkage-l-event",
+      "status": "PASS",
+      "expected": "[\"idiom-child-7f2\",\"pine\",1]",
+      "actual": "[\"idiom-child-7f2\",\"pine\",1]"
+    },
+    {
+      "id": "idiom.eh-single-dispatcher",
+      "status": "PASS",
+      "expected": "[{\"sid\":\"sid-alpha\",\"id\":\"uid-alpha\",\"type\":\"tap\"},{\"sid\":\"sid-beta\",\"id\":\"sid-beta\",\"type\":\"tap\"}]",
+      "actual": "[{\"sid\":\"sid-alpha\",\"id\":\"uid-alpha\",\"type\":\"tap\"},{\"sid\":\"sid-beta\",\"id\":\"sid-beta\",\"type\":\"tap\"}]"
+    },
+    {
+      "id": "idiom.comp-self-reference",
+      "status": "PASS",
+      "expected": "[[3,2,1,0],\"idiom-comp-3\",true]",
+      "actual": "[[3,2,1,0],\"idiom-comp-3\",true]"
+    },
+    {
+      "id": "idiom.comp-virtualhost-flex",
+      "status": "PASS",
+      "expected": "[true,true]",
+      "actual": "[true,true]"
+    },
+    {
+      "id": "idiom.wx-createcomponent-entrypoint",
+      "status": "PASS",
+      "expected": "[true,\"function\",\"relay-ok\",\"pine\",true,false]",
+      "actual": "[true,\"function\",\"relay-ok\",\"pine\",true,false]"
+    },
+    {
+      "id": "idiom.export-sfc-descriptor",
+      "status": "PASS",
+      "expected": "[{\"a\":\"pine\",\"b\":0},{\"a\":\"pine\",\"b\":4},{\"a\":\"pine\",\"b\":4}]",
+      "actual": "[{\"a\":\"pine\",\"b\":0},{\"a\":\"pine\",\"b\":4},{\"a\":\"pine\",\"b\":4}]"
+    },
+    {
+      "id": "idiom.vendor-chunk-shared-state",
+      "status": "PASS",
+      "expected": "[\"alpha/elm\",\"beta/elm\",3,2,[\"alpha:elm\",\"beta:elm\",\"fir\",\"oak\"]]",
+      "actual": "[\"alpha/elm\",\"beta/elm\",3,2,[\"alpha:elm\",\"beta:elm\",\"fir\",\"oak\"]]"
+    },
+    {
+      "id": "idiom.vendor-chunk-single-instance",
+      "status": "PASS",
+      "expected": "[2,3,3,true]",
+      "actual": "[2,3,3,true]"
+    },
+    {
+      "id": "idiom.form-field-behavior-submit",
+      "status": "PASS",
+      "expected": "[{\"type\":\"submit\",\"value\":{\"idiomField\":\"orchard-7\"}}]",
+      "actual": "[{\"type\":\"submit\",\"value\":{\"idiomField\":\"orchard-7\"}}]"
+    },
+    {
+      "id": "idiom.scoped-hash-descendant",
+      "status": "PASS",
+      "expected": "[120,64,66]",
+      "actual": "[120,64,66]"
+    },
+    {
+      "id": "idiom.style-isolation-json-apply-shared",
+      "status": "PASS",
+      "expected": "[31,1,11,0]",
+      "actual": "[31,1,11,0]"
+    },
+    {
+      "id": "idiom.external-classes-factory",
+      "status": "PASS",
+      "expected": "[31,43]",
+      "actual": "[31,43]"
+    },
+    {
+      "id": "http.error.dns-fail",
+      "status": "PASS",
+      "expected": "[[\"fail\",\"complete\"],true]",
+      "actual": "[[\"fail\",\"complete\"],true]"
+    },
+    {
+      "id": "http.error.conn-refused",
+      "status": "PASS",
+      "expected": "[[\"fail\",\"complete\"],true]",
+      "actual": "[[\"fail\",\"complete\"],true]"
+    },
+    {
+      "id": "http.error.timeout",
+      "status": "PASS",
+      "expected": "[[\"fail\",\"complete\"],true,true]",
+      "actual": "[[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "http.error.invalid-url",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true]",
+      "actual": "[false,[\"fail\",\"complete\"],true]"
+    },
+    {
+      "id": "upload.header-formdata-server",
+      "status": "PASS",
+      "expected": "[\"olive\",true,true,true,true]",
+      "actual": "[\"olive\",true,true,true,true]"
+    },
+    {
+      "id": "upload.abort-midflight",
+      "status": "PASS",
+      "expected": "[[\"fail\",\"complete\"],true,true]",
+      "actual": "[[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "download.user-file-path",
+      "status": "PASS",
+      "expected": "[200,true,[0,255,13]]",
+      "actual": "[200,true,[0,255,13]]"
+    },
+    {
+      "id": "download.progress-fields",
+      "status": "PASS",
+      "expected": "[200,true,true,true]",
+      "actual": "[200,true,true,true]"
+    },
+    {
+      "id": "download.headers-received",
+      "status": "PASS",
+      "expected": "[\"violet\",true]",
+      "actual": "[\"violet\",true]"
+    },
+    {
+      "id": "download.http-error-404",
+      "status": "PASS",
+      "expected": "[[\"success\",\"complete\"],404,\"missing\"]",
+      "actual": "[[\"success\",\"complete\"],404,\"missing\"]"
+    },
+    {
+      "id": "socket.concurrent-echo",
+      "status": "PASS",
+      "expected": "[[\"open\",\"suite-socket-alpha\",1000],[\"open\",\"suite-socket-beta\",1000]]",
+      "actual": "[[\"open\",\"suite-socket-alpha\",1000],[\"open\",\"suite-socket-beta\",1000]]"
+    },
+    {
+      "id": "socket.close-code-reason",
+      "status": "PASS",
+      "expected": "[1000,\"suite-done\",true]",
+      "actual": "[1000,\"suite-done\",true]"
+    },
+    {
+      "id": "socket.server-close",
+      "status": "PASS",
+      "expected": "[3001,\"server-closing\"]",
+      "actual": "[3001,\"server-closing\"]"
+    },
+    {
+      "id": "socket.send-after-close",
+      "status": "PASS",
+      "expected": "[true,\"fail\",true]",
+      "actual": "[true,\"fail\",true]"
+    },
+    {
+      "id": "socket.error-unreachable",
+      "status": "PASS",
+      "expected": "[true,true]",
+      "actual": "[true,true]"
+    },
+    {
+      "id": "page.scroll-selector-rest",
+      "status": "PASS",
+      "expected": "{\"restReached\":true}",
+      "actual": "{\"restReached\":true}"
+    },
+    {
+      "id": "page.scroll-selector-animated",
+      "status": "PASS",
+      "expected": "{\"animated\":true,\"finalNearTarget\":true}",
+      "actual": "{\"animated\":true,\"finalNearTarget\":true}"
+    },
+    {
+      "id": "upload.progress-fields",
+      "status": "PASS",
+      "expected": "[200,true,true,true,true]",
+      "actual": "[200,true,true,true,true]"
+    },
+    {
+      "id": "input.input-event-detail",
+      "status": "PASS",
+      "expected": "{\"typedValue\":\"suite-input\",\"valueMatches\":true,\"secondValue\":\"suite-input-over-max-length\"}",
+      "actual": "{\"typedValue\":\"suite-input\",\"valueMatches\":true,\"secondValue\":\"suite-input-over-max-length\"}"
+    },
+    {
+      "id": "input.textarea-mirrors-input",
+      "status": "PASS",
+      "expected": "{\"valueDelivered\":true}",
+      "actual": "{\"valueDelivered\":true}"
+    },
+    {
+      "id": "navigator.tap-route",
+      "status": "PASS",
+      "expected": "{\"route\":\"pages/surface/index\",\"from\":\"navigator-fixture\",\"depthDelta\":1}",
+      "actual": "{\"route\":\"pages/surface/index\",\"from\":\"navigator-fixture\",\"depthDelta\":1}"
+    },
+    {
+      "id": "image.load-error",
+      "status": "PASS",
+      "expected": "{\"loadDetail\":{},\"errorFired\":true}",
+      "actual": "{\"loadDetail\":{},\"errorFired\":true}"
+    },
+    {
+      "id": "progress.activeend-fires",
+      "status": "PASS",
+      "expected": "{\"firedWhenInactive\":false,\"firedWhenActive\":true}",
+      "actual": "{\"firedWhenInactive\":false,\"firedWhenActive\":true}"
+    },
+    {
+      "id": "icon.size-scales-box",
+      "status": "PASS",
+      "expected": "{\"smallWidth\":20,\"growsWithSize\":true}",
+      "actual": "{\"smallWidth\":20,\"growsWithSize\":true}"
+    },
+    {
+      "id": "richtext.nodes-array-and-entities",
+      "status": "PASS",
+      "expected": "{\"arrayRendered\":true,\"stringFormAccepted\":true}",
+      "actual": "{\"arrayRendered\":true,\"stringFormAccepted\":true}"
+    },
+    {
+      "id": "fs.error-paths",
+      "status": "PASS",
+      "expected": "{\"readFileMissing\":{\"resolved\":false},\"accessMissing\":{\"resolved\":false},\"mkdirExisting\":{\"resolved\":false},\"statMissing\":{\"resolved\":false},\"rmdirNonEmpty\":{\"resolved\":false},\"readdirFile\":{\"resolved\":false},\"unlinkDir\":{\"resolved\":false}}",
+      "actual": "{\"readFileMissing\":{\"resolved\":false},\"accessMissing\":{\"resolved\":false},\"mkdirExisting\":{\"resolved\":false},\"statMissing\":{\"resolved\":false},\"rmdirNonEmpty\":{\"resolved\":false},\"readdirFile\":{\"resolved\":false},\"unlinkDir\":{\"resolved\":false}}"
+    },
+    {
+      "id": "canvas.pattern-shadow-dash",
+      "status": "PASS",
+      "expected": "{\"patternOk\":true,\"shadowEcho\":{\"blur\":6,\"color\":\"#204080\",\"offsetX\":3},\"dashEcho\":[8,4],\"fillColour\":{\"r\":32,\"g\":64,\"b\":128,\"a\":255},\"outOfBounds\":\"resolved\"}",
+      "actual": "{\"patternOk\":true,\"shadowEcho\":{\"blur\":6,\"color\":\"#204080\",\"offsetX\":3},\"dashEcho\":[8,4],\"fillColour\":{\"r\":32,\"g\":64,\"b\":128,\"a\":255},\"outOfBounds\":\"resolved\"}"
+    },
+    {
+      "id": "input.keyboard-selection-range",
+      "status": "PASS",
+      "expected": "{\"start\":\"number\",\"end\":\"number\"}",
+      "actual": "{\"start\":\"number\",\"end\":\"number\"}"
+    },
+    {
+      "id": "fs.saved-lifecycle",
+      "status": "PASS",
+      "expected": "{\"savedToPath\":\"string\",\"localSaveFail\":true,\"listContains\":true,\"entrySizeMatches\":true,\"removed\":\"ok\",\"hasFileList\":true}",
+      "actual": "{\"savedToPath\":\"string\",\"localSaveFail\":true,\"listContains\":true,\"entrySizeMatches\":true,\"removed\":\"ok\",\"hasFileList\":true}"
+    },
+    {
+      "id": "control.movable-view-offset",
+      "status": "PASS",
+      "expected": "[24,18]",
+      "actual": "[24,18]"
+    },
+    {
+      "id": "worker.arraybuffer-transfer",
+      "status": "PASS",
+      "expected": "[12,12]",
+      "actual": "[12,12]"
     }
   ]
 }

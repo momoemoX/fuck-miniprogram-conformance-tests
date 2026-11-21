@@ -61,5 +61,8 @@
   "resolveAlias": {
     "@fixtures/*": "/fixtures/*"
   },
+  "networkTimeout": {
+    "request": 3000
+  },
   "lazyCodeLoading": "requiredComponents"
 }

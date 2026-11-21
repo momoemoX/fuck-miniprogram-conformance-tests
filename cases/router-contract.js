@@ -50,8 +50,9 @@ async function routerContract(page, check) {
       }),
   );
 
-  // One navigateTo and its navigateBack: listener order, payload paths, and one
-  // routeEventId shared by every event of the same route but not across routes.
+  // One navigateTo and its navigateBack: listener order and payload paths. The
+  // undocumented routeEventId field is deliberately NOT compared (documented-field rule — the
+  // census flagged it); the documented surface is the event order and openType/path.
   await isolatedNavigation(
     check,
     "route.listeners-navigate-and-back",
@@ -69,7 +70,6 @@ async function routerContract(page, check) {
         ["onAppRoute", "navigateBack", "pages/suite/index"],
         ["onAppRouteDone", "navigateBack", "pages/suite/index"],
       ],
-      [true, true, true],
     ],
     async (harness) => {
       const trace = [];
@@ -91,13 +91,11 @@ async function routerContract(page, check) {
         await harness.navigate("navigateBack", { delta: 1 }, "pages/suite/index");
         await delay(300);
         const rows = (events) => events.map((event) => [event.name, event.openType, event.path]);
-        const sharedId = (events) => events.length > 0 && events.every((event) => event.id && event.id === events[0].id);
         const push = trace.slice(0, pushed);
         const back = trace.slice(pushed);
         return [
           rows(push),
           rows(back),
-          [sharedId(push), sharedId(back), Boolean(push[0] && back[0] && push[0].id !== back[0].id)],
         ];
       } finally {
         offs.forEach((off) => off());

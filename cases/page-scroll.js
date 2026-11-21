@@ -1,4 +1,5 @@
 const { call, delay, waitUntil } = require("./support");
+const uiFixtures = require("../fixtures/ui-fixtures");
 
 // The suite page carries a 2000px spacer so page-level scrolling can be driven
 // through public APIs. Cases restore the scroll position before returning.
@@ -67,5 +68,72 @@ async function pageScrollContract(page, check) {
       await scrollHome();
     }
   });
+
+  // selector form (documented since 2.7.3). The rest position is computed from
+  // the node's own rect: scrollTop + rect.top is where the node's top would sit after
+  // the page scrolled it to the very top. Expected relations come from the 3.7.12
+  // measurement pass; the tolerance absorbs rounding of the animated scroll.
+  await check("page.scroll-selector-rest", { restReached: true }, async () => {
+    try {
+      await scrollHome();
+      const before = await new Promise((resolve) =>
+        wx.createSelectorQuery().selectViewport().scrollOffset(resolve).exec(),
+      );
+      const rect = await new Promise((resolve) =>
+        page.createSelectorQuery().select(uiFixtures.scrollToSelectorArgs.selector).boundingClientRect(resolve).exec(),
+      );
+      const expectedTop = before.scrollTop + rect.top;
+      // The rest position clamps at the page bottom: maxScroll = scrollHeight -
+      // windowHeight (3.7.12 measured: the 2000px spacer clamps the scroll 1536.5).
+      const metrics = await new Promise((resolve) =>
+        wx.createSelectorQuery().selectViewport().scrollOffset(resolve).exec(),
+      );
+      void metrics;
+      await call(wx, "pageScrollTo", uiFixtures.scrollToSelectorArgs);
+      // selectViewport().scrollOffset does not carry windowHeight (measured) — take the
+      // viewport height from the documented getWindowInfo field instead.
+      const windowHeight = wx.getWindowInfo().windowHeight;
+      const reached = await waitUntil(async () => {
+        const offset = await new Promise((resolve) =>
+          wx.createSelectorQuery().selectViewport().scrollOffset(resolve).exec(),
+        );
+        if (!offset) return false;
+        const maxScroll = offset.scrollHeight - windowHeight;
+        return Math.abs(offset.scrollTop - Math.min(expectedTop, maxScroll)) <= 2;
+      });
+      return { restReached: Boolean(reached) };
+    } finally {
+      await scrollHome();
+    }
+  });
+
+  // duration drives an animated scroll — intermediate positions must appear in
+  // onPageScroll between the start and the end instead of a single jump.
+  await check("page.scroll-selector-animated", { animated: true, finalNearTarget: true }, async () => {
+    try {
+      await scrollHome();
+      page.pageScrollTrace = [];
+      await call(wx, "pageScrollTo", uiFixtures.scrollToAnimated);
+      await waitUntil(async () => {
+        const offset = await new Promise((resolve) =>
+          wx.createSelectorQuery().selectViewport().scrollOffset(resolve).exec(),
+        );
+        return offset && Math.abs(offset.scrollTop - uiFixtures.scrollToAnimated.scrollTop) <= 10;
+      });
+      await delay(100);
+      const values = trace().filter((value) => typeof value === "number");
+      const intermediates = values.filter((value) => value > 20 && value < uiFixtures.scrollToAnimated.scrollTop - 20);
+      // Frame counts vary with the compositor; assert the relations, never the counts.
+      return {
+        animated: values.length >= 5 && intermediates.length >= 3,
+        finalNearTarget: Math.abs(values[values.length - 1] - uiFixtures.scrollToAnimated.scrollTop) <= 10,
+      };
+    } finally {
+      await scrollHome();
+    }
+  });
+
+
 }
+
 module.exports = { pageScrollContract };
