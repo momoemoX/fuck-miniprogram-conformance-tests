@@ -265,6 +265,22 @@ The [broader source catalog](https://github.com/wechat-miniprogram/api-typings/b
 
 Run `node tools/coverage.cjs` for direct source references and the list of baseline names without one. Add `--json` for the per-member file map. This is a lexical inventory. A method can be referenced only during setup, accessed dynamically, or reached only after an earlier operation succeeds. Use runtime case reports for behavioral evidence.
 
+
+## Usage-weighted expansion, compiled-framework idioms & golden trajectories (3.7.12)
+
+Seventy-four additional cases extend the suite from **651 → 725 observed cases** across **72 in-scope clauses** (69 covered, 3 partial, 0 missing; plus 4 out-of-scope), with 725/725 mapped and 0 orphans. Usage-frequency-weighted coverage against the 55-repo real-world corpus stands at **87.8%** (identical in both `SPEC_MATRIX.md` and `research/usage/REPORT.md`). Two consecutive full-suite runs with both network fixtures, touch driver, and cold-start checks (`tools/devtools/run.cjs --fixtures --chunk-size 150`) passed **725/725** (725/725 baseline-confirmed, 0 diffs between runs), all 128 documentation source URLs return HTTP 200, and 443 mutation files validate cleanly.
+
+- **Tooling & research infrastructure**: `tools/gates/` (`verify.cjs` stability/order/mutation gate with `--batch`, `record.cjs`, `check-sources.cjs`), `tools/devtools/run.cjs` (`--chunk-size` sharded runs & startup retry), `research/usage/` (55-repo corpus, scanner, ranking, shared weighted-coverage calculation), `research/quality/` (`weak-cases.json`, `flaky.json`), `tools/corpus/` (local trajectory recorder & comparator), and `tools/usage-coverage.cjs`.
+- **Key 3.7.12 findings recorded in contracts**:
+  - `showToast`/`showLoading` do not reject invalid icons or missing titles on 3.7.12;
+  - `miniprogram-automator` synthetic touch streams cannot drive native `swiper`/`scroll-view`/`movable-view`/`picker-view` drag gestures, so programmatic/tap/input contracts are automated while native drag gestures stay recorded as gaps;
+  - `getSelectedTextRange`/`hideKeyboard`, sequential `input` delivery, `navigator` query passing, `image` load/error (`image.load-error` tagged quirk for empty load detail), `progress` `activeend`, `icon` scaling, `movable-view` programmatic `x`/`y`, and `Worker` `ArrayBuffer` cloning are all verified;
+  - `Storage` enforces a 10 MB total cap (1.05 MB writes succeed both plain and encrypted) and reading an encrypted key without `encrypt: true` resolves `:ok` without `data`;
+  - Network/FS error paths assert documented callback sequences and `method:fail` prefixes rather than locale/host-specific error text; both upload and download progress cases drain via `settled()` and inspect the terminal progress event;
+  - Compiled-framework idioms (Taro recursive `tmpl_*` trees, WXS-computed template names, numbered property slots, `eh` universal dispatcher, self-referencing `virtualHost` wrappers; uni-app single-letter bindings, `u-i`/`u-p`/`bind:__l` linkage, shared vendor chunks, `data-v-*` scoped selectors, JSON `styleIsolation`, `export_sfc` descriptors, `wx://form-field`) all reproduce cleanly on 3.7.12.
+- **Real-app trajectory scripts**: `tools/corpus/` provides a local trajectory recorder and comparator plus verified two-run-identical step scripts (`fixtures/corpus/*/script.json`) for three open-source apps (`Tencent__weui-wxss`, `Exrick__xmall-weapp`, `ahonn__weapp-one`); recorded `trace.json` and PNG screenshots are gitignored and generated locally on demand with `tools/corpus/record.cjs` (compared with `--shot-blocks 8`).
+- **Known gaps**: `loadFontFace` success path (needs a licensed test font asset), native dialogs/pickers (`showModal`, `showActionSheet`, `picker`), app background events (`onAppShow`/`onAppHide`), native drag gestures, and additional compiled corpus apps requiring build steps (`dist`).
+
 ## Remaining coverage
 
 | Area | Missing or partial behavior |

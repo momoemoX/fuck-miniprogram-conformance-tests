@@ -35,6 +35,35 @@ Do **not** invent arbitrary test counts or pad the suite with generic Web/DOM/HT
    ```
    This verifies JS syntax, component generator idempotency, `reference.js` vs observations consistency, `SPEC_MATRIX.md` vs `spec-matrix.json` + 100% case mapping (0 orphan cases), and visual reference invariants (0 blank false negatives, 0 redundant states).
 
+## Acceptance Gates and Corpus Tools
+
+Every new case must pass stability, order-safety, mutation, and documentation-source checks before it is committed:
+
+```sh
+# 3 stability runs + an order-shuffled run + the mutation run for each id
+node tools/gates/verify.cjs --ids case.a,case.b
+
+# merge PASS results into the observation record, then regenerate reference.js
+node tools/gates/record.cjs --report .scratch/run-X.json --ids case.a,case.b
+
+# every spec-matrix source URL must answer HTTP 200
+node tools/gates/check-sources.cjs
+```
+
+A mutation file lives at `tools/gates/mutations/<case id>.json` and must break the tested
+behaviour (never the expectation, never a file under `cases/` or `tools/`).
+
+Real-app golden trajectories are recorded with a log-only `wx` proxy:
+
+```sh
+node research/usage/fetch.cjs --only <app> --full --force   # assets included
+node tools/corpus/record.cjs --app <app> [--source dist]
+node tools/corpus/compare.cjs --baseline <dir> --candidate fixtures/corpus/<app> --shot-blocks 8
+```
+
+Record twice and compare: the two runs must match apart from documented exclusions.
+`fixtures/corpus/README.md` describes the script schema and the nondeterminism policy.
+
 ## Key Files Map
 
 - `fixtures/spec-matrix.json` & `SPEC_MATRIX.md` — Authoritative coverage denominator & gap backlog
