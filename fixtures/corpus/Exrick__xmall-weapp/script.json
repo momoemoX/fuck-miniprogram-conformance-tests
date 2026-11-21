@@ -1,0 +1,345 @@
+{
+  "app": "Exrick__xmall-weapp",
+  "settleMs": 800,
+  "steps": [
+    {
+      "type": "navigate",
+      "url": "/pages/index/index",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/index/index'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "swiper-item"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/catalog/catalog",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/catalog/catalog'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/cart/cart",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/cart/cart'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-icon"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/checkout/checkout",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/checkout/checkout'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-cell"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/search/search",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/search/search'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-search"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/promotion/promotion",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/promotion/promotion'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "wux-filterbar"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/category/category",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/category/category'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-tabs"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/product/product",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/product/product'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/comment/comment",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/comment/comment'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "i-rate"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/auth/tologin/tologin",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/auth/tologin/tologin'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/auth/mobile-login/mobile-login",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/auth/mobile-login/mobile-login'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/auth/pass-login/pass-login",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/auth/pass-login/pass-login'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/ucenter/index/index",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/ucenter/index/index'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/ucenter/order/order",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/ucenter/order/order'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/ucenter/order-detail/order-detail",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/ucenter/order-detail/order-detail'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "van-button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "evaluate",
+      "expression": "getCurrentPages().length",
+      "label": "finalStackDepth"
+    }
+  ],
+  "exclusions": [
+    "steps.35.screenshot",
+    "steps.37.screenshot"
+  ]
+}

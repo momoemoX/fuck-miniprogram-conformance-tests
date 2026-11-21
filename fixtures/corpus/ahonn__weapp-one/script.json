@@ -1,0 +1,319 @@
+{
+  "app": "ahonn__weapp-one",
+  "settleMs": 500,
+  "steps": [
+    {
+      "type": "navigate",
+      "url": "/pages/index/index",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/index/index'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/index/monthly/monthly",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/index/monthly/monthly'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/index/detail/detail",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/index/detail/detail'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/reading/reading",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/reading/reading'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/reading/monthly/monthly",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/reading/monthly/monthly'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/reading/essay/essay",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/reading/essay/essay'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/reading/serial/serial",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/reading/serial/serial'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/reading/question/question",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/reading/question/question'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/music/music",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/music/music'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/music/monthly/monthly",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/music/monthly/monthly'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/music/detail/detail",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/music/detail/detail'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/movie/movie",
+      "method": "switchTab"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/movie/movie'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/movie/detail/detail",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/movie/detail/detail'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/pages/history/history",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'pages/history/history'",
+      "timeout": 8000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".container"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "evaluate",
+      "expression": "getCurrentPages().length",
+      "label": "finalStackDepth"
+    }
+  ]
+}

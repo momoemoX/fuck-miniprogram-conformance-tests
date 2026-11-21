@@ -1,0 +1,407 @@
+{
+  "app": "Tencent__weui-wxss",
+  "settleMs": 500,
+  "steps": [
+    {
+      "type": "navigate",
+      "url": "/example/index",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/index'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-cell"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/button/button",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/button/button'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/button/button_default",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/button/button_default'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/button/button_bottom_fixed",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/button/button_bottom_fixed'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_page",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_page'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_primary",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_primary'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_input_status",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_input_status'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_vcode",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_vcode'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_bottom_fixed",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_bottom_fixed'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": "button"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_access",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_access'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-cell"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_checkbox",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_checkbox'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_radio",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_radio'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_switch",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_switch'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_select",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_select'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_textarea",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_textarea'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/form/form_vertical",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/form/form_vertical'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-btn"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "navigate",
+      "url": "/example/list/list",
+      "method": "redirectTo"
+    },
+    {
+      "type": "waitUntil",
+      "condition": "getCurrentPages().slice(-1)[0].route === 'example/list/list'",
+      "timeout": 15000
+    },
+    {
+      "type": "screenshot"
+    },
+    {
+      "type": "tap",
+      "selector": ".weui-cell"
+    },
+    {
+      "type": "evaluate",
+      "expression": "wx.pageScrollTo({ scrollTop: 0, duration: 0 })",
+      "label": "scrollTop"
+    },
+    {
+      "type": "evaluate",
+      "expression": "getCurrentPages().length",
+      "label": "finalStackDepth"
+    }
+  ]
+}
