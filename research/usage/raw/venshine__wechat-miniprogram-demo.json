@@ -1,0 +1,178 @@
+{
+  "name": "venshine/wechat-miniprogram-demo",
+  "kind": "native",
+  "license": "Apache-2.0",
+  "commit": "556d88fa9d345243f6bc1dfaf5c4b79dd00e9044",
+  "filesScanned": 66,
+  "fileCounts": {
+    "js": 18,
+    "template": 11,
+    "json": 19,
+    "wxs": 0
+  },
+  "wxApi": {
+    "cloud": 5,
+    "showToast": 3,
+    "onNeedPrivacyAuthorization": 3,
+    "getStorageSync": 2,
+    "setStorageSync": 2,
+    "getWindowInfo": 2,
+    "getPrivacySetting": 2,
+    "onThemeChange": 1,
+    "removeStorageSync": 1,
+    "showModal": 1,
+    "showActionSheet": 1,
+    "navigateTo": 1,
+    "chooseMedia": 1,
+    "chooseLocation": 1,
+    "getClipboardData": 1,
+    "worklet": 1,
+    "navigateBack": 1,
+    "reLaunch": 1,
+    "openPrivacyContract": 1,
+    "getDeviceInfo": 1,
+    "getAppBaseInfo": 1,
+    "getSystemSetting": 1
+  },
+  "wxApiFiles": {
+    "cloud": 5,
+    "showToast": 3,
+    "onNeedPrivacyAuthorization": 3,
+    "getStorageSync": 2,
+    "setStorageSync": 2,
+    "getWindowInfo": 2,
+    "getPrivacySetting": 2,
+    "onThemeChange": 1,
+    "removeStorageSync": 1,
+    "showModal": 1,
+    "showActionSheet": 1,
+    "navigateTo": 1,
+    "chooseMedia": 1,
+    "chooseLocation": 1,
+    "getClipboardData": 1,
+    "worklet": 1,
+    "navigateBack": 1,
+    "reLaunch": 1,
+    "openPrivacyContract": 1,
+    "getDeviceInfo": 1,
+    "getAppBaseInfo": 1,
+    "getSystemSetting": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "cloud.database": 2,
+    "cloud.init": 1,
+    "cloud.callFunction": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 97,
+    "text": 24,
+    "button": 2,
+    "input": 2,
+    "label": 2,
+    "picker": 2,
+    "scroll-view": 2,
+    "switch": 1,
+    "slider": 1,
+    "radio-group": 1,
+    "radio": 1,
+    "checkbox-group": 1,
+    "checkbox": 1,
+    "textarea": 1,
+    "swiper": 1,
+    "swiper-item": 1,
+    "progress": 1,
+    "image": 1
+  },
+  "customComponents": {
+    "demo-card": 20,
+    "counter": 1,
+    "privacy-dialog": 1,
+    "pan-gesture-handler": 1
+  },
+  "structuralTags": {
+    "slot": 1
+  },
+  "directives": {
+    "bindtap": 29,
+    "wx:if": 10,
+    "wx:for": 10,
+    "wx:key": 10,
+    "bindchange": 7,
+    "bindinput": 3,
+    "bindagreeprivacyauthorization": 1,
+    "bindchanging": 1,
+    "data-*": 1,
+    "bindagree": 1,
+    "binddisagree": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "globalData": 1,
+        "onLaunch": 1
+      }
+    },
+    "Behavior": {
+      "calls": 1,
+      "options": {
+        "data": 1,
+        "methods": 1
+      }
+    },
+    "Component": {
+      "calls": 3,
+      "options": {
+        "properties": 2,
+        "data": 2,
+        "methods": 2,
+        "behaviors": 1,
+        "observers": 1,
+        "externalClasses": 1,
+        "lifetimes": 1
+      }
+    },
+    "Page": {
+      "calls": 8,
+      "options": {
+        "data": 8,
+        "onLoad": 5,
+        "onInput": 1,
+        "counter": 1,
+        "dialog": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "subPackages": 1,
+    "preloadRule": 1,
+    "window": 1,
+    "darkmode": 1,
+    "themeLocation": 1,
+    "style": 1,
+    "lazyCodeLoading": 1,
+    "componentFramework": 1,
+    "glassEaselWebview": 1,
+    "rendererOptions": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 8,
+    "navigationBarTitleText": 7,
+    "component": 3,
+    "renderer": 1,
+    "componentFramework": 1,
+    "navigationStyle": 1,
+    "disableScroll": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

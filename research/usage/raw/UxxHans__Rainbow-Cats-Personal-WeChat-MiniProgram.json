@@ -1,0 +1,110 @@
+{
+  "name": "UxxHans/Rainbow-Cats-Personal-WeChat-MiniProgram",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "8a3e440b7cca16a96ab81497f8a255493e0fdc57",
+  "filesScanned": 82,
+  "fileCounts": {
+    "js": 22,
+    "template": 9,
+    "json": 39,
+    "wxs": 1
+  },
+  "wxApi": {
+    "cloud": 35,
+    "showToast": 24,
+    "navigateTo": 5,
+    "showModal": 2,
+    "getSystemInfo": 2,
+    "navigateBack": 2,
+    "requestSubscribeMessage": 1
+  },
+  "wxApiFiles": {
+    "cloud": 35,
+    "showToast": 24,
+    "navigateTo": 5,
+    "showModal": 2,
+    "getSystemInfo": 2,
+    "navigateBack": 2,
+    "requestSubscribeMessage": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "cloud.callFunction": 32,
+    "cloud.init": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 164,
+    "image": 33,
+    "swiper-item": 9,
+    "input": 5,
+    "icon": 3,
+    "progress": 3,
+    "swiper": 3,
+    "movable-area": 2,
+    "movable-view": 2,
+    "button": 2,
+    "picker": 2,
+    "textarea": 2,
+    "slider": 2
+  },
+  "customComponents": {
+    "mp-badge": 6,
+    "mp-slideview": 6
+  },
+  "structuralTags": {
+    "wxs": 8
+  },
+  "directives": {
+    "wx:if": 29,
+    "bindtap": 13,
+    "data-*": 12,
+    "bindinput": 7,
+    "wx:for": 6,
+    "wx:key": 6,
+    "bindbuttontap": 6,
+    "bindchange": 4
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "async": 1,
+        "onLaunch": 1
+      }
+    },
+    "Page": {
+      "calls": 9,
+      "options": {
+        "data": 7,
+        "async": 5,
+        "onShow": 3,
+        "onLoad": 3,
+        "requestSubscribeMessage": 1,
+        "onTitleInput": 1,
+        "handleTap": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "tabBar": 1,
+    "lazyCodeLoading": 1,
+    "cloud": 1,
+    "sitemapLocation": 1,
+    "style": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 9,
+    "navigationBarTitleText": 5
+  },
+  "wxs": {
+    "tags": 8,
+    "modules": 8,
+    "src": 8,
+    "files": 1
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "name": "wechat-miniprogram/weui-miniprogram",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "5d04cad87bf9305d709aa1b623b8f34f2c659a2d",
+  "filesScanned": 328,
+  "fileCounts": {
+    "js": 106,
+    "template": 64,
+    "json": 70,
+    "wxs": 1
+  },
+  "wxApi": {
+    "worklet": 10,
+    "navigateTo": 7,
+    "showToast": 4,
+    "getSystemInfo": 2,
+    "createSelectorQuery": 2,
+    "chooseImage": 2,
+    "onThemeChange": 1,
+    "getAppBaseInfo": 1,
+    "getMenuButtonBoundingClientRect": 1,
+    "navigateBack": 1,
+    "getFileSystemManager": 1,
+    "showActionSheet": 1,
+    "previewImage": 1
+  },
+  "wxApiFiles": {
+    "worklet": 10,
+    "navigateTo": 7,
+    "showToast": 4,
+    "getSystemInfo": 2,
+    "createSelectorQuery": 2,
+    "chooseImage": 2,
+    "onThemeChange": 1,
+    "getAppBaseInfo": 1,
+    "getMenuButtonBoundingClientRect": 1,
+    "navigateBack": 1,
+    "getFileSystemManager": 1,
+    "showActionSheet": 1,
+    "previewImage": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "worklet.shared": 8,
+    "worklet.timing": 2
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 563,
+    "button": 60,
+    "image": 24,
+    "scroll-view": 20,
+    "navigator": 18,
+    "input": 17,
+    "label": 11,
+    "picker": 11,
+    "icon": 9,
+    "text": 8,
+    "progress": 4,
+    "checkbox": 2,
+    "checkbox-group": 2,
+    "switch": 2,
+    "textarea": 2,
+    "slider": 2,
+    "radio": 1,
+    "radio-group": 1,
+    "swiper": 1,
+    "swiper-item": 1
+  },
+  "customComponents": {
+    "mp-cell": 44,
+    "mp-cells": 29,
+    "mp-navigation-bar": 28,
+    "mp-checkbox-group": 6,
+    "mp-checkbox": 6,
+    "mp-badge": 5,
+    "mp-icon": 4,
+    "mp-toptips": 4,
+    "mp-loading": 4,
+    "mp-msg": 4,
+    "mp-dialog": 3,
+    "mp-slideview": 3,
+    "mp-halfscreendialog": 3,
+    "mp-actionsheet": 2,
+    "mp-form": 2,
+    "mp-form-page": 2,
+    "mp-gallery": 2,
+    "slideview-skyline": 1,
+    "mp-grids": 1,
+    "mp-searchbar": 1,
+    "mp-tabbar": 1,
+    "mp-uploader": 1
+  },
+  "structuralTags": {
+    "block": 38,
+    "slot": 37,
+    "template": 15,
+    "root-portal": 6,
+    "wxs": 4
+  },
+  "directives": {
+    "data-*": 58,
+    "wx:if": 56,
+    "bindtap": 56,
+    "bindchange": 23,
+    "wx:key": 22,
+    "wx:for": 22,
+    "bindinput": 11,
+    "wx:elif": 10,
+    "bindbuttontap": 8,
+    "bindhide": 4,
+    "bindshow": 3,
+    "bindactiontap": 2,
+    "bindclose": 2,
+    "wx:for-item": 2,
+    "wx:for-index": 2,
+    "models": 2,
+    "bindsuccess": 2,
+    "bindfail": 2,
+    "bindtouchstart": 2,
+    "bindtouchmove": 2,
+    "bindtouchend": 2,
+    "binddelete": 2,
+    "catchtap": 1,
+    "bindcomplete": 1,
+    "mut-bind:touchmove": 1,
+    "catchtouchmove": 1,
+    "bindblur": 1,
+    "bindfocus": 1,
+    "bindtransitionend": 1,
+    "bindselectresult": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "onShow": 1,
+        "onHide": 1,
+        "themeChanged": 1
+      }
+    },
+    "Behavior": {
+      "calls": 1,
+      "options": {
+        "data": 1,
+        "methods": 1
+      }
+    },
+    "Component": {
+      "calls": 29,
+      "options": {
+        "data": 24,
+        "properties": 23,
+        "methods": 17,
+        "options": 15,
+        "options.multipleSlots": 12,
+        "relations": 6,
+        "lifetimes": 5,
+        "ready": 4,
+        "options.virtualHost": 2,
+        "attached": 2,
+        "options.pureDataPattern": 1,
+        "lastSearch": 1,
+        "created": 1
+      }
+    },
+    "Page": {
+      "calls": 6,
+      "options": {
+        "data": 3,
+        "onLoad": 1,
+        "tabClick": 1,
+        "bindPickerChange": 1,
+        "bindDateChange": 1,
+        "bindTimeChange": 1,
+        "upload": 1,
+        "openToast": 1,
+        "openLoading": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "networkTimeout": 1,
+    "debug": 1,
+    "style": 1,
+    "darkmode": 1,
+    "lazyCodeLoading": 1,
+    "renderer": 1,
+    "rendererOptions": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 64,
+    "componentFramework": 35,
+    "component": 28,
+    "styleIsolation": 22,
+    "navigationStyle": 1
+  },
+  "wxs": {
+    "tags": 4,
+    "modules": 4,
+    "src": 1,
+    "files": 1
+  }
+}

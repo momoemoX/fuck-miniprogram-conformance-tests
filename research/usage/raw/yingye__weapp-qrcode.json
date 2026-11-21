@@ -1,0 +1,98 @@
+{
+  "name": "yingye/weapp-qrcode",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "cd4041b59bfcc6ce129551216e362bc3e92c1624",
+  "filesScanned": 77,
+  "fileCounts": {
+    "js": 40,
+    "template": 9,
+    "json": 13,
+    "wxs": 0
+  },
+  "wxApi": {
+    "createCanvasContext": 31,
+    "showToast": 4,
+    "canvasToTempFilePath": 2,
+    "showModal": 1,
+    "saveImageToPhotosAlbum": 1,
+    "getFileSystemManager": 1
+  },
+  "wxApiFiles": {
+    "createCanvasContext": 31,
+    "showToast": 4,
+    "canvasToTempFilePath": 2,
+    "showModal": 1,
+    "saveImageToPhotosAlbum": 1,
+    "getFileSystemManager": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {
+    "Taro.render": 1,
+    "Taro.getSystemInfo": 1,
+    "Taro.showModal": 1
+  },
+  "builtinComponents": {
+    "view": 27,
+    "button": 6,
+    "canvas": 4,
+    "input": 4,
+    "form": 1
+  },
+  "customComponents": {
+    "card": 2,
+    "component-qrcode": 1
+  },
+  "structuralTags": {},
+  "directives": {
+    "bindtap": 6,
+    "bindinput": 2
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "globalData": 1
+      }
+    },
+    "Component": {
+      "calls": 1,
+      "options": {
+        "behaviors": 1,
+        "options": 1,
+        "options.multipleSlots": 1,
+        "properties": 1,
+        "data": 1,
+        "attached": 1,
+        "ready": 1,
+        "moved": 1,
+        "detached": 1,
+        "methods": 1
+      }
+    },
+    "Page": {
+      "calls": 2,
+      "options": {
+        "data": 2,
+        "onLoad": 2
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "networkTimeout": 1
+  },
+  "pageJsonKeys": {
+    "component": 1,
+    "usingComponents": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

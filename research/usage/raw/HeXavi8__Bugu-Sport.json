@@ -1,0 +1,91 @@
+{
+  "name": "HeXavi8/Bugu-Sport",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "20414220c28ed1e0ae0c4959d284163ef2d74500",
+  "filesScanned": 17,
+  "fileCounts": {
+    "js": 3,
+    "template": 2,
+    "json": 2,
+    "wxs": 0
+  },
+  "wxApi": {
+    "showModal": 5,
+    "navigateTo": 4,
+    "cloud": 3,
+    "setNavigationBarTitle": 2,
+    "createSelectorQuery": 2,
+    "pageScrollTo": 2
+  },
+  "wxApiFiles": {
+    "showModal": 5,
+    "navigateTo": 4,
+    "cloud": 3,
+    "setNavigationBarTitle": 2,
+    "createSelectorQuery": 2,
+    "pageScrollTo": 2
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "cloud.database": 2,
+    "cloud.callFunction": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 34,
+    "image": 10,
+    "text": 5,
+    "scroll-view": 1,
+    "form": 1,
+    "input": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 3
+  },
+  "directives": {
+    "bindtap": 9,
+    "data-*": 8,
+    "wx:for": 5,
+    "wx:key": 5,
+    "wx:if": 1,
+    "bindreset": 1,
+    "bindinput": 1
+  },
+  "frameworkOptions": {
+    "Page": {
+      "calls": 3,
+      "options": {
+        "data": 3,
+        "onLoad": 3,
+        "onReady": 3,
+        "onShow": 3,
+        "onHide": 3,
+        "onUnload": 3,
+        "onPullDownRefresh": 3,
+        "onReachBottom": 3,
+        "onShareAppMessage": 3,
+        "watchBack": 2,
+        "sendMessage": 2,
+        "bindChange": 2,
+        "bottom": 2,
+        "toMyself": 2,
+        "toYou": 2,
+        "grade": 1,
+        "changGrade": 1
+      }
+    }
+  },
+  "appJsonKeys": {},
+  "pageJsonKeys": {
+    "usingComponents": 2
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

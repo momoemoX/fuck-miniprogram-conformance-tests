@@ -1,0 +1,32 @@
+{
+  "name": "zce/weapp-example",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "3466c398dc5a53748134c98d8ccb62b9e8844305",
+  "filesScanned": 1,
+  "fileCounts": {
+    "js": 0,
+    "template": 0,
+    "json": 0,
+    "wxs": 0
+  },
+  "wxApi": {},
+  "wxApiFiles": {},
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

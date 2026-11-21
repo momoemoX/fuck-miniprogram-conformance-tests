@@ -1,0 +1,146 @@
+{
+  "name": "oopsguy/wechat-miniprogram-examples",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "f3ec7a404fb518b220af5a05cf52c67313a8705a",
+  "filesScanned": 86,
+  "fileCounts": {
+    "js": 29,
+    "template": 15,
+    "json": 23,
+    "wxs": 0
+  },
+  "wxApi": {
+    "showToast": 17,
+    "hideLoading": 16,
+    "showLoading": 8,
+    "navigateTo": 7,
+    "getSystemInfo": 3,
+    "setStorage": 3,
+    "getStorage": 3,
+    "showModal": 3,
+    "createAnimation": 3,
+    "previewImage": 2,
+    "request": 2,
+    "navigateBack": 1,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "showActionSheet": 1,
+    "setNavigationBarTitle": 1
+  },
+  "wxApiFiles": {
+    "showToast": 17,
+    "hideLoading": 16,
+    "showLoading": 8,
+    "navigateTo": 7,
+    "getSystemInfo": 3,
+    "setStorage": 3,
+    "getStorage": 3,
+    "showModal": 3,
+    "createAnimation": 3,
+    "previewImage": 2,
+    "request": 2,
+    "navigateBack": 1,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "showActionSheet": 1,
+    "setNavigationBarTitle": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 140,
+    "text": 65,
+    "image": 29,
+    "icon": 6,
+    "scroll-view": 3,
+    "input": 2,
+    "picker": 1,
+    "textarea": 1,
+    "swiper": 1,
+    "swiper-item": 1,
+    "navigator": 1,
+    "slider": 1
+  },
+  "customComponents": {
+    "clist": 2,
+    "nlist": 2,
+    "floataction": 1,
+    "drawer": 1
+  },
+  "structuralTags": {
+    "block": 17,
+    "slot": 2,
+    "open-data": 2,
+    "web-view": 1
+  },
+  "directives": {
+    "wx:if": 36,
+    "bindtap": 29,
+    "data-*": 17,
+    "wx:for": 11,
+    "wx:key": 11,
+    "wx:elif": 6,
+    "bindclick": 4,
+    "wx:for-item": 3,
+    "bindinput": 3,
+    "bindscrolltolower": 2,
+    "bindchange": 1,
+    "bindlongpress": 1,
+    "bindlongtap": 1,
+    "bindlongclick": 1,
+    "bindtoggle": 1,
+    "binderror": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 3,
+      "options": {
+        "onLaunch": 2,
+        "globalData": 1,
+        "settings": 1
+      }
+    },
+    "Component": {
+      "calls": 5,
+      "options": {
+        "properties": 5,
+        "data": 5,
+        "methods": 4,
+        "attached": 1
+      }
+    },
+    "Page": {
+      "calls": 10,
+      "options": {
+        "data": 10,
+        "onLoad": 7,
+        "onReady": 4,
+        "onShow": 3,
+        "onHide": 2,
+        "loadShortCommentEvent": 1,
+        "toDetailPage": 1,
+        "onUnload": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 3,
+    "window": 3,
+    "sitemapLocation": 3
+  },
+  "pageJsonKeys": {
+    "usingComponents": 13,
+    "component": 5,
+    "navigationBarTitleText": 3,
+    "enablePullDownRefresh": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

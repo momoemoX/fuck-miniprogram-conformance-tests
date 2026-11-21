@@ -1,0 +1,611 @@
+{
+  "generatedAt": "2026-11-20T17:11:11.145Z",
+  "task": "",
+  "purpose": "Compiled-framework writing patterns (Taro / uni-app / native component-lib build outputs) that a base library must support, with occurrence counts and verified file:line evidence. Companion to SPEC_MATRIX.md gap backlog; consumed by case writing.",
+  "corpusRoots": {
+    "uniapp-vue3-build": "worktree .scratch/uniapp-build/dist/build/mp-weixin (dcloudio/hello-uniapp @ pinned corpus commit, compiled with @dcloudio vue3 vite toolchain 3.0.0-alpha-5030720261117001)",
+    "taro-weapp-build": "worktree .scratch/taro-build/dist (lsqy/taro-music @ pinned corpus commit, compiled with @tarojs/cli 3.6.20; corpus .tsx page sources were not materialised by the sparse filter, so page entries were re-implemented minimally while keeping app config, styles and the full taro-ui/runtime dep set)",
+    "in-repo-dists": ".scratch/corpus/{youzan__vant-weapp/dist, logamee__lin-ui/dist, wux-weapp__wux-weapp/example/dist} (component-lib build outputs committed in the corpus)",
+    "sources": ".scratch/corpus/{lsqy__taro-music, EasyTuan__taro-msparis, jd-opensource__taro-ui, Moonofweisheng__wot-design-uni, dcloudio__hello-uniapp, Tencent__tdesign-miniprogram, wechat-miniprogram__weui-miniprogram, wechat-miniprogram__awesome-skyline}"
+  },
+  "builds": [
+    {
+      "id": "uniapp-vue3",
+      "source": "dcloudio/hello-uniapp (corpus commit)",
+      "toolchain": "@dcloudio/vite-plugin-uni 3.0.0-alpha-5030720261117001 + vite 5.2.8 + vue 3.4 (vue3 vite pipeline)",
+      "outcome": "success",
+      "dist": "dist/build/mp-weixin",
+      "notes": "sparse clone lacked binary assets (fonts/images) and some sparse-materialised page dirs; placeholder assets created and pages.json trimmed to 33 existing pages + 3 subpackages before the build; manifest vueVersion kept 3"
+    },
+    {
+      "id": "taro-weapp",
+      "source": "lsqy/taro-music (corpus commit)",
+      "toolchain": "@tarojs/cli 3.6.20 + webpack5-runner + react 18",
+      "outcome": "success",
+      "dist": "dist (weapp)",
+      "notes": "required NODE_OPTIONS=--openssl-legacy-provider on node 22; corpus .tsx entries absent from sparse clone, so 2 minimal page entries re-implemented with representative component/event/list/swiper usage; taro-ui 3.2.0 dep set kept"
+    },
+    {
+      "id": "uniapp-vue2",
+      "source": "dcloudio/hello-uniapp (corpus commit)",
+      "toolchain": "@dcloudio/vue-cli-plugin-uni 2.0.2-5030320261023001 + @vue/cli-service 4.5.19 (vue2 webpack pipeline)",
+      "outcome": "failed",
+      "notes": "reached webpack compile stage after setting UNI_CLI_CONTEXT/UNI_INPUT_DIR, manifest vueVersion 2, postcss.config.js, asset placeholders, pages trim, regenerator-runtime/pinia; stopped at time-box: ~8 pages fail with 'You may need an additional loader' on the ?vue&type=template subrequest (uni vue-loader fork + cli-4 loader chain mismatch on node 22). vue2-only idioms (data-event-opts, __e dispatcher) therefore NOT evidenced from a real build in this file"
+    }
+  ],
+  "idioms": [
+    {
+      "name": "single-letter-binding-compaction",
+      "framework": "uni-app",
+      "description": "Compiled wxml addresses all dynamic data through compact single-letter bindings ({{a}}..{{z}}) and render helper functions return an object keyed by exactly those letters; v-for items are flattened into per-item single-letter fields (item.a, item.b, ...). The page JS render function produces this object on every render, the framework diffs it and setData's it in one call.",
+      "occurrences": 2061,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.wxml",
+          "line": 1,
+          "snippet": "wx:if=\"{{a}}\""
+        },
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.wxml",
+          "line": 1,
+          "snippet": "wx:key=\"d\""
+        },
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "b:e.f(t.checkboxItems,(a,c,n)=>({a:a.name,b:a.checked,c:e.t(a.value),d:a.name}))"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "interpolated-event-handler-bindings",
+      "framework": "uni-app",
+      "description": "Event handler names are emitted as data bindings instead of literal handler attributes (bindtap=\"{{c}}\"), where the string value is produced by the runtime event wrapper e.o(fn, id). A base library must therefore accept a string expression attribute for bind*/catch* and resolve it through setData-provided data.",
+      "occurrences": 361,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.wxml",
+          "line": 1,
+          "snippet": "bindchange=\"{{c}}\""
+        },
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "c:e.o((...e)=>h.checkboxChange&&h.checkboxChange(...e),\"8f\")"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "u-i-u-p-bind-l-component-linkage",
+      "framework": "uni-app",
+      "description": "Every compiled custom-component tag carries u-i (instance id hash), u-p (props object binding) and bind:__l=\"__l\" (lifecycle link event). The vendor runtime defines a __l method that links the native component node to the Vue instance and tracks parent/child relations; it also observes wx://form-field behaviors and virtualHost options.",
+      "occurrences": 1387,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.wxml",
+          "line": 1,
+          "snippet": "u-i=\"bc7cc0ea-0\" bind:__l=\"__l\" u-p=\"{{a}}\""
+        },
+        {
+          "file": "uniapp-vue3-build/common/vendor.js",
+          "line": 7,
+          "snippet": "methods:{__l:i}"
+        },
+        {
+          "file": "uniapp-vue3-build/common/vendor.js",
+          "line": 7,
+          "snippet": "pageLifetimes:{show{this.$vm&&this.$vm.$callHook(\"onPageShow\")}"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "wx-createpage-createcomponent-entrypoints",
+      "framework": "uni-app",
+      "description": "Compiled page js ends with wx.createPage(config), components with wx.createComponent(config), the app with wx.createApp — none of which exist in the documented wx API surface. The uni runtime injects them by mutating the host wx global (wx.createPage=..., wx.createComponent=..., wx.createPluginApp=..., wx.createSubpackageApp=...). A base library must tolerate global object extension and the framework owning page/component registration.",
+      "occurrences": 176,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "wx.createPage(c);"
+        },
+        {
+          "file": "uniapp-vue3-build/common/vendor.js",
+          "line": 7,
+          "snippet": "wx.createApp=global.createApp=ec,wx.createPage=nc,wx.createComponent=sc,wx.createPluginApp=global.createPluginApp=rc,wx.createSubpackageApp=global.createSubpackageApp=ic"
+        },
+        {
+          "file": "uniapp-vue3-build/components/page-head/page-head.js",
+          "line": 1,
+          "snippet": "wx.createComponent(n);"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "export-sfc-render-descriptor",
+      "framework": "uni-app",
+      "description": "Each compiled page/component js wraps its options object with _export_sfc(options, [[\"render\", fn]]) and registers the result; the render function returns the flat single-letter binding object consumed by the compiled wxml. Helper shorthands used inside: e.p (props), e.f (v-for flatten), e.o (event wrap), e.t (text), e.e/e.n/e.s (style/class).",
+      "occurrences": 176,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "e._export_sfc(a,[[\"render\",function(a,c,n,o,t,h){return{"
+        },
+        {
+          "file": "uniapp-vue3-build/components/page-head/page-head.js",
+          "line": 1,
+          "snippet": "wx.createComponent(n);"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "data-v-scoped-class-suffix",
+      "framework": "uni-app",
+      "description": "Scoped styles are compiled to data-v-<hash> attribute selectors/ classes that also appear inside compiled wxml class attributes; base-library style isolation must keep these functional.",
+      "occurrences": 753,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/uni_modules/uni-combox/components/uni-combox/uni-combox.wxss",
+          "line": 1,
+          "snippet": "data-v-b3a94334"
+        },
+        {
+          "file": "uniapp-vue3-build/uni_modules/uni-combox/components/uni-combox/uni-combox.wxml",
+          "line": 1,
+          "snippet": "data-v-b3a94334"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "virtualHost-true-in-compiled-components",
+      "framework": "uni-app",
+      "description": "Compiled component configs set options.virtualHost=true (15 component js files in the uni_modules build output); the vendor runtime adds synthetic attributes ahs/ahc/ahh (attrs style/class/...) for virtual-hosted components so external class/style still land.",
+      "occurrences": 15,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/uni_modules/uni-row/components/uni-row/uni-row.js",
+          "line": 1,
+          "snippet": "virtualHost:!0"
+        },
+        {
+          "file": "uniapp-vue3-build/common/vendor.js",
+          "line": 7,
+          "snippet": "e&&e.virtualHost&&(t.ahs={type:null,value:\"\"},t.ahc={type:null,value:\"\"},t.ahh={type:null,value:\"\"}"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "easycom-runtime-component-resolution",
+      "framework": "uni-app",
+      "description": "uni_modules easycom components are resolved at compile time into page json usingComponents paths (uni_modules/<pkg>/components/<name>/<name>), and the compiled js additionally calls e.resolveComponent(\"<name>\") to bind the runtime; base library must accept json-only registration plus runtime resolve.",
+      "occurrences": 129,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "e.resolveComponent(\"page-head\")"
+        },
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.json",
+          "line": 4,
+          "snippet": "\"page-head\": \"../../../components/page-head/page-head\""
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "createSSRApp-app-entry",
+      "framework": "uni-app",
+      "description": "The compiled app.js builds the Vue app with createSSRApp(...), applies plugins (vuex store, createPinia) and calls app.mount(\"#app\") even in the mini-program environment; exports a createApp factory consumed by the runtime.",
+      "occurrences": 2,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/app.js",
+          "line": 1,
+          "snippet": "t.app.mount(\"#app\"),exports.createApp=t"
+        },
+        {
+          "file": "uniapp-vue3-build/app.js",
+          "line": 1,
+          "snippet": "t.use(o.createPinia)"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "common-vendor-shared-runtime-chunk",
+      "framework": "uni-app",
+      "description": "Every compiled page/component js requires the same common/vendor.js bundle (the whole Vue 3 core + uni runtime, ~230KB minified) via relative require paths; pages never reference wx APIs directly in module scope — host API access happens inside vendor.js.",
+      "occurrences": 183,
+      "evidence": [
+        {
+          "file": "uniapp-vue3-build/pages/component/label/label.js",
+          "line": 1,
+          "snippet": "require(\"../../../common/vendor.js\")"
+        },
+        {
+          "file": "uniapp-vue3-build/components/page-head/page-head.js",
+          "line": 1,
+          "snippet": "require(\"../../common/vendor.js\")"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "tmpl-recursive-template-tree",
+      "framework": "taro",
+      "description": "base.wxml defines one template per node type per recursion level, named tmpl_<level>_<nodeName> (98 definitions in the taro-music build), each rendering one element and recursing into children via wx:for over {{i.cn}}; the whole component tree is rendered by re-entering <template> with depth+1.",
+      "occurrences": 195,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 8,
+          "snippet": "<template name=\"tmpl_0_0\">"
+        },
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 2,
+          "snippet": "<template name=\"taro_tmpl\">"
+        },
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 10,
+          "snippet": "<block wx:for=\"{{i.cn}}\" wx:key=\"sid\">"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "dynamic-template-is-via-wxs",
+      "framework": "taro",
+      "description": "Template dispatch is fully dynamic: <template is=\"{{xs.a(c, item.nn, l)}}\"> where utils.wxs computes 'tmpl_' + level + '_' + nodeName (with depth tracking for containers up to tmpl_15_container). A base library must resolve template names through WXS-computed strings at every recursion step.",
+      "occurrences": 93,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 11,
+          "snippet": "<template is=\"{{xs.a(c, item.nn, l)}}\" data=\"{{i:item,c:c+1,l:xs.f(l,item.nn)}}\" />"
+        },
+        {
+          "file": "taro-weapp-build/comp.wxml",
+          "line": 3,
+          "snippet": "<template is=\"{{'tmpl_0_' + i.nn}}\" data=\"{{i:i,c:1,l:xs.f('',i.nn)}}\" />"
+        },
+        {
+          "file": "taro-weapp-build/utils.wxs",
+          "line": 19,
+          "snippet": "return 'tmpl_' + l + '_' + n"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "eh-universal-event-dispatcher",
+      "framework": "taro",
+      "description": "Every element in base.wxml binds its events to the single runtime handler eh (bindtap=\"eh\", bindtouchstart=\"eh\", ...) and identifies the node with id=\"{{i.uid||i.sid}}\" plus data-sid=\"{{i.sid}}\"; the runtime looks up the virtual node by sid and dispatches to the app-level event system. Handlers are never per-page methods.",
+      "occurrences": 586,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 9,
+          "snippet": "bindtap=\"eh\" catchtouchmove=\"eh\""
+        },
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 9,
+          "snippet": "id=\"{{i.uid||i.sid}}\" data-sid=\"{{i.sid}}\""
+        },
+        {
+          "file": "taro-weapp-build/taro.js",
+          "line": 1,
+          "snippet": "methods:{eh:fn}"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "numbered-property-bindings",
+      "framework": "taro",
+      "description": "Element attributes are emitted as numbered property slots i.p0..i.pN (e.g. hover-class=\"{{xs.b(i.p1,'none')}}\") where xs.b applies the default when undefined; style/class come through i.st/i.cl and are set by the runtime in bulk.",
+      "occurrences": 609,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 9,
+          "snippet": "hover-class=\"{{xs.b(i.p1,'none')}}\""
+        },
+        {
+          "file": "taro-weapp-build/base.wxml",
+          "line": 9,
+          "snippet": "style=\"{{i.st}}\" class=\"{{i.cl}}\""
+        },
+        {
+          "file": "taro-weapp-build/utils.wxs",
+          "line": 22,
+          "snippet": "return a === undefined ? b : a"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "comp-self-referencing-wrapper-virtualHost",
+      "framework": "taro",
+      "description": "Taro ships one recursive host component comp.json/comp.wxml/comp.js whose usingComponents references ITSELF (\"comp\": \"./comp\"); its config (created by the runtime's modifyRecursiveComponentConfig) uses options {addGlobalClass:true, virtualHost:true} and properties i/l plus the eh method. custom-wrapper is the same component without virtualHost (isCustomWrapper path).",
+      "occurrences": 4,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/comp.json",
+          "line": 1,
+          "snippet": "{\"component\":true,\"usingComponents\":{\"comp\":\"./comp\"}}"
+        },
+        {
+          "file": "taro-weapp-build/taro.js",
+          "line": 1,
+          "snippet": "options:{addGlobalClass:!0,virtualHost:!t}"
+        },
+        {
+          "file": "taro-weapp-build/taro.js",
+          "line": 1,
+          "snippet": "Y=\"custom-wrapper\""
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "page-as-single-template-invocation",
+      "framework": "taro",
+      "description": "Compiled page wxml is just <import src=\"../../base.wxml\"/> + <template is=\"taro_tmpl\" data=\"{{root:root}}\"/>; the entire page renders from one root data object {root:{cn:[...]}} handed to Page by createPageConfig. Page json registers the shared comp wrapper via usingComponents.",
+      "occurrences": 2,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/pages/index/index.wxml",
+          "line": 2,
+          "snippet": "<template is=\"taro_tmpl\" data=\"{{root:root}}\" />"
+        },
+        {
+          "file": "taro-weapp-build/pages/index/index.json",
+          "line": 1,
+          "snippet": "\"usingComponents\":{\"comp\":\"../../comp\"}"
+        },
+        {
+          "file": "taro-weapp-build/pages/index/index.js",
+          "line": 1,
+          "snippet": "Page(Object(c[\"createPageConfig\"])(l,\"pages/index/index\",{root:{cn:[]}},u||{}))"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "wx-webpackjsonp-chunk-registry",
+      "framework": "taro",
+      "description": "The webpack chunk registry is attached to the mini-program global instead of window: wx.webpackJsonp = wx.webpackJsonp || [] and chunks push into it (runtime.js, taro.js, vendors.js, page/comp chunks).",
+      "occurrences": 14,
+      "evidence": [
+        {
+          "file": "taro-weapp-build/comp.js",
+          "line": 1,
+          "snippet": "wx[\"webpackJsonp\"]=wx[\"webpackJsonp\"]||[]"
+        },
+        {
+          "file": "taro-weapp-build/runtime.js",
+          "line": 1,
+          "snippet": "wx[\"webpackJsonp\"]"
+        }
+      ],
+      "derived": "compiled-output"
+    },
+    {
+      "name": "externalClasses-mapped-from-classes",
+      "framework": "native-lib",
+      "description": "Component-lib build outputs map a source-level `classes`/externalClasses list into Component({ externalClasses: [...] }) — vant's factory renames classes->externalClasses and appends a default 'custom-class'; lin-ui dist declares l-class/l-class-* arrays per component; wux defaults wux-class/wux-hover-class. The base library must support externalClasses overriding on custom components.",
+      "occurrences": 66,
+      "evidence": [
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 21,
+          "snippet": "classes: 'externalClasses',"
+        },
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 25,
+          "snippet": "options.externalClasses.push('custom-class');"
+        },
+        {
+          "file": "logamee__lin-ui/rate/index.js",
+          "line": 1,
+          "snippet": "externalClasses:[\"l-class\",\"l-class-icon\",\"l-class-image\",\"l-icon-class\",\"l-image-class\"],options:{multipleSlots:!0},properties:{count:{type:Number,value:5}"
+        }
+      ],
+      "derived": "in-repo-dist"
+    },
+    {
+      "name": "multipleSlots-addGlobalClass-default-options",
+      "framework": "native-lib",
+      "description": "Component factories bake default Component options into every component: vant sets options {multipleSlots:true, addGlobalClass:true}; lin-ui sets options:{multipleSlots:!0}; the base library must support named slots plus global class penetration (equivalent to styleIsolation apply-shared).",
+      "occurrences": 28,
+      "evidence": [
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 40,
+          "snippet": "options.options = {"
+        },
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 41,
+          "snippet": "multipleSlots: true,"
+        },
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 42,
+          "snippet": "addGlobalClass: true,"
+        },
+        {
+          "file": "logamee__lin-ui/rate/index.js",
+          "line": 1,
+          "snippet": "options:{multipleSlots:!0}"
+        }
+      ],
+      "derived": "in-repo-dist"
+    },
+    {
+      "name": "wx-form-field-behavior-registration",
+      "framework": "native-lib",
+      "description": "Form-capable components push the built-in behaviors 'wx://form-field' (vant: map field->form-field; wux: useField/useFieldButton options, also 'wx://form-field-button' and 'wx://component-export'). A base library must expose these reserved behaviors.",
+      "occurrences": 11,
+      "evidence": [
+        {
+          "file": "youzan__vant-weapp/common/component.js",
+          "line": 37,
+          "snippet": "options.behaviors.push('wx://form-field');"
+        },
+        {
+          "file": "wux-weapp__wux-weapp/helpers/baseComponent.js",
+          "line": 36,
+          "snippet": "options.behaviors = [...options.behaviors, 'wx://form-field']"
+        },
+        {
+          "file": "wux-weapp__wux-weapp/helpers/baseComponent.js",
+          "line": 48,
+          "snippet": "options.behaviors = [...options.behaviors, 'wx://component-export']"
+        }
+      ],
+      "derived": "in-repo-dist"
+    },
+    {
+      "name": "wxs-utility-module-imports",
+      "framework": "native-lib",
+      "description": "Component-lib dists ship .wxs utility modules and import them into compiled wxml with <wxs src=... module=...>; vant additionally computes class names inside WXS (utils.bem('button', [type, size, {...}])) so class strings are produced in the view layer, not JS.",
+      "occurrences": 96,
+      "evidence": [
+        {
+          "file": "youzan__vant-weapp/button/index.wxml",
+          "line": 1,
+          "snippet": "<wxs src=\"../wxs/utils.wxs\" module=\"utils\" />"
+        },
+        {
+          "file": "youzan__vant-weapp/button/index.wxml",
+          "line": 7,
+          "snippet": "utils.bem('button', [type, size, { block, round, plain, square, loading, disabled, hairline, unclickable: disabled || loading }])"
+        },
+        {
+          "file": "youzan__vant-weapp/button/index.wxml",
+          "line": 11,
+          "snippet": "style=\"{{ computed.rootStyle({ plain, color, customStyle }) }}\""
+        }
+      ],
+      "derived": "in-repo-dist"
+    },
+    {
+      "name": "conditional-handler-attribute",
+      "framework": "native-lib",
+      "description": "Compiled component-lib wxml binds event attributes to expressions that evaluate to a method-name string or empty string (bindtap=\"{{ disabled || loading ? '' : 'onClick' }}\") — the base library must accept handler names resolved from expressions, including the empty-string no-op case.",
+      "occurrences": 2,
+      "evidence": [
+        {
+          "file": "youzan__vant-weapp/button/index.wxml",
+          "line": 21,
+          "snippet": "bindtap=\"{{ disabled || loading ? '' : 'onClick' }}\""
+        }
+      ],
+      "derived": "in-repo-dist"
+    },
+    {
+      "name": "virtualHost-set-in-component-source",
+      "framework": "native-lib",
+      "description": "Native component libraries set virtualHost programmatically or in json when components must not create a wrapper node (tdesign instantiationDecorator sets current.options.virtualHost=true; weui skyline components and awesome-skyline examples set virtualHost in Component options or component json).",
+      "occurrences": 8,
+      "evidence": [
+        {
+          "file": "Tencent__tdesign-miniprogram/components/common/src/instantiationDecorator.ts",
+          "line": 183,
+          "snippet": "current.options.virtualHost = true;"
+        },
+        {
+          "file": "wechat-miniprogram__weui-miniprogram/components/dialog/dialog.ts",
+          "line": 3,
+          "snippet": "virtualHost: true,"
+        }
+      ],
+      "derived": "source"
+    },
+    {
+      "name": "styleIsolation-apply-shared-config",
+      "framework": "native-lib",
+      "description": "Component json files declare styleIsolation (tdesign ships \"apply-shared\" on its chat/pro components and per-component isolation configs elsewhere); a base library must honour per-component style isolation config in component json.",
+      "occurrences": 194,
+      "evidence": [
+        {
+          "file": "Tencent__tdesign-miniprogram/pro-components/chat/chat-thinking/chat-thinking.json",
+          "line": 3,
+          "snippet": "\"styleIsolation\": \"apply-shared\","
+        }
+      ],
+      "derived": "source"
+    },
+    {
+      "name": "taro-api-forwarding",
+      "framework": "taro",
+      "description": "Taro app/library sources call Taro.<member> for every host capability (Taro.navigateTo, Taro.showToast, Taro.getStorageSync, ...); on WeChat each forwards to the corresponding wx.<member>. Cross-checked with research/usage/aliases.json wrapper entries.",
+      "occurrences": 123,
+      "evidence": [
+        {
+          "file": "lsqy__taro-music/src/services/api.ts",
+          "line": 72,
+          "snippet": "Taro.navigateTo({"
+        },
+        {
+          "file": "EasyTuan__taro-msparis/src/utils/request.js",
+          "line": 37,
+          "snippet": "Taro.showToast({"
+        }
+      ],
+      "derived": "source"
+    },
+    {
+      "name": "uni-api-forwarding",
+      "framework": "uni-app",
+      "description": "uni-app sources call uni.<member> for host capabilities (uni.getSystemInfoSync, uni.showToast, ...); on WeChat these forward to wx.<member>. Same forwarding contract as Taro.",
+      "occurrences": 121,
+      "evidence": [
+        {
+          "file": "Moonofweisheng__wot-design-uni/src/uni_modules/wot-design-uni/components/common/util.ts",
+          "line": 827,
+          "snippet": "uni.getSystemInfoSync"
+        },
+        {
+          "file": "dcloudio__hello-uniapp/App.vue",
+          "line": 31,
+          "snippet": "uni.preLogin"
+        }
+      ],
+      "derived": "source"
+    },
+    {
+      "name": "taro-component-jsx-imports",
+      "framework": "taro",
+      "description": "Taro sources never write wxml for components; views are declared by importing @tarojs/components tags (View, Text, Button, ...) and rendering JSX. The compiler turns these into the template tree; a base library only sees the compiled output, so the suite must reproduce the compiled shape, not JSX.",
+      "occurrences": 15,
+      "evidence": [
+        {
+          "file": "EasyTuan__taro-msparis/src/components/ClothingsItem/index.js",
+          "line": 2,
+          "snippet": "import { View, Image } from '@tarojs/components';"
+        },
+        {
+          "file": "EasyTuan__taro-msparis/src/pages/order/index.js",
+          "line": 2,
+          "snippet": "@tarojs/components"
+        }
+      ],
+      "derived": "source"
+    }
+  ]
+}

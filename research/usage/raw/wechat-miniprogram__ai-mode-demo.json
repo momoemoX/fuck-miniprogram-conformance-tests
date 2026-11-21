@@ -1,0 +1,130 @@
+{
+  "name": "wechat-miniprogram/ai-mode-demo",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "240d61873714c0e488df95529df160a12d4f131f",
+  "filesScanned": 52,
+  "fileCounts": {
+    "js": 22,
+    "template": 7,
+    "json": 13,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getStorageSync": 23,
+    "setStorageSync": 21,
+    "getWindowInfo": 10,
+    "getMenuButtonBoundingClientRect": 10,
+    "showToast": 7,
+    "getSystemInfoSync": 5,
+    "reLaunch": 3,
+    "removeStorageSync": 2,
+    "navigateBack": 2,
+    "chooseAddress": 2,
+    "requestPayment": 2,
+    "navigateTo": 2,
+    "login": 1
+  },
+  "wxApiFiles": {
+    "getStorageSync": 23,
+    "setStorageSync": 21,
+    "getWindowInfo": 10,
+    "getMenuButtonBoundingClientRect": 10,
+    "showToast": 7,
+    "getSystemInfoSync": 5,
+    "reLaunch": 3,
+    "removeStorageSync": 2,
+    "navigateBack": 2,
+    "chooseAddress": 2,
+    "requestPayment": 2,
+    "navigateTo": 2,
+    "login": 1
+  },
+  "wxApiNonSurface": {
+    "modelContext": 13,
+    "onAgentHandoff": 2
+  },
+  "wxApiNonSurfaceFiles": {
+    "modelContext": 13,
+    "onAgentHandoff": 2
+  },
+  "wxApiChains": {
+    "modelContext.getContext": 4,
+    "modelContext.getViewContext": 4,
+    "modelContext.createSkill": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 121,
+    "text": 26,
+    "image": 6,
+    "scroll-view": 4,
+    "input": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 5
+  },
+  "directives": {
+    "wx:if": 27,
+    "bindtap": 20,
+    "data-*": 8,
+    "wx:for": 6,
+    "wx:key": 6,
+    "wx:for-item": 3,
+    "bindinput": 1,
+    "bindconfirm": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "globalData": 1,
+        "onLaunch": 1
+      }
+    },
+    "Component": {
+      "calls": 4,
+      "options": {
+        "data": 4,
+        "lifetimes": 4,
+        "methods": 4
+      }
+    },
+    "Page": {
+      "calls": 3,
+      "options": {
+        "data": 3,
+        "onLoad": 3
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "subPackages": 1,
+    "lazyCodeLoading": 1,
+    "darkmode": 1,
+    "window": 1,
+    "agent": 1,
+    "rendererOptions": 1,
+    "requiredBackgroundModes": 1,
+    "requiredPrivateInfos": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 7,
+    "component": 4,
+    "navigationStyle": 3,
+    "navigationBarTitleText": 3,
+    "darkmode": 3,
+    "navigationBarBackgroundColor": 1,
+    "navigationBarTextStyle": 1,
+    "backgroundColor": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

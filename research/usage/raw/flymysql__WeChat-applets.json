@@ -1,0 +1,153 @@
+{
+  "name": "flymysql/WeChat-applets",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "5edd03ac1b9cc037bec049168975a5e5f494da6e",
+  "filesScanned": 95,
+  "fileCounts": {
+    "js": 39,
+    "template": 17,
+    "json": 21,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getStorageSync": 92,
+    "setStorage": 71,
+    "setStorageSync": 16,
+    "navigateTo": 14,
+    "showToast": 11,
+    "request": 9,
+    "createInnerAudioContext": 8,
+    "cloud": 6,
+    "getWindowInfo": 4,
+    "getShareInfo": 2,
+    "getSystemInfoSync": 2,
+    "showModal": 2,
+    "navigateBack": 1,
+    "showShareMenu": 1,
+    "hideToast": 1,
+    "createCanvasContext": 1
+  },
+  "wxApiFiles": {
+    "getStorageSync": 92,
+    "setStorage": 71,
+    "setStorageSync": 16,
+    "navigateTo": 14,
+    "showToast": 11,
+    "request": 9,
+    "createInnerAudioContext": 8,
+    "cloud": 6,
+    "getWindowInfo": 4,
+    "getShareInfo": 2,
+    "getSystemInfoSync": 2,
+    "showModal": 2,
+    "navigateBack": 1,
+    "showShareMenu": 1,
+    "hideToast": 1,
+    "createCanvasContext": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "cloud.callFunction": 2,
+    "cloud.init": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 395,
+    "image": 30,
+    "text": 30,
+    "button": 8,
+    "canvas": 2,
+    "input": 2,
+    "textarea": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "template": 8,
+    "block": 4,
+    "ad": 2,
+    "official-account": 2,
+    "import": 1
+  },
+  "directives": {
+    "bindtap": 81,
+    "wx:if": 31,
+    "wx:for": 6,
+    "bindinput": 3,
+    "bindtouchstart": 2,
+    "data-*": 2,
+    "catchtap": 2,
+    "bindtouchmove": 1,
+    "bindtouchend": 1,
+    "bindgetuserinfo": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "globalData": 1,
+        "appData": 1,
+        "onLaunch": 1
+      }
+    },
+    "Page": {
+      "calls": 16,
+      "options": {
+        "data": 16,
+        "onLoad": 16,
+        "onShow": 13,
+        "onReady": 12,
+        "onHide": 12,
+        "onUnload": 12,
+        "onShareAppMessage": 12,
+        "onPullDownRefresh": 11,
+        "onReachBottom": 11,
+        "search": 2,
+        "read": 2,
+        "voteTitle": 2,
+        "set_time": 2,
+        "touchHandler": 1,
+        "moveHandler": 1,
+        "touchEndHandler": 1,
+        "createSimulationData": 1,
+        "choice_book": 1,
+        "detail": 1,
+        "bindViewTap": 1,
+        "showlist": 1,
+        "star_study": 1,
+        "test1_card": 1,
+        "show_backup": 1,
+        "show": 1,
+        "next": 1,
+        "forget": 1,
+        "mohu": 1,
+        "moredefen": 1,
+        "complete": 1,
+        "ok": 1,
+        "choice": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "tabBar": 1,
+    "sitemapLocation": 1,
+    "lazyCodeLoading": 1
+  },
+  "pageJsonKeys": {
+    "backgroundTextStyle": 10,
+    "backgroundColor": 10,
+    "navigationBarBackgroundColor": 10,
+    "navigationBarTitleText": 10,
+    "navigationBarTextStyle": 10,
+    "enablePullDownRefresh": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

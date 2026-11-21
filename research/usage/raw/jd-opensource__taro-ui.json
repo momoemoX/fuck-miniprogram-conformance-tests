@@ -1,0 +1,43 @@
+{
+  "name": "jd-opensource/taro-ui",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "d0653307e44015ebf6de382f0a31dab4c9756e15",
+  "filesScanned": 796,
+  "fileCounts": {
+    "js": 234,
+    "template": 2,
+    "json": 27,
+    "wxs": 0
+  },
+  "wxApi": {},
+  "wxApiFiles": {},
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {
+    "Taro.ENV_TYPE": 10,
+    "Taro.createSelectorQuery": 6,
+    "Taro.getEnv": 2,
+    "Taro.nextTick": 2,
+    "Taro.initPxTransform": 2,
+    "Taro.pxTransform": 2
+  },
+  "builtinComponents": {},
+  "customComponents": {
+    "layout": 1
+  },
+  "structuralTags": {
+    "template": 1
+  },
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "name": "Tencent/weui-wxss",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "739eca530481e9dc9860cc298cb126b9890799cf",
+  "filesScanned": 943,
+  "fileCounts": {
+    "js": 197,
+    "template": 188,
+    "json": 7,
+    "wxs": 0
+  },
+  "wxApi": {
+    "navigateTo": 48,
+    "createSelectorQuery": 15,
+    "getSystemInfo": 3
+  },
+  "wxApiFiles": {
+    "navigateTo": 48,
+    "createSelectorQuery": 15,
+    "getSystemInfo": 3
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 4628,
+    "text": 550,
+    "navigator": 253,
+    "label": 156,
+    "image": 132,
+    "input": 103,
+    "button": 43,
+    "checkbox": 33,
+    "picker": 33,
+    "checkbox-group": 18,
+    "textarea": 12,
+    "icon": 9,
+    "form": 9,
+    "radio-group": 6,
+    "radio": 6,
+    "switch": 3
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "page-meta": 188,
+    "block": 12
+  },
+  "directives": {
+    "data-*": 411,
+    "bindtap": 256,
+    "wx:if": 76,
+    "bindchange": 57,
+    "wx:for": 24,
+    "wx:key": 24,
+    "bindinput": 19,
+    "bindblur": 10,
+    "wx:for-item": 3
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 3,
+      "options": {
+        "globalData": 3,
+        "changeGlobalData": 3
+      }
+    },
+    "Page": {
+      "calls": 183,
+      "options": {
+        "mixins": 180,
+        "data": 72,
+        "close": 15,
+        "onLoad": 12,
+        "showInput": 9,
+        "onShow": 6,
+        "bindVcodeInput": 6,
+        "openDefault": 3,
+        "open": 3,
+        "checkboxChange": 3,
+        "onCurrentInput": 3,
+        "radioChange": 3,
+        "bindPicker1Change": 3,
+        "kindToggle": 3,
+        "showTopTips": 3,
+        "openSuccess": 3,
+        "bindPickerChange": 3,
+        "upload": 3,
+        "openSearchFilled": 3,
+        "blurInput": 3,
+        "openStepsHorizonal": 3,
+        "openToast": 3
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 3,
+    "window": 3,
+    "networkTimeout": 3,
+    "style": 3,
+    "debug": 3
+  },
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

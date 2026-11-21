@@ -1,0 +1,95 @@
+{
+  "name": "icindy/wxParse",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "9d5df482294b7d39f8802d413f25d28d0d6c349e",
+  "filesScanned": 23,
+  "fileCounts": {
+    "js": 11,
+    "template": 3,
+    "json": 4,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "login": 1,
+    "getUserInfo": 1,
+    "request": 1,
+    "getSystemInfo": 1,
+    "previewImage": 1
+  },
+  "wxApiFiles": {
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "login": 1,
+    "getUserInfo": 1,
+    "request": 1,
+    "getSystemInfo": 1,
+    "previewImage": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 111,
+    "button": 13,
+    "image": 2,
+    "video": 1,
+    "text": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 175,
+    "template": 132,
+    "import": 2
+  },
+  "directives": {
+    "wx:elif": 86,
+    "wx:for": 64,
+    "wx:key": 64,
+    "wx:for-item": 61,
+    "wx:if": 25,
+    "data-*": 15,
+    "bindtap": 14,
+    "bindload": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "getUserInfo": 1,
+        "globalData": 1
+      }
+    },
+    "Page": {
+      "calls": 2,
+      "options": {
+        "data": 2,
+        "onLoad": 2,
+        "onReady": 1,
+        "onShow": 1,
+        "onHide": 1,
+        "onUnload": 1,
+        "insertNodeTap": 1,
+        "wxParseTagATap": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "tabBar": 1
+  },
+  "pageJsonKeys": {
+    "navigationBarTitleText": 2
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

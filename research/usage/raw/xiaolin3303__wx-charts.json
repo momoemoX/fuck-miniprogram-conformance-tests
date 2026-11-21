@@ -1,0 +1,36 @@
+{
+  "name": "xiaolin3303/wx-charts",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "13fdd6475d8ce782161a181c76f0e61706b25b4b",
+  "filesScanned": 20,
+  "fileCounts": {
+    "js": 18,
+    "template": 0,
+    "json": 1,
+    "wxs": 0
+  },
+  "wxApi": {
+    "createCanvasContext": 3
+  },
+  "wxApiFiles": {
+    "createCanvasContext": 3
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

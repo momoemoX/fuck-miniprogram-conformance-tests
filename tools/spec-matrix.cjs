@@ -164,6 +164,23 @@ lines.push(
     refIds.size +
     "** (0 unmapped orphan cases)",
 );
+// usage-frequency-weighted coverage over the API/component/framework ranking
+// produced by research/usage, using the exact same shared calculation as
+// tools/usage-coverage.cjs (out-of-scope-only features excluded from the denominator).
+// Skipped (line omitted) when the research artifacts are absent so CI works without them.
+try {
+  const ranking = JSON.parse(fs.readFileSync(path.join(root, "research/usage/ranking.json"), "utf8"));
+  const { computeWeightedCoverage } = require(path.join(root, "research/usage/coverage-rules.cjs"));
+  const computed = computeWeightedCoverage(ranking, null);
+  if (computed.overall.totalWeight > 0) {
+    const pct = Math.round(computed.overall.weightedCoverage * 1000) / 10;
+    lines.push(
+      "- **按使用频率加权的覆盖率 (weighted by real corpus usage)**: **" + pct + "%**",
+    );
+  }
+} catch (error) {
+  // research/ artifacts absent — omit the weighted line rather than fail the generator.
+}
 lines.push("");
 lines.push("| Domain | Clauses | Covered | Partial | Missing | Out-of-scope | Mapped cases |");
 lines.push("| --- | ---: | ---: | ---: | ---: | ---: | ---: |");

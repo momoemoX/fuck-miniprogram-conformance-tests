@@ -1,0 +1,100 @@
+{
+  "name": "treadpit/wx_calendar",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "0c1002451fff67bdd8dfdba7b8185e8116b4732b",
+  "filesScanned": 110,
+  "fileCounts": {
+    "js": 52,
+    "template": 12,
+    "json": 12,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getSystemInfoSync": 5,
+    "showToast": 2
+  },
+  "wxApiFiles": {
+    "getSystemInfoSync": 5,
+    "showToast": 2
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 146,
+    "text": 13,
+    "navigator": 4,
+    "picker-view-column": 2,
+    "button": 2,
+    "picker-view": 1,
+    "input": 1
+  },
+  "customComponents": {
+    "calendar": 4
+  },
+  "structuralTags": {
+    "template": 4,
+    "import": 2
+  },
+  "directives": {
+    "data-*": 52,
+    "wx:if": 40,
+    "bindtap": 33,
+    "wx:key": 31,
+    "wx:for": 29,
+    "bindtouchstart": 5,
+    "bindwhenChangeMonth": 4,
+    "bindafterCalendarRender": 4,
+    "catchtouchmove": 3,
+    "catchtouchend": 3,
+    "bindonTapDay": 3,
+    "bindafterTapDay": 3,
+    "bindonSwipe": 2,
+    "bindwhenChangeWeek": 2,
+    "bindtouchmove": 2,
+    "bindtouchend": 2,
+    "bindchange": 1,
+    "bindtakeoverTap": 1,
+    "bindafterTapDate": 1,
+    "bindinput": 1,
+    "bindfocus": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1
+      }
+    },
+    "Component": {
+      "calls": 3,
+      "options": {
+        "options": 3,
+        "options.styleIsolation": 3,
+        "options.multipleSlots": 3,
+        "properties": 3,
+        "lifetimes": 3,
+        "methods": 3,
+        "data": 2
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "navigationBarTitleText": 6,
+    "component": 3,
+    "usingComponents": 3
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "weapp-socketio/weapp.socket.io",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "af2fba035ee334d862cf2fe494f64a23c81b573a",
+  "filesScanned": 16,
+  "fileCounts": {
+    "js": 11,
+    "template": 0,
+    "json": 2,
+    "wxs": 0
+  },
+  "wxApi": {
+    "connectSocket": 1,
+    "onSocketClose": 1,
+    "onSocketOpen": 1,
+    "onSocketError": 1,
+    "onSocketMessage": 1,
+    "sendSocketMessage": 1,
+    "closeSocket": 1
+  },
+  "wxApiFiles": {
+    "connectSocket": 1,
+    "onSocketClose": 1,
+    "onSocketOpen": 1,
+    "onSocketError": 1,
+    "onSocketMessage": 1,
+    "sendSocketMessage": 1,
+    "closeSocket": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

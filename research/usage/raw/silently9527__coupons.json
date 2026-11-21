@@ -1,0 +1,82 @@
+{
+  "name": "silently9527/coupons",
+  "kind": "native",
+  "license": "GPL-3.0",
+  "commit": "757b028bd690064f04f960b121cc83be54a47f83",
+  "filesScanned": 66,
+  "fileCounts": {
+    "js": 13,
+    "template": 38,
+    "json": 2,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getMenuButtonBoundingClientRect": 1,
+    "showShareMenu": 1,
+    "getShareInfo": 1
+  },
+  "wxApiFiles": {
+    "getMenuButtonBoundingClientRect": 1,
+    "showShareMenu": 1,
+    "getShareInfo": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {
+    "uni.setStorage": 6,
+    "uni.getStorageSync": 5,
+    "uni.removeStorage": 3,
+    "uni.removeStorageSync": 3,
+    "uni.setStorageSync": 2,
+    "uni.request": 2,
+    "uni.getSystemInfo": 1,
+    "uni.showShareMenu": 1,
+    "uni.showToast": 1,
+    "uni.login": 1,
+    "uni.clearStorageSync": 1
+  },
+  "builtinComponents": {
+    "view": 314,
+    "text": 140,
+    "image": 25,
+    "scroll-view": 11,
+    "button": 9,
+    "input": 5,
+    "swiper": 3,
+    "swiper-item": 3,
+    "rich-text": 3,
+    "navigator": 2,
+    "form": 1
+  },
+  "customComponents": {
+    "title-nav": 16,
+    "refresh": 8,
+    "product-list": 6,
+    "horizontalscrolllayout": 2,
+    "tab": 2,
+    "sort-navbar": 2,
+    "uni-load-more": 1,
+    "collect-list": 1,
+    "collocationlist": 1,
+    "load-more": 1,
+    "collocation-card": 1,
+    "collocation-box": 1,
+    "fab-btn": 1,
+    "tab2": 1
+  },
+  "structuralTags": {
+    "block": 19,
+    "slot": 7
+  },
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

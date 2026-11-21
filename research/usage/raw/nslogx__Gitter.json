@@ -1,0 +1,150 @@
+{
+  "name": "nslogx/Gitter",
+  "kind": "native",
+  "license": "Apache-2.0",
+  "commit": "f13dfb293b45a617190c1efce2d6d388d7907a29",
+  "filesScanned": 191,
+  "fileCounts": {
+    "js": 125,
+    "template": 3,
+    "json": 11,
+    "wxs": 0
+  },
+  "wxApi": {
+    "cloud": 13,
+    "setStorage": 3,
+    "downloadFile": 2,
+    "getSystemInfoSync": 2,
+    "getImageInfo": 2,
+    "createInterstitialAd": 2,
+    "getStorage": 1,
+    "removeStorage": 1,
+    "createCanvasContext": 1,
+    "canvasToTempFilePath": 1,
+    "createInnerAudioContext": 1
+  },
+  "wxApiFiles": {
+    "cloud": 13,
+    "setStorage": 3,
+    "downloadFile": 2,
+    "getSystemInfoSync": 2,
+    "getImageInfo": 2,
+    "createInterstitialAd": 2,
+    "getStorage": 1,
+    "removeStorage": 1,
+    "createCanvasContext": 1,
+    "canvasToTempFilePath": 1,
+    "createInnerAudioContext": 1
+  },
+  "wxApiNonSurface": {
+    "getSavedFileInfo": 1,
+    "getFileInfo": 1,
+    "saveFile": 1,
+    "getSavedFileList": 1,
+    "removeSavedFile": 1
+  },
+  "wxApiNonSurfaceFiles": {
+    "getSavedFileInfo": 1,
+    "getFileInfo": 1,
+    "saveFile": 1,
+    "getSavedFileList": 1,
+    "removeSavedFile": 1
+  },
+  "wxApiChains": {
+    "cloud.database": 7,
+    "cloud.callFunction": 5,
+    "cloud.init": 1
+  },
+  "otherApi": {
+    "Taro.hideLoading": 42,
+    "Taro.navigateTo": 40,
+    "Taro.showLoading": 29,
+    "Taro.stopPullDownRefresh": 19,
+    "Taro.showToast": 18,
+    "Taro.setStorageSync": 10,
+    "Taro.setNavigationBarTitle": 6,
+    "Taro.getStorageSync": 6,
+    "Taro.setStorage": 5,
+    "Taro.showModal": 5,
+    "Taro.getStorage": 5,
+    "Taro.navigateBack": 4,
+    "Taro.reLaunch": 3,
+    "Taro.previewImage": 2,
+    "Taro.authorize": 2,
+    "Taro.openSetting": 2,
+    "Taro.saveImageToPhotosAlbum": 2,
+    "Taro.eventCenter": 2,
+    "Taro.createAnimation": 2,
+    "Taro.pageScrollTo": 2,
+    "Taro.setClipboardData": 2,
+    "Taro.getSystemInfoSync": 2,
+    "Taro.canIUse": 1,
+    "Taro.getUpdateManager": 1,
+    "Taro.render": 1,
+    "Taro.getSetting": 1,
+    "Taro.navigateToMiniProgram": 1,
+    "Taro.startPullDownRefresh": 1,
+    "Taro.getSystemInfo": 1,
+    "Taro.removeStorage": 1,
+    "Taro.showActionSheet": 1,
+    "Taro.request": 1,
+    "Taro.createCanvasContext": 1,
+    "Taro.canvasToTempFilePath": 1
+  },
+  "builtinComponents": {
+    "view": 12,
+    "video": 10,
+    "text": 10,
+    "image": 10,
+    "navigator": 10,
+    "swiper": 10,
+    "swiper-item": 10,
+    "form": 10,
+    "input": 10,
+    "textarea": 10,
+    "button": 10,
+    "checkbox-group": 10,
+    "checkbox": 10,
+    "radio-group": 10,
+    "radio": 10,
+    "canvas": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 181,
+    "template": 172,
+    "import": 1
+  },
+  "directives": {
+    "wx:if": 170,
+    "wx:for": 161,
+    "wx:key": 161,
+    "data-*": 160,
+    "bindtap": 160,
+    "bindchange": 10
+  },
+  "frameworkOptions": {
+    "Component": {
+      "calls": 1,
+      "options": {
+        "canvasWidthInPx": 1,
+        "canvasHeightInPx": 1,
+        "paintCount": 1,
+        "properties": 1,
+        "data": 1,
+        "attached": 1
+      }
+    }
+  },
+  "appJsonKeys": {},
+  "pageJsonKeys": {
+    "component": 1,
+    "usingComponents": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

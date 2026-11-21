@@ -1,0 +1,105 @@
+{
+  "name": "yannliao/threejs-example-for-miniprogram",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "b6170e09b71631ef2ddc643206906cfc6c85bd3c",
+  "filesScanned": 85,
+  "fileCounts": {
+    "js": 33,
+    "template": 11,
+    "json": 15,
+    "wxs": 0
+  },
+  "wxApi": {
+    "createSelectorQuery": 9,
+    "getPerformance": 4,
+    "getSystemInfoSync": 4,
+    "onNetworkStatusChange": 2,
+    "onWindowResize": 2,
+    "getFileSystemManager": 1,
+    "request": 1,
+    "arrayBufferToBase64": 1,
+    "base64ToArrayBuffer": 1,
+    "navigateTo": 1,
+    "getStorageSync": 1
+  },
+  "wxApiFiles": {
+    "createSelectorQuery": 9,
+    "getPerformance": 4,
+    "getSystemInfoSync": 4,
+    "onNetworkStatusChange": 2,
+    "onWindowResize": 2,
+    "getFileSystemManager": 1,
+    "request": 1,
+    "arrayBufferToBase64": 1,
+    "base64ToArrayBuffer": 1,
+    "navigateTo": 1,
+    "getStorageSync": 1
+  },
+  "wxApiNonSurface": {
+    "onHide": 2,
+    "onShow": 2
+  },
+  "wxApiNonSurfaceFiles": {
+    "onHide": 2,
+    "onShow": 2
+  },
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 11,
+    "canvas": 9,
+    "button": 9,
+    "text": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 1
+  },
+  "directives": {
+    "bindtap": 16,
+    "bindtouchstart": 9,
+    "bindtouchmove": 9,
+    "bindtouchend": 9,
+    "data-*": 9,
+    "bindtouchcancel": 7,
+    "bindlongtap": 7,
+    "wx:for": 1,
+    "wx:for-item": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1
+      }
+    },
+    "Page": {
+      "calls": 11,
+      "options": {
+        "data": 11,
+        "onLoad": 11,
+        "onUnload": 8,
+        "touchStart": 6,
+        "render": 2,
+        "tap": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 11,
+    "disableScroll": 9,
+    "navigationBarTitleText": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

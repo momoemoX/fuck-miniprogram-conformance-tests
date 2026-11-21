@@ -1,0 +1,95 @@
+{
+  "name": "kuckboy1994/mp_canvas_drawer",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "18e2274a058b57bd962fd199a0b06d2628dcfa1f",
+  "filesScanned": 17,
+  "fileCounts": {
+    "js": 4,
+    "template": 3,
+    "json": 5,
+    "wxs": 0
+  },
+  "wxApi": {
+    "showLoading": 3,
+    "saveImageToPhotosAlbum": 2,
+    "showToast": 2,
+    "hideLoading": 2,
+    "removeStorageSync": 1,
+    "getStorageSync": 1,
+    "createCanvasContext": 1,
+    "showModal": 1,
+    "setStorageSync": 1,
+    "getSystemInfoSync": 1,
+    "getImageInfo": 1,
+    "canvasToTempFilePath": 1
+  },
+  "wxApiFiles": {
+    "showLoading": 3,
+    "saveImageToPhotosAlbum": 2,
+    "showToast": 2,
+    "hideLoading": 2,
+    "removeStorageSync": 1,
+    "getStorageSync": 1,
+    "createCanvasContext": 1,
+    "showModal": 1,
+    "setStorageSync": 1,
+    "getSystemInfoSync": 1,
+    "getImageInfo": 1,
+    "canvasToTempFilePath": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "button": 5,
+    "view": 2,
+    "image": 2,
+    "canvas": 1
+  },
+  "customComponents": {
+    "canvasdrawer": 2
+  },
+  "structuralTags": {},
+  "directives": {
+    "bindtap": 5,
+    "bindgetImage": 2,
+    "wx:if": 1
+  },
+  "frameworkOptions": {
+    "Component": {
+      "calls": 1,
+      "options": {
+        "properties": 1,
+        "data": 1,
+        "ctx": 1,
+        "cache": 1,
+        "ready": 1
+      }
+    },
+    "Page": {
+      "calls": 2,
+      "options": {
+        "data": 2,
+        "onLoad": 1,
+        "eventDraw": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1
+  },
+  "pageJsonKeys": {
+    "navigationBarTitleText": 2,
+    "usingComponents": 2,
+    "component": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

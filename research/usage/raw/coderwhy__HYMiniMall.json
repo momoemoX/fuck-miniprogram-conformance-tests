@@ -1,0 +1,136 @@
+{
+  "name": "coderwhy/HYMiniMall",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "3b01630afc24970da66b1322dabe6dfd79514603",
+  "filesScanned": 121,
+  "fileCounts": {
+    "js": 35,
+    "template": 27,
+    "json": 30,
+    "wxs": 0
+  },
+  "wxApi": {
+    "createSelectorQuery": 2,
+    "navigateTo": 1,
+    "setNavigationBarTitle": 1,
+    "showToast": 1,
+    "showLoading": 1,
+    "request": 1,
+    "hideLoading": 1
+  },
+  "wxApiFiles": {
+    "createSelectorQuery": 2,
+    "navigateTo": 1,
+    "setNavigationBarTitle": 1,
+    "showToast": 1,
+    "showLoading": 1,
+    "request": 1,
+    "hideLoading": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 117,
+    "image": 20,
+    "text": 17,
+    "scroll-view": 5,
+    "icon": 1,
+    "swiper": 1,
+    "swiper-item": 1,
+    "button": 1
+  },
+  "customComponents": {
+    "w-goods": 3,
+    "w-check-icon": 2,
+    "w-swiper": 2,
+    "w-tab-control": 2,
+    "w-list-view": 2,
+    "w-goods-item": 1,
+    "cart-list-item": 1,
+    "bottom-bar": 1,
+    "w-menu": 1,
+    "w-content": 1,
+    "w-base-info": 1,
+    "w-shop-info": 1,
+    "w-detail-info": 1,
+    "w-param-info": 1,
+    "w-comment-info": 1,
+    "w-recommend-info": 1,
+    "w-bottom-bar": 1,
+    "w-recommend": 1,
+    "w-feature": 1,
+    "w-back-top": 1,
+    "w-header": 1,
+    "w-info": 1
+  },
+  "structuralTags": {
+    "block": 19
+  },
+  "directives": {
+    "wx:for": 18,
+    "wx:key": 18,
+    "bindtap": 7,
+    "wx:for-item": 5,
+    "wx:for-index": 5,
+    "data-*": 3,
+    "wx:if": 2,
+    "bindtabclick": 2,
+    "bindmenuclick": 1,
+    "bindaddcart": 1,
+    "bindload": 1,
+    "bindscrolltolower": 1,
+    "bindscroll": 1,
+    "bindimageLoad": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "addToCart": 1
+      }
+    },
+    "Component": {
+      "calls": 22,
+      "options": {
+        "properties": 22,
+        "data": 22,
+        "methods": 22,
+        "externalClasses": 1,
+        "observers": 1,
+        "lifetimes": 1
+      }
+    },
+    "Page": {
+      "calls": 5,
+      "options": {
+        "data": 5,
+        "onLoad": 5,
+        "_getData": 1,
+        "_getDetailData": 1,
+        "loadMore": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "sitemapLocation": 1,
+    "debug": 1,
+    "tabBar": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 27,
+    "component": 22,
+    "navigationBarTitleText": 3
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

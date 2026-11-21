@@ -1,0 +1,54 @@
+{
+  "name": "zce/weapp-boilerplate",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "82b2d395a31f4df8ed64b123bdeca5dd25541cff",
+  "filesScanned": 17,
+  "fileCounts": {
+    "js": 8,
+    "template": 0,
+    "json": 3,
+    "wxs": 0
+  },
+  "wxApi": {
+    "login": 1,
+    "getUserInfo": 1
+  },
+  "wxApiFiles": {
+    "login": 1,
+    "getUserInfo": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "data": 1,
+        "other": 1,
+        "getUserInfo": 1
+      }
+    },
+    "Page": {
+      "calls": 2,
+      "options": {
+        "data": 2,
+        "onLoad": 2
+      }
+    }
+  },
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

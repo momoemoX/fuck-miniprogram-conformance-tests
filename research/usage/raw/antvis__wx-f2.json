@@ -1,0 +1,56 @@
+{
+  "name": "antvis/wx-f2",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "348430d66c99f971ff71ea1bfedac4ee2f335d39",
+  "filesScanned": 10,
+  "fileCounts": {
+    "js": 3,
+    "template": 1,
+    "json": 2,
+    "wxs": 0
+  },
+  "wxApi": {
+    "createSelectorQuery": 1,
+    "getSystemInfoSync": 1
+  },
+  "wxApiFiles": {
+    "createSelectorQuery": 1,
+    "getSystemInfoSync": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "canvas": 1
+  },
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {
+    "bindtouchstart": 1,
+    "bindtouchmove": 1,
+    "bindtouchend": 1
+  },
+  "frameworkOptions": {
+    "Component": {
+      "calls": 1,
+      "options": {
+        "properties": 1,
+        "data": 1,
+        "ready": 1
+      }
+    }
+  },
+  "appJsonKeys": {},
+  "pageJsonKeys": {
+    "component": 1,
+    "usingComponents": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

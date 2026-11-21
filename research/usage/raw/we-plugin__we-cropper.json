@@ -1,0 +1,122 @@
+{
+  "name": "we-plugin/we-cropper",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "7d1826af0216876cb2f7e7b0bd3458caf306b8f6",
+  "filesScanned": 129,
+  "fileCounts": {
+    "js": 46,
+    "template": 15,
+    "json": 21,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getSystemInfoSync": 13,
+    "createCanvasContext": 12,
+    "chooseImage": 6,
+    "showModal": 6,
+    "previewImage": 6,
+    "showToast": 6,
+    "hideToast": 6,
+    "getImageInfo": 5,
+    "canvasToTempFilePath": 5,
+    "canvasGetImageData": 5,
+    "redirectTo": 1,
+    "setStorageSync": 1,
+    "getStorageSync": 1,
+    "getSystemInfo": 1
+  },
+  "wxApiFiles": {
+    "getSystemInfoSync": 13,
+    "createCanvasContext": 12,
+    "chooseImage": 6,
+    "showModal": 6,
+    "previewImage": 6,
+    "showToast": 6,
+    "hideToast": 6,
+    "getImageInfo": 5,
+    "canvasToTempFilePath": 5,
+    "canvasGetImageData": 5,
+    "redirectTo": 1,
+    "setStorageSync": 1,
+    "getStorageSync": 1,
+    "getSystemInfo": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 36,
+    "canvas": 9,
+    "image": 2,
+    "navigator": 2,
+    "scroll-view": 1
+  },
+  "customComponents": {
+    "comp": 1
+  },
+  "structuralTags": {
+    "template": 9,
+    "import": 6,
+    "block": 2
+  },
+  "directives": {
+    "bindtap": 17,
+    "bindtouchstart": 4,
+    "bindtouchmove": 4,
+    "bindtouchend": 4,
+    "wx:for": 2,
+    "wx:key": 1,
+    "wx:item": 1,
+    "data-*": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 2,
+      "options": {
+        "globalData": 1,
+        "onLaunch": 1,
+        "onShow": 1,
+        "onHide": 1
+      }
+    },
+    "Component": {
+      "calls": 1,
+      "options": {
+        "properties": 1,
+        "attached": 1
+      }
+    },
+    "Page": {
+      "calls": 10,
+      "options": {
+        "data": 9,
+        "touchStart": 4,
+        "removeImage": 2,
+        "upload": 1,
+        "themeClickHandler": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 2,
+    "window": 2,
+    "networkTimeout": 1,
+    "debug": 1
+  },
+  "pageJsonKeys": {
+    "backgroundTextStyle": 8,
+    "navigationBarBackgroundColor": 8,
+    "navigationBarTitleText": 8,
+    "navigationBarTextStyle": 8,
+    "usingComponents": 2,
+    "component": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

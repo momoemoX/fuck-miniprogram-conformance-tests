@@ -1,0 +1,1632 @@
+{
+  "generatedAt": "2026-11-20T16:03:46.100Z",
+  "comment": "scanner-unattributable calls resolved to wx.* members. Wrapper entries fold Taro.*/uni.* corpus calls into the wx API ranking (Taro/uni-app forward to the host API on WeChat); suite-dynamic entries keep the suite-usage judgement honest for string-parameterised helpers. Every entry carries file/line evidence verified by grep at generation time.",
+  "wrappers": [
+    {
+      "from": "Taro.navigateTo",
+      "to": "wx.navigateTo",
+      "kind": "taro-wrapper",
+      "calls": 52,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/services/api.ts",
+        "line": 72,
+        "snippet": "Taro.navigateTo({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.showToast",
+      "to": "wx.showToast",
+      "kind": "taro-wrapper",
+      "calls": 32,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/utils/request.js",
+        "line": 37,
+        "snippet": "Taro.showToast({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.getStorageSync",
+      "to": "wx.getStorageSync",
+      "kind": "taro-wrapper",
+      "calls": 22,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/common.ts",
+        "line": 68,
+        "snippet": "const keywordsList: Array<string> = Taro.getStorageSync('keywordsList') || []"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getSystemInfoSync",
+      "to": "wx.getSystemInfoSync",
+      "kind": "uni-wrapper",
+      "calls": 17,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/common/util.ts",
+        "line": 827,
+        "snippet": "console.warn('获取系统信息失败，降级使用uni.getSystemInfoSync:', error)"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.showModal",
+      "to": "wx.showModal",
+      "kind": "uni-wrapper",
+      "calls": 16,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/components/FamilyManagement.vue",
+        "line": 115,
+        "snippet": "const modal = options => new Promise((resolve, reject) => uni.showModal({ confirmColor: NATIVE_UI_COLORS.primary, cancelColor: NATIVE_UI_COLORS.muted, ...option"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.setStorageSync",
+      "to": "wx.setStorageSync",
+      "kind": "taro-wrapper",
+      "calls": 15,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/services/api.ts",
+        "line": 43,
+        "snippet": "Taro.setStorageSync('cookies', cookies)"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.showToast",
+      "to": "wx.showToast",
+      "kind": "uni-wrapper",
+      "calls": 15,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-upload/wd-upload.vue",
+        "line": 549,
+        "snippet": "uni.showToast({ title: '预览图片失败', icon: 'none' })"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.chooseImage",
+      "to": "wx.chooseImage",
+      "kind": "uni-wrapper",
+      "calls": 14,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/composables/useUpload.test.ts",
+        "line": 300,
+        "snippet": ";(global as any).uni.chooseImage = mockChooseImage"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getStorageSync",
+      "to": "wx.getStorageSync",
+      "kind": "uni-wrapper",
+      "calls": 13,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/locale/index.ts",
+        "line": 20,
+        "snippet": "locale: uni.getStorageSync('currentLang') || 'zh-CN',"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.setStorageSync",
+      "to": "wx.setStorageSync",
+      "kind": "uni-wrapper",
+      "calls": 12,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/hooks/useI18nSync.ts",
+        "line": 46,
+        "snippet": "uni.setStorageSync('currentLang', locale)"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.showModal",
+      "to": "wx.showModal",
+      "kind": "taro-wrapper",
+      "calls": 10,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/addressUpdate/index.js",
+        "line": 135,
+        "snippet": "Taro.showModal({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createSelectorQuery",
+      "to": "wx.createSelectorQuery",
+      "kind": "uni-wrapper",
+      "calls": 10,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-resize/wd-resize.vue",
+        "line": 74,
+        "snippet": "const query = uni.createSelectorQuery.in(proxy).select(`#${resizeId.value}`).boundingClientRect"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.navigateBack",
+      "to": "wx.navigateBack",
+      "kind": "taro-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/addressUpdate/model.js",
+        "line": 74,
+        "snippet": "Taro.navigateBack;"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.setNavigationBarTitle",
+      "to": "wx.setNavigationBarTitle",
+      "kind": "taro-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/detail/index.js",
+        "line": 86,
+        "snippet": "Taro.setNavigationBarTitle({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.request",
+      "to": "wx.request",
+      "kind": "uni-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//platforms/app-plus/feedback/feedback.vue",
+        "line": 202,
+        "snippet": "uni.request(fromData);"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.navigateTo",
+      "to": "wx.navigateTo",
+      "kind": "uni-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-cell.test.ts",
+        "line": 213,
+        "snippet": "expect(uni.navigateTo).toHaveBeenCalledWith({ url: to })"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getWindowInfo",
+      "to": "wx.getWindowInfo",
+      "kind": "uni-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//uni_modules/uni-table/components/uni-th/uni-th.vue",
+        "line": 116,
+        "snippet": "let widthCoe = uni.getWindowInfo.screenWidth / 750"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getImageInfo",
+      "to": "wx.getImageInfo",
+      "kind": "uni-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-upload/wd-upload.vue",
+        "line": 320,
+        "snippet": "uni.getImageInfo({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.setStorage",
+      "to": "wx.setStorage",
+      "kind": "uni-wrapper",
+      "calls": 7,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/hooks/useI18nSync.ts",
+        "line": 46,
+        "snippet": "uni.setStorageSync('currentLang', locale)"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.hideLoading",
+      "to": "wx.hideLoading",
+      "kind": "uni-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/services/images.js",
+        "line": 14,
+        "snippet": "uni.hideLoading?.;"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.vibrateShort",
+      "to": "wx.vibrateShort",
+      "kind": "uni-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//pages/API/vibrate/vibrate.vue",
+        "line": 33,
+        "snippet": "uni.vibrateShort({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.chooseMedia",
+      "to": "wx.chooseMedia",
+      "kind": "uni-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/composables/useUpload.ts",
+        "line": 237,
+        "snippet": "uni.chooseMedia({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.pageScrollTo",
+      "to": "wx.pageScrollTo",
+      "kind": "uni-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-backtop.test.ts",
+        "line": 241,
+        "snippet": "// 验证调用了 uni.pageScrollTo"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.getStorage",
+      "to": "wx.getStorage",
+      "kind": "taro-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/common.ts",
+        "line": 10,
+        "snippet": "Taro.getStorage({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.setStorage",
+      "to": "wx.setStorage",
+      "kind": "taro-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/common.ts",
+        "line": 75,
+        "snippet": "Taro.setStorage({ key: 'keywordsList', data: keywordsList })"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getFileInfo",
+      "to": "wx.getFileInfo",
+      "kind": "uni-wrapper",
+      "calls": 6,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//tests/images.test.js",
+        "line": 34,
+        "snippet": "globalThis.uni.getFileInfo = async  => ({ size: 2000000 });"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.removeStorageSync",
+      "to": "wx.removeStorageSync",
+      "kind": "taro-wrapper",
+      "calls": 5,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/common.ts",
+        "line": 85,
+        "snippet": "Taro.removeStorageSync('keywordsList')"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getMenuButtonBoundingClientRect",
+      "to": "wx.getMenuButtonBoundingClientRect",
+      "kind": "uni-wrapper",
+      "calls": 5,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-tour/wd-tour.vue",
+        "line": 429,
+        "snippet": "menuButtonInfo.value = uni.getMenuButtonBoundingClientRect || null"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.removeTabBarBadge",
+      "to": "wx.removeTabBarBadge",
+      "kind": "taro-wrapper",
+      "calls": 4,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/home/index.js",
+        "line": 33,
+        "snippet": "Taro.removeTabBarBadge({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.showLoading",
+      "to": "wx.showLoading",
+      "kind": "uni-wrapper",
+      "calls": 4,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/services/images.js",
+        "line": 10,
+        "snippet": "uni.showLoading?.({ title: '打开大图', mask: false });"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.showActionSheet",
+      "to": "wx.showActionSheet",
+      "kind": "uni-wrapper",
+      "calls": 4,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//platforms/app-plus/feedback/feedback.vue",
+        "line": 80,
+        "snippet": "uni.showActionSheet({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.uploadFile",
+      "to": "wx.uploadFile",
+      "kind": "uni-wrapper",
+      "calls": 4,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//platforms/app-plus/feedback/feedback.vue",
+        "line": 198,
+        "snippet": "uni.uploadFile(fromData);"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.setTabBarBadge",
+      "to": "wx.setTabBarBadge",
+      "kind": "taro-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/home/index.js",
+        "line": 28,
+        "snippet": "Taro.setTabBarBadge({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.request",
+      "to": "wx.request",
+      "kind": "taro-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/services/api.ts",
+        "line": 85,
+        "snippet": "return Taro.request(option)"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.reLaunch",
+      "to": "wx.reLaunch",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-grid-item/wd-grid-item.vue",
+        "line": 132,
+        "snippet": "uni.reLaunch({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.chooseVideo",
+      "to": "wx.chooseVideo",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/composables/useUpload.test.ts",
+        "line": 334,
+        "snippet": ";(global as any).uni.chooseVideo = mockChooseVideo"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.chooseFile",
+      "to": "wx.chooseFile",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/composables/useUpload.test.ts",
+        "line": 496,
+        "snippet": ";(global as any).uni.chooseFile = mockChooseFile"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.previewImage",
+      "to": "wx.previewImage",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-img.test.ts",
+        "line": 118,
+        "snippet": "expect(uni.previewImage).toHaveBeenCalledWith({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getDeviceInfo",
+      "to": "wx.getDeviceInfo",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//uni_modules/uni-load-more/components/uni-load-more/uni-load-more.vue",
+        "line": 41,
+        "snippet": "platform = uni.getDeviceInfo.platform"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getAppBaseInfo",
+      "to": "wx.getAppBaseInfo",
+      "kind": "uni-wrapper",
+      "calls": 3,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/common/util.ts",
+        "line": 820,
+        "snippet": "const appBaseInfo = uni.getAppBaseInfo"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.switchTab",
+      "to": "wx.switchTab",
+      "kind": "taro-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/detail/index.js",
+        "line": 199,
+        "snippet": "Taro.switchTab({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.switchTab",
+      "to": "wx.switchTab",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-grid-item/wd-grid-item.vue",
+        "line": 142,
+        "snippet": "uni.switchTab({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.json",
+      "to": "wx.json",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//docs/.vitepress/theme/composables/sponsor.ts",
+        "line": 15,
+        "snippet": "'https://sponsor.wot-ui.cn/wot-design-uni.json',"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.setLocale",
+      "to": "wx.setLocale",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/locale/index.ts",
+        "line": 28,
+        "snippet": "uni.setLocale(i18n.global.locale.value)"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createRewardedVideoAd",
+      "to": "wx.createRewardedVideoAd",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//pages/API/rewarded-video-ad/rewarded-video-ad.vue",
+        "line": 42,
+        "snippet": "var rewardedVideoAd = this.rewardedVideoAd = uni.createRewardedVideoAd(this.adOption);"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.chooseMessageFile",
+      "to": "wx.chooseMessageFile",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/composables/useUpload.test.ts",
+        "line": 455,
+        "snippet": "// ;(global as any).uni.chooseMessageFile = mockChooseMessageFile"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.canIUse",
+      "to": "wx.canIUse",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-watermark.test.ts",
+        "line": 9,
+        "snippet": "// 模拟 uni.canIUse"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createOffscreenCanvas",
+      "to": "wx.createOffscreenCanvas",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-watermark.test.ts",
+        "line": 18,
+        "snippet": "// 模拟 uni.createOffscreenCanvas"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.canvasToTempFilePath",
+      "to": "wx.canvasToTempFilePath",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-img-cropper.test.ts",
+        "line": 167,
+        "snippet": "expect(uni.canvasToTempFilePath).toHaveBeenCalled"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createIntersectionObserver",
+      "to": "wx.createIntersectionObserver",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//pages/API/intersection-observer/intersection-observer.vue",
+        "line": 27,
+        "snippet": "observer = uni.createIntersectionObserver(this);"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.authorize",
+      "to": "wx.authorize",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//pages/API/get-location/get-location.vue",
+        "line": 74,
+        "snippet": "uni.authorize({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createCanvasContext",
+      "to": "wx.createCanvasContext",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//components/u-charts/u-charts.js",
+        "line": 4607,
+        "snippet": "this.context = uni.createCanvasContext(opts.canvasId, opts.$this);"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.saveFile",
+      "to": "wx.saveFile",
+      "kind": "uni-wrapper",
+      "calls": 2,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//tests/images.test.js",
+        "line": 143,
+        "snippet": "globalThis.uni.saveFile = async  => { throw new Error('disk full'); };"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.makePhoneCall",
+      "to": "wx.makePhoneCall",
+      "kind": "taro-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "EasyTuan__taro-msparis",
+        "file": "EasyTuan__taro-msparis//src/pages/detail/index.js",
+        "line": 209,
+        "snippet": "Taro.makePhoneCall({"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.openDocument",
+      "to": "wx.openDocument",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/wd-upload/wd-upload.vue",
+        "line": 526,
+        "snippet": "uni.openDocument({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.wot",
+      "to": "wx.wot",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//docs/.vitepress/locales/zh-CN.ts",
+        "line": 87,
+        "snippet": "{ text: \"摸鱼插件\", link: 'https://my-uni.wot-ui.cn/' },"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.pages",
+      "to": "wx.pages",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//docs/.vitepress/theme/index.ts",
+        "line": 96,
+        "snippet": "if (window.location.hostname === 'wot-design-uni.pages.dev') {"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.redirectTo",
+      "to": "wx.redirectTo",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//tests/components/wd-cell.test.ts",
+        "line": 235,
+        "snippet": "expect(uni.redirectTo).toHaveBeenCalledWith({ url: to })"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.navigateBack",
+      "to": "wx.navigateBack",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/subPages/navbar/Index.vue",
+        "line": 79,
+        "snippet": "uni.navigateBack({})"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.connectSocket",
+      "to": "wx.connectSocket",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//pages/API/websocket-socketTask/websocket-socketTask.vue",
+        "line": 59,
+        "snippet": "this.socketTask = uni.connectSocket({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.createAnimation",
+      "to": "wx.createAnimation",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "dcloudio__hello-uniapp",
+        "file": "dcloudio__hello-uniapp//uni_modules/uni-transition/components/uni-transition/createAnimation.js",
+        "line": 14,
+        "snippet": "this.animation = uni.createAnimation({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.clearStorage",
+      "to": "wx.clearStorage",
+      "kind": "taro-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/services/api.ts",
+        "line": 71,
+        "snippet": "Taro.clearStorage"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.getBackgroundAudioManager",
+      "to": "wx.getBackgroundAudioManager",
+      "kind": "taro-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/decorators.ts",
+        "line": 34,
+        "snippet": "const backgroundAudioManager = Taro.getBackgroundAudioManager"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "Taro.removeStorage",
+      "to": "wx.removeStorage",
+      "kind": "taro-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "lsqy__taro-music",
+        "file": "lsqy__taro-music//src/utils/common.ts",
+        "line": 85,
+        "snippet": "Taro.removeStorageSync('keywordsList')"
+      },
+      "rationale": "Taro forwards its API surface to the underlying mini program host; Taro.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.setNavigationBarColor",
+      "to": "wx.setNavigationBarColor",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/composables/useNavigationAppearance.js",
+        "line": 10,
+        "snippet": "uni.setNavigationBarColor?.({"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.compressImage",
+      "to": "wx.compressImage",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/services/images.js",
+        "line": 123,
+        "snippet": "const result = await uni.compressImage({ src: path, quality, compressedWidth: width, compressedHeight: height });"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.hideKeyboard",
+      "to": "wx.hideKeyboard",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "pydaxing__shiyuan",
+        "file": "pydaxing__shiyuan//src/components/Sheet.vue",
+        "line": 70,
+        "snippet": "if (!dismissFocusedKeyboard) { releaseField; uni.hideKeyboard; }"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    },
+    {
+      "from": "uni.getSystemInfo",
+      "to": "wx.getSystemInfo",
+      "kind": "uni-wrapper",
+      "calls": 1,
+      "evidence": {
+        "repo": "Moonofweisheng__wot-design-uni",
+        "file": "Moonofweisheng__wot-design-uni//src/uni_modules/wot-design-uni/components/common/util.ts",
+        "line": 827,
+        "snippet": "console.warn('获取系统信息失败，降级使用uni.getSystemInfoSync:', error)"
+      },
+      "rationale": "uni-app forwards its API surface to the underlying mini program host; uni.<member> executes wx.<member> on WeChat."
+    }
+  ],
+  "suiteDynamic": [
+    {
+      "member": "navigateBack",
+      "kind": "suite-dynamic",
+      "to": "wx.navigateBack",
+      "evidence": [
+        {
+          "file": "cases/app-contract.js",
+          "line": 34,
+          "snippet": "await navigate(\"navigateBack\", { delta: 1 }, \"pages/suite/index\");"
+        },
+        {
+          "file": "cases/component-extra.js",
+          "line": 18,
+          "snippet": "await navigate(\"navigateBack\", { delta: 1 }, \"pages/suite/index\");"
+        },
+        {
+          "file": "cases/component-page.js",
+          "line": 64,
+          "snippet": "navigate(\"navigateBack\", { delta: 1 }, \"pages/suite/index\"),"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "navigateTo",
+      "kind": "suite-dynamic",
+      "to": "wx.navigateTo",
+      "evidence": [
+        {
+          "file": "cases/app-contract.js",
+          "line": 44,
+          "snippet": "await call(wx, \"navigateTo\", { url: \"/pages/not-declared/index\" });"
+        },
+        {
+          "file": "cases/component-page.js",
+          "line": 110,
+          "snippet": "navigate(\"navigateTo\", { url: \"/pages/comp-page/index?flag=true\" }, \"pages/comp-page/index\"),"
+        },
+        {
+          "file": "cases/render-modern.js",
+          "line": 173,
+          "snippet": "navigate(\"navigateTo\", { url: \"/pages/meta-page/index\" }, \"pages/meta-page/index\"),"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "canvasToTempFilePath",
+      "kind": "suite-dynamic",
+      "to": "wx.canvasToTempFilePath",
+      "evidence": [
+        {
+          "file": "cases/canvas-2d.js",
+          "line": 119,
+          "snippet": "const exported = await call(wx, \"canvasToTempFilePath\", {"
+        },
+        {
+          "file": "cases/extended.js",
+          "line": 122,
+          "snippet": "const exported = await call(wx, \"canvasToTempFilePath\", {"
+        },
+        {
+          "file": "cases/extended.js",
+          "line": 171,
+          "snippet": "const exported = await call(wx, \"canvasToTempFilePath\", { canvasId: \"swatch\", fileType: \"png\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getImageInfo",
+      "kind": "suite-dynamic",
+      "to": "wx.getImageInfo",
+      "evidence": [
+        {
+          "file": "cases/canvas-2d.js",
+          "line": 123,
+          "snippet": "const info = await call(wx, \"getImageInfo\", { src: exported.tempFilePath });"
+        },
+        {
+          "file": "cases/extended.js",
+          "line": 172,
+          "snippet": "const info = await call(wx, \"getImageInfo\", { src: exported.tempFilePath });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setPageOrientation",
+      "kind": "suite-dynamic",
+      "to": "wx.setPageOrientation",
+      "evidence": [
+        {
+          "file": "cases/component-lifetimes.js",
+          "line": 57,
+          "snippet": "await call(wx, \"setPageOrientation\", { orientation: \"landscape\" });"
+        },
+        {
+          "file": "cases/component-lifetimes.js",
+          "line": 60,
+          "snippet": "await call(wx, \"setPageOrientation\", { orientation: \"portrait\" });"
+        },
+        {
+          "file": "cases/component-lifetimes.js",
+          "line": 66,
+          "snippet": "await call(wx, \"setPageOrientation\", { orientation: \"portrait\" }).catch( => null);"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setStorage",
+      "kind": "suite-dynamic",
+      "to": "wx.setStorage",
+      "evidence": [
+        {
+          "file": "cases/data.js",
+          "line": 38,
+          "snippet": "await call(wx, \"setStorage\", { key, data: [\"x\", \"y\"] });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getStorage",
+      "kind": "suite-dynamic",
+      "to": "wx.getStorage",
+      "evidence": [
+        {
+          "file": "cases/data.js",
+          "line": 39,
+          "snippet": "return (await call(wx, \"getStorage\", { key })).data;"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "removeStorage",
+      "kind": "suite-dynamic",
+      "to": "wx.removeStorage",
+      "evidence": [
+        {
+          "file": "cases/data.js",
+          "line": 41,
+          "snippet": "await call(wx, \"removeStorage\", { key });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getLocation",
+      "kind": "suite-dynamic",
+      "to": "wx.getLocation",
+      "evidence": [
+        {
+          "file": "cases/device.js",
+          "line": 5,
+          "snippet": "const result = await call(wx, \"getLocation\", { type: \"wgs84\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "startAccelerometer",
+      "kind": "suite-dynamic",
+      "to": "wx.startAccelerometer",
+      "evidence": [
+        {
+          "file": "cases/device.js",
+          "line": 14,
+          "snippet": "await call(wx, \"startAccelerometer\", { interval: \"normal\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "stopAccelerometer",
+      "kind": "suite-dynamic",
+      "to": "wx.stopAccelerometer",
+      "evidence": [
+        {
+          "file": "cases/device.js",
+          "line": 26,
+          "snippet": "await call(wx, \"stopAccelerometer\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getBatteryInfo",
+      "kind": "suite-dynamic",
+      "to": "wx.getBatteryInfo",
+      "evidence": [
+        {
+          "file": "cases/device.js",
+          "line": 30,
+          "snippet": "const result = await call(wx, \"getBatteryInfo\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getRandomValues",
+      "kind": "suite-dynamic",
+      "to": "wx.getRandomValues",
+      "evidence": [
+        {
+          "file": "cases/extended.js",
+          "line": 60,
+          "snippet": "lengths.push((await call(wx, \"getRandomValues\", { length })).randomValues.byteLength);"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setClipboardData",
+      "kind": "suite-dynamic",
+      "to": "wx.setClipboardData",
+      "evidence": [
+        {
+          "file": "cases/extended.js",
+          "line": 147,
+          "snippet": "await call(wx, \"setClipboardData\", { data: \"suite-clip\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getClipboardData",
+      "kind": "suite-dynamic",
+      "to": "wx.getClipboardData",
+      "evidence": [
+        {
+          "file": "cases/extended.js",
+          "line": 148,
+          "snippet": "const result = await call(wx, \"getClipboardData\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "pageScrollTo",
+      "kind": "suite-dynamic",
+      "to": "wx.pageScrollTo",
+      "evidence": [
+        {
+          "file": "cases/extended.js",
+          "line": 154,
+          "snippet": "await call(wx, \"pageScrollTo\", { selector: \"#scroll-fixture\", duration: 0 });"
+        },
+        {
+          "file": "cases/extended.js",
+          "line": 161,
+          "snippet": "await call(wx, \"pageScrollTo\", { scrollTop: 0, duration: 0 }).catch( => null);"
+        },
+        {
+          "file": "cases/page-scroll.js",
+          "line": 8,
+          "snippet": "await call(wx, \"pageScrollTo\", { scrollTop: 0, duration: 0 }).catch( => null);"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getScreenBrightness",
+      "kind": "suite-dynamic",
+      "to": "wx.getScreenBrightness",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 44,
+          "snippet": "const { value } = await call(wx, \"getScreenBrightness\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "openBluetoothAdapter",
+      "kind": "suite-dynamic",
+      "to": "wx.openBluetoothAdapter",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 48,
+          "snippet": "await call(wx, \"openBluetoothAdapter\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getBluetoothAdapterState",
+      "kind": "suite-dynamic",
+      "to": "wx.getBluetoothAdapterState",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 50,
+          "snippet": "const state = await call(wx, \"getBluetoothAdapterState\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "closeBluetoothAdapter",
+      "kind": "suite-dynamic",
+      "to": "wx.closeBluetoothAdapter",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 53,
+          "snippet": "await call(wx, \"closeBluetoothAdapter\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "startWifi",
+      "kind": "suite-dynamic",
+      "to": "wx.startWifi",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 57,
+          "snippet": "await call(wx, \"startWifi\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getConnectedWifi",
+      "kind": "suite-dynamic",
+      "to": "wx.getConnectedWifi",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 59,
+          "snippet": "const result = await call(wx, \"getConnectedWifi\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "stopWifi",
+      "kind": "suite-dynamic",
+      "to": "wx.stopWifi",
+      "evidence": [
+        {
+          "file": "cases/hardware.js",
+          "line": 62,
+          "snippet": "await call(wx, \"stopWifi\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "request",
+      "kind": "suite-dynamic",
+      "to": "wx.request",
+      "evidence": [
+        {
+          "file": "cases/http.js",
+          "line": 22,
+          "snippet": "const { data } = await call(wx, \"request\", { url: endpoint + \"/echo\", data: { q: \"a b\" } });"
+        },
+        {
+          "file": "cases/http.js",
+          "line": 26,
+          "snippet": "const { data } = await call(wx, \"request\", {"
+        },
+        {
+          "file": "cases/http.js",
+          "line": 36,
+          "snippet": "async  => (await call(wx, \"request\", { url: endpoint + \"/missing\" })).statusCode,"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "uploadFile",
+      "kind": "suite-dynamic",
+      "to": "wx.uploadFile",
+      "evidence": [
+        {
+          "file": "cases/http.js",
+          "line": 69,
+          "snippet": "const result = await call(wx, \"uploadFile\", {"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "downloadFile",
+      "kind": "suite-dynamic",
+      "to": "wx.downloadFile",
+      "evidence": [
+        {
+          "file": "cases/http.js",
+          "line": 106,
+          "snippet": "const { tempFilePath } = await call(wx, \"downloadFile\", { url: endpoint + \"/bytes\" });"
+        },
+        {
+          "file": "cases/http.js",
+          "line": 125,
+          "snippet": "const response = await call(wx, \"downloadFile\", { url: endpoint + \"/bytes\" });"
+        },
+        {
+          "file": "cases/http.js",
+          "line": 199,
+          "snippet": "const response = await call(wx, \"downloadFile\", { url: endpoint + \"/large\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "startPullDownRefresh",
+      "kind": "suite-dynamic",
+      "to": "wx.startPullDownRefresh",
+      "evidence": [
+        {
+          "file": "cases/page-scroll.js",
+          "line": 58,
+          "snippet": "await call(wx, \"startPullDownRefresh\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "stopPullDownRefresh",
+      "kind": "suite-dynamic",
+      "to": "wx.stopPullDownRefresh",
+      "evidence": [
+        {
+          "file": "cases/page-scroll.js",
+          "line": 66,
+          "snippet": "await call(wx, \"stopPullDownRefresh\").catch( => null);"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getSystemInfo",
+      "kind": "suite-dynamic",
+      "to": "wx.getSystemInfo",
+      "evidence": [
+        {
+          "file": "cases/platform.js",
+          "line": 18,
+          "snippet": "const asyncInfo = await call(wx, \"getSystemInfo\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getNetworkType",
+      "kind": "suite-dynamic",
+      "to": "wx.getNetworkType",
+      "evidence": [
+        {
+          "file": "cases/platform.js",
+          "line": 22,
+          "snippet": "const response = await call(wx, \"getNetworkType\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "switchTab",
+      "kind": "suite-dynamic",
+      "to": "wx.switchTab",
+      "evidence": [
+        {
+          "file": "cases/route-boundaries.js",
+          "line": 119,
+          "snippet": "await call(wx, \"switchTab\", { url: \"/pages/suite/index\" }).catch( => null);"
+        },
+        {
+          "file": "cases/route-boundaries.js",
+          "line": 163,
+          "snippet": "await call(wx, \"switchTab\", { url: \"/pages/suite/index\" }).catch( => null);"
+        },
+        {
+          "file": "cases/route-boundaries.js",
+          "line": 212,
+          "snippet": "await call(wx, \"switchTab\", { url: \"/pages/suite/index\" }).catch( => null);"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "login",
+      "kind": "suite-dynamic",
+      "to": "wx.login",
+      "evidence": [
+        {
+          "file": "cases/services.js",
+          "line": 10,
+          "snippet": "const { code } = await call(wx, \"login\", { timeout: 8000 });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getSetting",
+      "kind": "suite-dynamic",
+      "to": "wx.getSetting",
+      "evidence": [
+        {
+          "file": "cases/services.js",
+          "line": 14,
+          "snippet": "const { authSetting } = await call(wx, \"getSetting\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getSystemInfoAsync",
+      "kind": "suite-dynamic",
+      "to": "wx.getSystemInfoAsync",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 18,
+          "snippet": "const result = await call(wx, \"getSystemInfoAsync\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "getStorageInfo",
+      "kind": "suite-dynamic",
+      "to": "wx.getStorageInfo",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 55,
+          "snippet": "const info = await call(wx, \"getStorageInfo\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "showNavigationBarLoading",
+      "kind": "suite-dynamic",
+      "to": "wx.showNavigationBarLoading",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 83,
+          "snippet": "const show = await call(wx, \"showNavigationBarLoading\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "hideNavigationBarLoading",
+      "kind": "suite-dynamic",
+      "to": "wx.hideNavigationBarLoading",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 84,
+          "snippet": "const hide = await call(wx, \"hideNavigationBarLoading\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "showLoading",
+      "kind": "suite-dynamic",
+      "to": "wx.showLoading",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 131,
+          "snippet": "const show = await call(wx, \"showLoading\", { title: \"Checking\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "hideLoading",
+      "kind": "suite-dynamic",
+      "to": "wx.hideLoading",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 132,
+          "snippet": "const hide = await call(wx, \"hideLoading\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "showToast",
+      "kind": "suite-dynamic",
+      "to": "wx.showToast",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 136,
+          "snippet": "const show = await call(wx, \"showToast\", { title: \"Checking\", icon: \"none\", duration: 500 });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "hideToast",
+      "kind": "suite-dynamic",
+      "to": "wx.hideToast",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 137,
+          "snippet": "const hide = await call(wx, \"hideToast\");"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setBackgroundColor",
+      "kind": "suite-dynamic",
+      "to": "wx.setBackgroundColor",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 161,
+          "snippet": "const color = await call(wx, \"setBackgroundColor\", {"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setBackgroundTextStyle",
+      "kind": "suite-dynamic",
+      "to": "wx.setBackgroundTextStyle",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 165,
+          "snippet": "const style = await call(wx, \"setBackgroundTextStyle\", { textStyle: \"light\" });"
+        }
+      ],
+      "rationale": "The suite calls wx.<member> through string-parameterised helpers (cases/support.js call, route-harness navigate); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "redirectTo",
+      "kind": "suite-dynamic",
+      "to": "wx.redirectTo",
+      "evidence": [
+        {
+          "file": "cases/route-boundaries.js",
+          "line": 80
+        }
+      ],
+      "rationale": "The suite calls wx.redirectTo through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "reLaunch",
+      "kind": "suite-dynamic",
+      "to": "wx.reLaunch",
+      "evidence": [
+        {
+          "file": "cases/route-boundaries.js",
+          "line": 39
+        }
+      ],
+      "rationale": "The suite calls wx.reLaunch through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "compressImage",
+      "kind": "suite-dynamic",
+      "to": "wx.compressImage",
+      "evidence": [
+        {
+          "file": "cases/image-info.js",
+          "line": 29
+        }
+      ],
+      "rationale": "The suite calls wx.compressImage through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "hideKeyboard",
+      "kind": "suite-dynamic",
+      "to": "wx.hideKeyboard",
+      "evidence": [
+        {
+          "file": "cases/inputs-driver.js",
+          "line": 74
+        }
+      ],
+      "rationale": "The suite calls wx.hideKeyboard through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setNavigationBarTitle",
+      "kind": "suite-dynamic",
+      "to": "wx.setNavigationBarTitle",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 124
+        }
+      ],
+      "rationale": "The suite calls wx.setNavigationBarTitle through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setNavigationBarColor",
+      "kind": "suite-dynamic",
+      "to": "wx.setNavigationBarColor",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 127
+        }
+      ],
+      "rationale": "The suite calls wx.setNavigationBarColor through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "setTabBarBadge",
+      "kind": "suite-dynamic",
+      "to": "wx.setTabBarBadge",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 174
+        }
+      ],
+      "rationale": "The suite calls wx.setTabBarBadge through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    },
+    {
+      "member": "removeTabBarBadge",
+      "kind": "suite-dynamic",
+      "to": "wx.removeTabBarBadge",
+      "evidence": [
+        {
+          "file": "cases/system.js",
+          "line": 175
+        }
+      ],
+      "rationale": "The suite calls wx.removeTabBarBadge through string-parameterised helpers (cases/support.js call, route-harness navigate, call2, or wx[method]); the static wx.<member> regex cannot see these call sites."
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "name": "AileeSung/veding-ui",
+  "kind": "component-lib",
+  "license": "MIT",
+  "commit": "5951a262155eb630d876506016f7298b0762c7fb",
+  "filesScanned": 103,
+  "fileCounts": {
+    "js": 26,
+    "template": 23,
+    "json": 28,
+    "wxs": 0
+  },
+  "wxApi": {
+    "showToast": 3,
+    "chooseMedia": 1,
+    "previewImage": 1,
+    "getLocation": 1
+  },
+  "wxApiFiles": {
+    "showToast": 3,
+    "chooseMedia": 1,
+    "previewImage": 1,
+    "getLocation": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 226,
+    "text": 125,
+    "image": 7,
+    "scroll-view": 3,
+    "input": 3,
+    "cover-view": 2,
+    "map": 1
+  },
+  "customComponents": {
+    "badge": 6,
+    "rating-star": 3,
+    "food-card": 2,
+    "notice-bar": 2,
+    "search-bar": 1,
+    "store-card": 1,
+    "order-item": 1,
+    "loading": 1,
+    "empty-state": 1,
+    "countdown": 1,
+    "address-picker": 1,
+    "sku-selector": 1,
+    "coupon-card": 1,
+    "tabs": 1,
+    "image-uploader": 1,
+    "stepper": 1,
+    "collapse": 1,
+    "pay-password": 1,
+    "location-picker": 1,
+    "group-buy-card": 1,
+    "delivery-tracking": 1,
+    "cart-bar": 1
+  },
+  "structuralTags": {
+    "slot": 2,
+    "block": 1
+  },
+  "directives": {
+    "wx:if": 61,
+    "bindtap": 43,
+    "wx:for": 15,
+    "wx:key": 15,
+    "data-*": 11,
+    "catchtap": 9,
+    "wx:elif": 6,
+    "wx:for-index": 5,
+    "bindchange": 5,
+    "wx:for-item": 4,
+    "bindclose": 4,
+    "bindinput": 3,
+    "bindconfirm": 3,
+    "bindfocus": 2,
+    "bindblur": 2,
+    "markers": 1,
+    "bindregionchange": 1,
+    "bindmarkertap": 1,
+    "bindsearch": 1,
+    "bindaddtocart": 1,
+    "bindtimeout": 1,
+    "bindselect": 1,
+    "bindcomplete": 1,
+    "bindlocate": 1,
+    "bindjoin": 1,
+    "bindstep": 1,
+    "bindcarttap": 1,
+    "bindcheckout": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1
+      }
+    },
+    "Component": {
+      "calls": 22,
+      "options": {
+        "options": 22,
+        "options.addGlobalClass": 22,
+        "properties": 22,
+        "data": 21,
+        "methods": 21,
+        "observers": 18,
+        "lifetimes": 13,
+        "options.multipleSlots": 3
+      }
+    },
+    "Page": {
+      "calls": 1,
+      "options": {
+        "data": 1,
+        "onLoad": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 23,
+    "component": 22,
+    "navigationBarTitleText": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

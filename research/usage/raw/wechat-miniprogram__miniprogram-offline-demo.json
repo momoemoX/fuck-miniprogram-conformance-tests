@@ -1,0 +1,73 @@
+{
+  "name": "wechat-miniprogram/miniprogram-offline-demo",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "079bb125b095314c8a9a61015419022d19cda313",
+  "filesScanned": 22,
+  "fileCounts": {
+    "js": 7,
+    "template": 2,
+    "json": 9,
+    "wxs": 0
+  },
+  "wxApi": {
+    "request": 3,
+    "createCacheManager": 1,
+    "navigateTo": 1
+  },
+  "wxApiFiles": {
+    "request": 3,
+    "createCacheManager": 1,
+    "navigateTo": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 17,
+    "rich-text": 2,
+    "image": 1
+  },
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {
+    "wx:if": 1,
+    "wx:for": 1,
+    "wx:key": 1,
+    "data-*": 1,
+    "bindtap": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1
+      }
+    },
+    "Page": {
+      "calls": 2,
+      "options": {
+        "data": 2,
+        "onLoad": 1,
+        "onShow": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "style": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "navigationBarTitleText": 2,
+    "usingComponents": 2
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

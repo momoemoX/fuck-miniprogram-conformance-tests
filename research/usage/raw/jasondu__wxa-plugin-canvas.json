@@ -1,0 +1,98 @@
+{
+  "name": "jasondu/wxa-plugin-canvas",
+  "kind": "component-lib",
+  "license": "Apache-2.0",
+  "commit": "ca7cf37c1c46eb992c5401952022ca9089b346b5",
+  "filesScanned": 21,
+  "fileCounts": {
+    "js": 5,
+    "template": 3,
+    "json": 8,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getSystemInfoSync": 2,
+    "showToast": 2,
+    "hideLoading": 2,
+    "env": 1,
+    "downloadFile": 1,
+    "getImageInfo": 1,
+    "createCanvasContext": 1,
+    "canvasToTempFilePath": 1,
+    "showLoading": 1,
+    "previewImage": 1
+  },
+  "wxApiFiles": {
+    "getSystemInfoSync": 2,
+    "showToast": 2,
+    "hideLoading": 2,
+    "env": 1,
+    "downloadFile": 1,
+    "getImageInfo": 1,
+    "createCanvasContext": 1,
+    "canvasToTempFilePath": 1,
+    "showLoading": 1,
+    "previewImage": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "env.USER_DATA_PATH": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "button": 3,
+    "view": 2,
+    "canvas": 1
+  },
+  "customComponents": {
+    "we-canvas": 1,
+    "poster": 1
+  },
+  "structuralTags": {
+    "slot": 1
+  },
+  "directives": {
+    "bindtap": 3,
+    "bindsuccess": 2,
+    "bindfail": 2
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "globalData": 1
+      }
+    },
+    "Component": {
+      "calls": 2,
+      "options": {
+        "properties": 2,
+        "created": 1,
+        "ready": 1
+      }
+    },
+    "Page": {
+      "calls": 1,
+      "options": {
+        "data": 1,
+        "onPosterSuccess": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1
+  },
+  "pageJsonKeys": {
+    "component": 2,
+    "usingComponents": 2
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

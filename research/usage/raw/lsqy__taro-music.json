@@ -1,0 +1,43 @@
+{
+  "name": "lsqy/taro-music",
+  "kind": "taro",
+  "license": "MIT",
+  "commit": "e729a9aef5797287dc26a37df10c8404641b43d6",
+  "filesScanned": 103,
+  "fileCounts": {
+    "js": 39,
+    "template": 0,
+    "json": 3,
+    "wxs": 0
+  },
+  "wxApi": {},
+  "wxApiFiles": {},
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {
+    "Taro.getStorageSync": 3,
+    "Taro.eventCenter": 2,
+    "Taro.setStorageSync": 1,
+    "Taro.clearStorage": 1,
+    "Taro.navigateTo": 1,
+    "Taro.request": 1,
+    "Taro.getStorage": 1,
+    "Taro.setStorage": 1,
+    "Taro.removeStorageSync": 1,
+    "Taro.getBackgroundAudioManager": 1
+  },
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

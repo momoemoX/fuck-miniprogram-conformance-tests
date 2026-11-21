@@ -1,0 +1,138 @@
+{
+  "name": "ucmao/mini-parse",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "ec936548e5c6ddd5526ec8e6d6411af24fcce91a",
+  "filesScanned": 25,
+  "fileCounts": {
+    "js": 11,
+    "template": 3,
+    "json": 6,
+    "wxs": 0
+  },
+  "wxApi": {
+    "showToast": 8,
+    "hideLoading": 7,
+    "navigateBack": 3,
+    "getWindowInfo": 2,
+    "getDeviceInfo": 2,
+    "showModal": 2,
+    "hideToast": 2,
+    "showLoading": 2,
+    "downloadFile": 2,
+    "previewImage": 1,
+    "navigateTo": 1,
+    "createSelectorQuery": 1,
+    "pageScrollTo": 1,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "reLaunch": 1,
+    "showActionSheet": 1,
+    "getClipboardData": 1,
+    "setClipboardData": 1,
+    "saveImageToPhotosAlbum": 1,
+    "saveVideoToPhotosAlbum": 1,
+    "request": 1
+  },
+  "wxApiFiles": {
+    "showToast": 8,
+    "hideLoading": 7,
+    "navigateBack": 3,
+    "getWindowInfo": 2,
+    "getDeviceInfo": 2,
+    "showModal": 2,
+    "hideToast": 2,
+    "showLoading": 2,
+    "downloadFile": 2,
+    "previewImage": 1,
+    "navigateTo": 1,
+    "createSelectorQuery": 1,
+    "pageScrollTo": 1,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "reLaunch": 1,
+    "showActionSheet": 1,
+    "getClipboardData": 1,
+    "setClipboardData": 1,
+    "saveImageToPhotosAlbum": 1,
+    "saveVideoToPhotosAlbum": 1,
+    "request": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 53,
+    "text": 32,
+    "button": 10,
+    "image": 9,
+    "cover-view": 4,
+    "video": 2,
+    "textarea": 1,
+    "input": 1
+  },
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {
+    "bindtap": 19,
+    "wx:if": 13,
+    "wx:for": 3,
+    "wx:key": 3,
+    "data-*": 3,
+    "bindinput": 2,
+    "binderror": 2,
+    "bindcontact": 1,
+    "bindfullscreenchange": 1,
+    "bindlongpress": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "async": 1,
+        "onLaunch": 1
+      }
+    },
+    "Page": {
+      "calls": 3,
+      "options": {
+        "data": 3,
+        "onLoad": 3,
+        "setNavSize": 1,
+        "onShow": 1,
+        "onHide": 1,
+        "onUnload": 1,
+        "onInput": 1,
+        "doPaste": 1,
+        "async": 1,
+        "onSubmit": 1,
+        "closeVideo": 1,
+        "onFullScreenChange": 1,
+        "onShareAppMessage": 1,
+        "onShareTimeline": 1,
+        "onSaveTap": 1,
+        "onCopyTitle": 1,
+        "onVideoError": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "lazyCodeLoading": 1,
+    "style": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 3,
+    "navigationStyle": 3,
+    "navigationBarTitleText": 2,
+    "navigationBarTextStyle": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

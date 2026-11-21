@@ -1,0 +1,100 @@
+{
+  "name": "ahonn/weapp-one",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "481b7f5de989959b66b4630c6c63ad3997dc6535",
+  "filesScanned": 78,
+  "fileCounts": {
+    "js": 18,
+    "template": 22,
+    "json": 1,
+    "wxs": 0
+  },
+  "wxApi": {
+    "navigateTo": 13,
+    "setNavigationBarTitle": 12,
+    "playBackgroundAudio": 3,
+    "pauseBackgroundAudio": 3,
+    "showToast": 1,
+    "request": 1,
+    "hideToast": 1
+  },
+  "wxApiFiles": {
+    "navigateTo": 13,
+    "setNavigationBarTitle": 12,
+    "playBackgroundAudio": 3,
+    "pauseBackgroundAudio": 3,
+    "showToast": 1,
+    "request": 1,
+    "hideToast": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 117,
+    "text": 58,
+    "image": 23,
+    "swiper-item": 7,
+    "scroll-view": 4,
+    "swiper": 4,
+    "video": 1
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "template": 15,
+    "block": 10,
+    "import": 10,
+    "include": 3
+  },
+  "directives": {
+    "data-*": 19,
+    "bindtap": 13,
+    "wx:for": 12,
+    "wx:key": 12,
+    "wx:if": 8,
+    "bindchange": 3,
+    "wx:for-index": 3,
+    "bindscrolltolower": 1
+  },
+  "frameworkOptions": {
+    "Page": {
+      "calls": 14,
+      "options": {
+        "data": 14,
+        "onLoad": 14,
+        "onReady": 12,
+        "handleChange": 3,
+        "togglePlay": 3,
+        "handleTap": 2,
+        "playMusic": 2,
+        "pauseMusic": 2,
+        "switchContent": 2,
+        "tapEssay": 2,
+        "tapSerial": 2,
+        "tapQuestion": 2,
+        "setType": 1,
+        "getMonthly": 1,
+        "getVols": 1,
+        "getMovies": 1,
+        "getDetail": 1,
+        "getMusics": 1,
+        "playAudio": 1,
+        "pauseAudio": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "tabBar": 1
+  },
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "YinkaiYu/topology-gomoku",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "c51faca63a81249c730b2cb8b17231c71730dc7d",
+  "filesScanned": 95,
+  "fileCounts": {
+    "js": 43,
+    "template": 0,
+    "json": 17,
+    "wxs": 0
+  },
+  "wxApi": {},
+  "wxApiFiles": {},
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

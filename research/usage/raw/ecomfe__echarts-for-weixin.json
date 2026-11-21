@@ -1,0 +1,109 @@
+{
+  "name": "ecomfe/echarts-for-weixin",
+  "kind": "component-lib",
+  "license": "BSD-3-Clause",
+  "commit": "82e6cdfe5347265c04cced222bd6398dcb6eb279",
+  "filesScanned": 139,
+  "fileCounts": {
+    "js": 30,
+    "template": 26,
+    "json": 29,
+    "wxs": 0
+  },
+  "wxApi": {
+    "getSystemInfoSync": 3,
+    "createSelectorQuery": 3,
+    "createCanvasContext": 2,
+    "canvasToTempFilePath": 2,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "login": 1,
+    "getSetting": 1,
+    "getUserInfo": 1,
+    "navigateTo": 1,
+    "saveImageToPhotosAlbum": 1
+  },
+  "wxApiFiles": {
+    "getSystemInfoSync": 3,
+    "createSelectorQuery": 3,
+    "createCanvasContext": 2,
+    "canvasToTempFilePath": 2,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "login": 1,
+    "getSetting": 1,
+    "getUserInfo": 1,
+    "navigateTo": 1,
+    "saveImageToPhotosAlbum": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 34,
+    "text": 14,
+    "canvas": 3,
+    "button": 3,
+    "image": 1
+  },
+  "customComponents": {
+    "ec-canvas": 24
+  },
+  "structuralTags": {},
+  "directives": {
+    "wx:if": 4,
+    "bindtap": 4,
+    "bindinit": 2,
+    "bindtouchstart": 2,
+    "bindtouchmove": 2,
+    "bindtouchend": 2,
+    "wx:for": 2,
+    "wx:for-item": 2,
+    "wx:key": 2,
+    "data-*": 2
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "globalData": 1
+      }
+    },
+    "Component": {
+      "calls": 1,
+      "options": {
+        "properties": 1,
+        "data": 1,
+        "ready": 1,
+        "methods": 1
+      }
+    },
+    "Page": {
+      "calls": 25,
+      "options": {
+        "data": 25,
+        "onReady": 25,
+        "onShareAppMessage": 24,
+        "init": 1,
+        "dispose": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "window": 1,
+    "sitemapLocation": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 24,
+    "component": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

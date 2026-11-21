@@ -1,0 +1,49 @@
+{
+  "name": "EasyTuan/taro-msparis",
+  "kind": "taro",
+  "license": "MIT",
+  "commit": "e64ce67a0fda7cb0a4f77313dba307e64d3ee735",
+  "filesScanned": 88,
+  "fileCounts": {
+    "js": 50,
+    "template": 0,
+    "json": 3,
+    "wxs": 0
+  },
+  "wxApi": {},
+  "wxApiFiles": {},
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {
+    "Taro.showToast": 14,
+    "Taro.getStorageSync": 13,
+    "Taro.navigateTo": 11,
+    "Taro.getEnv": 9,
+    "Taro.ENV_TYPE": 9,
+    "Taro.showModal": 4,
+    "Taro.removeTabBarBadge": 4,
+    "Taro.setStorageSync": 4,
+    "Taro.removeStorageSync": 4,
+    "Taro.navigateBack": 3,
+    "Taro.setTabBarBadge": 3,
+    "Taro.switchTab": 2,
+    "Taro.render": 1,
+    "Taro.setNavigationBarTitle": 1,
+    "Taro.makePhoneCall": 1,
+    "Taro.request": 1
+  },
+  "builtinComponents": {},
+  "customComponents": {},
+  "structuralTags": {},
+  "directives": {},
+  "frameworkOptions": {},
+  "appJsonKeys": {},
+  "pageJsonKeys": {},
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

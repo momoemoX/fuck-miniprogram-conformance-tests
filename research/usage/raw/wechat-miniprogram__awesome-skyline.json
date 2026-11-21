@@ -1,0 +1,177 @@
+{
+  "name": "wechat-miniprogram/awesome-skyline",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "4789c045ccb9535373d07029ec94926b168b2002",
+  "filesScanned": 216,
+  "fileCounts": {
+    "js": 64,
+    "template": 33,
+    "json": 74,
+    "wxs": 0
+  },
+  "wxApi": {
+    "worklet": 25,
+    "getSystemInfoSync": 13,
+    "getMenuButtonBoundingClientRect": 9,
+    "navigateBack": 8,
+    "getSystemInfo": 7,
+    "navigateTo": 4,
+    "router": 4,
+    "vibrateShort": 3,
+    "onThemeChange": 2,
+    "offThemeChange": 2,
+    "switchTab": 1,
+    "showModal": 1,
+    "getWindowInfo": 1,
+    "createSelectorQuery": 1
+  },
+  "wxApiFiles": {
+    "worklet": 25,
+    "getSystemInfoSync": 13,
+    "getMenuButtonBoundingClientRect": 9,
+    "navigateBack": 8,
+    "getSystemInfo": 7,
+    "navigateTo": 4,
+    "router": 4,
+    "vibrateShort": 3,
+    "onThemeChange": 2,
+    "offThemeChange": 2,
+    "switchTab": 1,
+    "showModal": 1,
+    "getWindowInfo": 1,
+    "createSelectorQuery": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {
+    "worklet.shared": 6,
+    "worklet.runOnJS": 3,
+    "router.addRouteBuilder": 2,
+    "worklet.runOnUI": 2,
+    "worklet.Easing.bezier": 1,
+    "router.getRouteContext": 1,
+    "worklet.timing": 1
+  },
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 287,
+    "text": 65,
+    "image": 41,
+    "scroll-view": 17,
+    "swiper-item": 7,
+    "swiper": 6,
+    "input": 1,
+    "map": 1
+  },
+  "customComponents": {
+    "sticky-section": 6,
+    "sticky-header": 6,
+    "share-element": 6,
+    "vertical-drag-gesture-handler": 6,
+    "pan-gesture-handler": 6,
+    "grid-view": 3,
+    "list-view": 2,
+    "address-book": 1,
+    "album-image": 1,
+    "scale-gesture-handler": 1,
+    "preview-home": 1,
+    "preview-list": 1,
+    "double-tap-gesture-handler": 1,
+    "horizontal-drag-gesture-handler": 1,
+    "tap-gesture-handler": 1,
+    "preview-image": 1,
+    "album": 1,
+    "previewer": 1,
+    "category-list": 1,
+    "card": 1
+  },
+  "structuralTags": {
+    "block": 41,
+    "slot": 22,
+    "navigation-bar": 10,
+    "import": 2,
+    "template": 2,
+    "root-portal": 1
+  },
+  "directives": {
+    "wx:for": 34,
+    "wx:key": 34,
+    "wx:if": 23,
+    "bindtap": 20,
+    "data-*": 13,
+    "wx:for-item": 8,
+    "bindload": 3,
+    "bindchange": 3,
+    "bindback": 2,
+    "wx:for-index": 2,
+    "bindscroll": 1,
+    "catchtouchstart": 1,
+    "catchtouchmove": 1,
+    "catchtouchend": 1,
+    "bindbeforerender": 1,
+    "bindtapimage": 1,
+    "bindrender": 1,
+    "bindrefresherpulling": 1,
+    "bindrefresherrefresh": 1,
+    "bindrefresherrestore": 1,
+    "bindrefresherabort": 1,
+    "bindrefresherstatuschange": 1,
+    "bindtouchend": 1
+  },
+  "frameworkOptions": {
+    "Component": {
+      "calls": 28,
+      "options": {
+        "data": 23,
+        "lifetimes": 21,
+        "properties": 19,
+        "methods": 18,
+        "options": 10,
+        "options.multipleSlots": 7,
+        "attached": 7,
+        "observers": 6,
+        "options.virtualHost": 3,
+        "behaviors": 1,
+        "options.addGlobalClass": 1,
+        "options.pureDataPattern": 1
+      }
+    },
+    "Page": {
+      "calls": 4,
+      "options": {
+        "data": 4,
+        "onLoad": 3,
+        "back": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 11,
+    "window": 11,
+    "style": 11,
+    "renderer": 11,
+    "rendererOptions": 11,
+    "lazyCodeLoading": 11,
+    "sitemapLocation": 11,
+    "componentFramework": 10,
+    "appBar": 1
+  },
+  "pageJsonKeys": {
+    "usingComponents": 32,
+    "componentFramework": 19,
+    "component": 17,
+    "disableScroll": 12,
+    "navigationStyle": 12,
+    "addGlobalClass": 7,
+    "renderer": 5,
+    "backgroundColorContent": 2,
+    "styleIsolation": 1
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}

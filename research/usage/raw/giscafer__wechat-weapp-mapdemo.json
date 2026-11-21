@@ -1,0 +1,93 @@
+{
+  "name": "giscafer/wechat-weapp-mapdemo",
+  "kind": "native",
+  "license": "MIT",
+  "commit": "538b40f0589742572a4ea1031783296b286d4aa8",
+  "filesScanned": 49,
+  "fileCounts": {
+    "js": 8,
+    "template": 5,
+    "json": 6,
+    "wxs": 0
+  },
+  "wxApi": {
+    "openLocation": 3,
+    "login": 2,
+    "getUserInfo": 2,
+    "navigateTo": 2,
+    "getLocation": 2,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "createMapContext": 1
+  },
+  "wxApiFiles": {
+    "openLocation": 3,
+    "login": 2,
+    "getUserInfo": 2,
+    "navigateTo": 2,
+    "getLocation": 2,
+    "getStorageSync": 1,
+    "setStorageSync": 1,
+    "createMapContext": 1
+  },
+  "wxApiNonSurface": {},
+  "wxApiNonSurfaceFiles": {},
+  "wxApiChains": {},
+  "otherApi": {},
+  "builtinComponents": {
+    "view": 7,
+    "text": 6,
+    "image": 2,
+    "map": 2
+  },
+  "customComponents": {},
+  "structuralTags": {
+    "block": 1
+  },
+  "directives": {
+    "bindtap": 3,
+    "markers": 2,
+    "wx:for-items": 1,
+    "wx:for-item": 1,
+    "bindcontroltap": 1,
+    "bindmarkertap": 1,
+    "bindregionchange": 1
+  },
+  "frameworkOptions": {
+    "App": {
+      "calls": 1,
+      "options": {
+        "onLaunch": 1,
+        "getUserInfo": 1,
+        "globalData": 1
+      }
+    },
+    "Page": {
+      "calls": 5,
+      "options": {
+        "data": 5,
+        "onLoad": 4,
+        "onReady": 2,
+        "bindViewTap": 1,
+        "clickName": 1,
+        "onButtonTap": 1,
+        "regionchange": 1
+      }
+    }
+  },
+  "appJsonKeys": {
+    "pages": 1,
+    "tabBar": 1,
+    "window": 1,
+    "debug": 1
+  },
+  "pageJsonKeys": {
+    "navigationBarTitleText": 4
+  },
+  "wxs": {
+    "tags": 0,
+    "modules": 0,
+    "src": 0,
+    "files": 0
+  }
+}
