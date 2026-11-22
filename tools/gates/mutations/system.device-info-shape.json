@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      wx.getDeviceInfo = () => ({ brand: \"\", model: \"\", system: \"\", platform: \"mutated\", memorySize: 0 });\n    }",
+  "why": "Every descriptive field is empty and platform is outside the enum, so the non-empty string and enum checks the case asserts all fail."
+}

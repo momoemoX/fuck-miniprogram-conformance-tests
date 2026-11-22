@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-editor\"",
+  "replace": "id=\"d-editor\" read-only=\"{{true}}\"",
+  "why": "The editor default cell now sets read-only to a non-default value, so the documented default the case reads back no longer matches."
+}

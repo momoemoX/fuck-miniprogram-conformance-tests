@@ -1,0 +1,6 @@
+{
+  "file": "pages/receiver/index.js",
+  "find": "probe.receiverReady(this.getOpenerEventChannel());",
+  "replace": "probe.receiverReady({ emit() {}, on() {}, once() {}, off() {} });",
+  "why": "The receiver page hands a detached stand-in to the probe instead of the opener's EventChannel, so no queued or live message reaches the receiver."
+}

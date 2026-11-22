@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-slider\"",
+  "replace": "id=\"d-slider\" min=\"7\"",
+  "why": "The slider default cell now sets min to a non-default value, so the documented default the case reads back no longer matches."
+}

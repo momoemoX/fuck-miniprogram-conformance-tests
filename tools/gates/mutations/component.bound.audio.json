@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "src=\"{{values['audio'].src}}\"",
+  "replace": "src=\"mutated\"",
+  "why": "The audio bound cell receives a literal instead of the bound src, so the attribute value the case reads back no longer matches the bound fixture."
+}

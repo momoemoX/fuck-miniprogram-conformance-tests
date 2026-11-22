@@ -1,11 +1,13 @@
 // Merges verified case results from a suite report into the 3.7.12 observation record.
 //
-//   node tools/gates/record.cjs --report .scratch/run-X.json --ids case.a,case.b
+//   node tools/gates/record.cjs --report .scratch/run-X.json --ids case.a,case.b [--profile native-tabbar]
 //
 // Every requested id must exist in the report with status PASS, must not already be
 // recorded (existing observations are never overwritten), and its expected/actual pair
-// must be JSON that matches (same semantics as tools/reference.cjs). On success the
-// observations file is rewritten and fixtures/reference.js regenerated.
+// must be JSON that matches (same semantics as tools/reference.cjs). --profile records
+// the app configuration the observation came from, so a case that only runs in a derived
+// project copy (tools/profiles/build.cjs) carries that provenance with its baseline.
+// On success the observations file is rewritten and fixtures/reference.js regenerated.
 const fs = require("fs");
 const path = require("path");
 const { spawnSync } = require("child_process");
@@ -59,6 +61,7 @@ const wanted = idsOption
       .filter(Boolean)
   : null;
 if (!wanted || !wanted.length) fail("pass --ids case.a,case.b (at least one id)");
+const profile = option("profile", null);
 
 const report = JSON.parse(fs.readFileSync(path.resolve(reportPath), "utf8"));
 const results = report && report.report && report.report.results;
@@ -92,6 +95,7 @@ for (const id of wanted) {
       status: "PASS",
       expected: JSON.stringify(expected),
       actual: JSON.stringify(actual),
+      ...(profile && profile !== true ? { profile: String(profile) } : {}),
     });
   } catch (error) {
     errors.push(id + ": expected/actual are not JSON (" + error.message + ")");

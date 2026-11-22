@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-form\"",
+  "replace": "id=\"d-form\" report-submit=\"{{true}}\"",
+  "why": "The form default cell now sets report-submit to a non-default value, so the documented default the case reads back no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-cover-view\"",
+  "replace": "id=\"d-cover-view\" scroll-top=\"6\"",
+  "why": "The cover-view default cell now sets scroll-top to a non-default value, so the documented default the case reads back no longer matches."
+}

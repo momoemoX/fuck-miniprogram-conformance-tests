@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-canvas\"",
+  "replace": "id=\"d-canvas\" type=\"mutated\"",
+  "why": "The canvas default cell now sets type to a non-default value, so the documented default the case reads back no longer matches."
+}

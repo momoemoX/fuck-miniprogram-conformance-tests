@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "scroll-x=\"{{values['scroll-view'].scrollX}}\"",
+  "replace": "scroll-x=\"{{false}}\"",
+  "why": "The scroll-view bound cell receives a literal instead of the bound scroll-x, so the attribute value the case reads back no longer matches the bound fixture."
+}

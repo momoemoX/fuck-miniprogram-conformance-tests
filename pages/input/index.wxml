@@ -2,14 +2,14 @@
   <view>Enter lime, select Red, check Peel, turn the switch on, then submit.</view>
   <form bindsubmit="submit">
     <input id="typed-input" name="fruit" placeholder="Fruit" bindinput="input"/>
-    <radio-group name="color"><label><radio value="red"/>Red</label></radio-group>
-    <checkbox-group name="parts"><label><checkbox value="peel"/>Peel</label></checkbox-group>
-    <switch name="enabled"/>
+    <radio-group name="color"><label><radio id="radio-red" value="red"/>Red</label></radio-group>
+    <checkbox-group name="parts"><label><checkbox id="checkbox-peel" value="peel"/>Peel</label></checkbox-group>
+    <switch id="switch-enabled" name="enabled"/>
     <form-field-probe/>
-    <button form-type="submit">Check form</button>
+    <button id="submit-form" form-type="submit">Check form</button>
   </form>
   <view>Press and hold the button below until it records a long press, then release.</view>
-  <button bindtouchstart="start" bindlongpress="hold" bindtouchend="end">Hold</button>
+  <button id="hold-button" bindtouchstart="start" bindlongpress="hold" bindtouchend="end">Hold</button>
   <view>Automation-only fields: type, move the caret, press Enter, click reset, then record.</view>
   <button id="show-modal" bindtap="showModal">Show modal</button>
   <button id="show-sheet" bindtap="showSheet">Show sheet</button>
@@ -31,8 +31,8 @@
       <label><radio value="r2"/></label>
     </radio-group>
     <slider name="amount" value="25" min="0" max="100"/>
-    <button form-type="reset">Reset defaults</button>
-    <button form-type="submit">Submit reset form</button>
+    <button id="reset-form" form-type="reset">Reset defaults</button>
+    <button id="submit-reset" form-type="submit">Submit reset form</button>
   </form>
   <view wx:for="{{rows}}" wx:key="id">
     <view>{{item.id}}: {{item.status}}</view><view>{{item.detail}}</view>

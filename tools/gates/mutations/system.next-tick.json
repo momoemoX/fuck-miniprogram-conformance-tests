@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  // nextTick runs synchronously, so the tick lands before the code that follows it.\n  if (typeof wx.nextTick === \"function\") wx.nextTick = (fn) => { try { fn(); } catch (error) {} };\n}",
+  "why": "Fault injection of nextTick: the callback runs synchronously, so the documented sync-then-tick ordering the case asserts is inverted."
+}

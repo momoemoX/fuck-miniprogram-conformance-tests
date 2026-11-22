@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.getStorageInfoSync === \"function\") {\n    wx.getStorageInfoSync = () => ({ currentSize: 0, limitSize: 1, keys: [] });\n  }\n}",
+  "why": "Fault injection of the storage quota report: the advertised limit drops to 1 KB, so the payload the case expects to store is rejected and the success/failure pair no longer matches."
+}

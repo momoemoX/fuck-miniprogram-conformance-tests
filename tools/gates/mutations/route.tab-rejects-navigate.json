@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  // The rejected navigation is degraded to a completion without a failure callback.\n  if (typeof wx.navigateTo === \"function\") {\n    const original = wx.navigateTo.bind(wx);\n    wx.navigateTo = (options) => {\n      if (options && String(options.url || \"\").indexOf(\"/pages/tab/index\") !== -1) {\n        if (options.complete) options.complete({ errMsg: \"navigateTo:fail injected\" });\n        return undefined;\n      }\n      return original(options);\n    };\n  }\n}",
+  "why": "Fault injection on the rejected navigation: the call completes without delivering the failure callback, so the fail/complete event pair the case asserts is truncated while the page stack stays untouched."
+}

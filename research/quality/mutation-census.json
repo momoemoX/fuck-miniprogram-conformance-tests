@@ -1,0 +1,4261 @@
+{
+  "generatedAt": "2026-11-22T07:37:59.362Z",
+  "windowHours": 0,
+  "method": "Mutation verdicts collected from .scratch/verify-*.json. caught = the case FAILed with its own mutation applied while the sentinel passed; weak = it still passed, so the injection missed the assertion; weak-known = the same, for a case registered in research/quality/weak-cases.json as a negative assertion that no fixture change can flip; inconclusive = the batch could not apply it, the run was interrupted, or the sentinel failed; gate-pass = an isolated full gate (stability + order + mutation) passed for that case.",
+  "scanned": 99,
+  "summary": {
+    "caught": 691,
+    "weak-known": 3,
+    "gate-pass": 14
+  },
+  "cases": [
+    {
+      "id": "component.instance-data",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "event.bubble",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "event.catch",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "channel.queued-order",
+      "verdict": "caught",
+      "run": "2026-11-22T02:23:52.349Z",
+      "report": "verify-2026-11-22T02-23-19-261Z.json"
+    },
+    {
+      "id": "channel.once",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "channel.off-listener",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "channel.off-all-listeners",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "channel.reverse-direction",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "error.observer-recovers",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "error.event-handler-continues",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "error.detached-recovers",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "error.api-callback-complete",
+      "verdict": "caught",
+      "run": "2026-11-22T03:55:36.916Z",
+      "report": "verify-2026-11-22T03-55-16-122Z.json"
+    },
+    {
+      "id": "error.component-error-lifetime",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "error.app-onerror-hook",
+      "verdict": "caught",
+      "run": "2026-11-22T05:01:22.435Z",
+      "report": "verify-2026-11-22T04-57-50-775Z.json"
+    },
+    {
+      "id": "error.app-unhandledrejection-hook",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "error.unhandled-rejection",
+      "verdict": "caught",
+      "run": "2026-11-22T03:52:36.895Z",
+      "report": "verify-2026-11-22T03-46-30-026Z.json"
+    },
+    {
+      "id": "app.launch-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "app.launch-pages-empty",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "app.launch-options-shape",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "app.enter-options-path",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "app.foreground-stable-during-navigation",
+      "verdict": "weak-known",
+      "run": "2026-11-22T04:13:44.764Z",
+      "report": "verify-2026-11-22T04-11-38-194Z.json"
+    },
+    {
+      "id": "app.page-not-found-not-fired",
+      "verdict": "weak-known",
+      "run": "2026-11-22T04:13:44.764Z",
+      "report": "verify-2026-11-22T04-11-38-194Z.json"
+    },
+    {
+      "id": "app.identity-across-pages",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "module.relative-parent",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "module.shared-mutation",
+      "verdict": "caught",
+      "run": "2026-11-22T05:04:13.914Z",
+      "report": "verify-2026-11-22T05-01-22-559Z.json"
+    },
+    {
+      "id": "module.reverse-shared-mutation",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.replaced-exports",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.function-export",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.function-property",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.constructor-identity",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.constructor-instance-state",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.explicit-directory-index",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.cycle-partial-exports",
+      "verdict": "caught",
+      "run": "2026-11-22T05:07:35.331Z",
+      "report": "verify-2026-11-22T05-04-14-047Z.json"
+    },
+    {
+      "id": "module.cycle-reference",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "module.failure-first",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "module.failure-repeat",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "lifecycle.initial-order",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.push-order",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.back-order",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.hidden-page-retained",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.multi-back",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.redirect-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.query-encoded-values",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.same-route-new-instance",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.failed-navigation-preserves-page",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "lifecycle.reopen-creates-fresh-page",
+      "verdict": "caught",
+      "run": "2026-11-22T02:30:16.963Z",
+      "report": "verify-2026-11-22T02-28-16-316Z.json"
+    },
+    {
+      "id": "wxs.state.same-template-shared",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "wxs.state.instance-isolated",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "wxs.state.persist-across-renders",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "wxs.state.remount-fresh",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "wxs.state.page-component-isolated",
+      "verdict": "caught",
+      "run": "2026-11-22T05:10:55.896Z",
+      "report": "verify-2026-11-22T05-07-35-438Z.json"
+    },
+    {
+      "id": "wxs.state.page-fresh-and-retained",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "input.focus-events",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "input.value-binding-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "component.page-lifetimes",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "component.instance-fields",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "slot.multi-instance-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "scroll.bindscroll-detail",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "scroll.into-view-target",
+      "verdict": "caught",
+      "run": "2026-11-22T05:13:44.418Z",
+      "report": "verify-2026-11-22T05-10-56-033Z.json"
+    },
+    {
+      "id": "observer.intersection-toggle",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "observer.relative-to-selector",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "observer.relative-to-margins",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "observer.custom-thresholds",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "observer.initial-ratio",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "observer.observe-all",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "page.scroll-events",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "page.reach-bottom",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "ui.pull-down-refresh",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "page.data-path-update",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "page.callback-after-render",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "component.defaults",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "component.lifetime-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "behavior.inherited-method",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "behavior.membership",
+      "verdict": "caught",
+      "run": "2026-11-22T05:16:35.449Z",
+      "report": "verify-2026-11-22T05-13-44-537Z.json"
+    },
+    {
+      "id": "observer.multi-field",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "observer.deep-path",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "component.select-all",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "component.scoped-query",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "component.parent-property",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "query.no-match",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "query.rect",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "query.typed-dataset",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "query.batch-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "wxml.list-index",
+      "verdict": "caught",
+      "run": "2026-11-22T05:19:57.446Z",
+      "report": "verify-2026-11-22T05-16-35-587Z.json"
+    },
+    {
+      "id": "wxml.list-reorder",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "wxml.conditional",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "wxml.template-import",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "wxml.include-scope",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "wxs.module-call",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "component.detach",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "slot.named-projection",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "slot.dynamic-name",
+      "verdict": "caught",
+      "run": "2026-11-22T05:22:42.733Z",
+      "report": "verify-2026-11-22T05-19-57-591Z.json"
+    },
+    {
+      "id": "module.shared-exports",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "event.default-local",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "event.detail-payload",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "event.capture-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "query.native-properties",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "query.missing-component",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "render.hidden-toggle",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "observer.media-match",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "relation.child-membership",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "relation.parent-identity",
+      "verdict": "caught",
+      "run": "2026-11-22T05:25:28.140Z",
+      "report": "verify-2026-11-22T05-22-42-921Z.json"
+    },
+    {
+      "id": "relation.linked-callbacks",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "relation.unlink",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "relation.reinsert",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "generic.default",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "generic.override",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "generic.update",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "generic.owner",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "style.isolated",
+      "verdict": "caught",
+      "run": "2026-11-22T05:28:14.580Z",
+      "report": "verify-2026-11-22T05-25-28-284Z.json"
+    },
+    {
+      "id": "style.apply-shared",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "style.external-class",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.property-defaults",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.array-default-isolation",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.object-default-isolation",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.property-data-view",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.parent-bound-property",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.property-observer-values",
+      "verdict": "caught",
+      "run": "2026-11-22T05:31:02.420Z",
+      "report": "verify-2026-11-22T05-28-14-724Z.json"
+    },
+    {
+      "id": "contract.observer-batch",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-same-value",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-unrelated",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-nested-update",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-parent-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-array-index",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.observer-array-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.setdata-before-return",
+      "verdict": "caught",
+      "run": "2026-11-22T05:34:58.819Z",
+      "report": "verify-2026-11-22T05-31-02-565Z.json"
+    },
+    {
+      "id": "contract.setdata-render-callback",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.path-preserves-siblings",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.array-preserves-other-index",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-data-merge",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-method-priority",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-inherited-method",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-transitive-membership",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-lifetime-order",
+      "verdict": "caught",
+      "run": "2026-11-22T05:57:11.703Z",
+      "report": "verify-2026-11-22T05-54-13-548Z.json"
+    },
+    {
+      "id": "contract.behavior-property-observer",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "contract.behavior-observer-merge",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "contract.behavior-data-isolation",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-default",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-bubbles",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-composed-only",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-crossing",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-direct-host",
+      "verdict": "caught",
+      "run": "2026-11-22T06:00:04.521Z",
+      "report": "verify-2026-11-22T05-57-11-848Z.json"
+    },
+    {
+      "id": "event.boundary-direct-bubble",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "event.current-target",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "event.boundary-dataset",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "pure.observer-fires",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "pure.render-field-excluded",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "pure.mixed-update",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "template.branch-initial",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "template.branch-elif",
+      "verdict": "caught",
+      "run": "2026-11-22T06:02:55.315Z",
+      "report": "verify-2026-11-22T06-00-04-685Z.json"
+    },
+    {
+      "id": "template.branch-else",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.branch-reentry",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-custom-names",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-item-path",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-keyed-reorder",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-empty",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-regrow",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-nested-scope",
+      "verdict": "caught",
+      "run": "2026-11-22T06:06:21.984Z",
+      "report": "verify-2026-11-22T06-02-55-481Z.json"
+    },
+    {
+      "id": "template.loop-nested-path",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "template.loop-object-keys",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "template.argument-scope",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "template.argument-update",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "template.dynamic-selection",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "template.include-data",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "expression.arithmetic",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "expression.ternary",
+      "verdict": "caught",
+      "run": "2026-11-22T06:09:11.532Z",
+      "report": "verify-2026-11-22T06-06-22-165Z.json"
+    },
+    {
+      "id": "expression.logical-fallback",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "expression.boolean-negation",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "expression.comparisons",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "expression.braces-in-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "expression.absent-deep-path",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "wxs.required-module",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "wxs.input-copy",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "wxs.string-methods",
+      "verdict": "caught",
+      "run": "2026-11-22T06:12:06.076Z",
+      "report": "verify-2026-11-22T06-09-11-716Z.json"
+    },
+    {
+      "id": "wxs.date-epoch",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "wxs.regexp-match",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "wxs.object-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "wxs.object-argument-path-update",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "definition.behavior-diamond-order",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "definition.behavior-diamond-merge",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "definition.behavior-array-override",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "definition.filter-data",
+      "verdict": "caught",
+      "run": "2026-11-22T06:15:31.022Z",
+      "report": "verify-2026-11-22T06-12-06-241Z.json"
+    },
+    {
+      "id": "definition.filter-method",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.number-from-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.string-from-number",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.boolean-from-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.boolean-from-zero",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.optional-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.optional-number",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.any-object",
+      "verdict": "caught",
+      "run": "2026-11-22T06:18:19.393Z",
+      "report": "verify-2026-11-22T06-15-31-213Z.json"
+    },
+    {
+      "id": "property.any-false",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "property.any-array",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "property.object-null",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "property.array-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "property.observer-derived",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "property.rendered-coercion",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "export.public-object",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "export.hidden-instance-data",
+      "verdict": "caught",
+      "run": "2026-11-22T06:22:48.071Z",
+      "report": "verify-2026-11-22T06-18-19-557Z.json"
+    },
+    {
+      "id": "export.null-value",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "export.undefined-falls-back",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "export.live-instance-state",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "export.select-all",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "reuse.initial-keyed-order",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "reuse.keyed-reorder-identity",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "reuse.keyed-state-follows-key",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "reuse.keyed-prepend",
+      "verdict": "caught",
+      "run": "2026-11-22T06:25:33.344Z",
+      "report": "verify-2026-11-22T06-22-48-204Z.json"
+    },
+    {
+      "id": "reuse.keyed-delete",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.key-change-replaces-instance",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.same-key-object-replacement",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "reuse.keyed-label-path",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.keyed-empty",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.keyed-regrow",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "reuse.unrelated-update",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.position-reorder-identity",
+      "verdict": "caught",
+      "run": "2026-11-22T06:28:53.642Z",
+      "report": "verify-2026-11-22T06-25-33-502Z.json"
+    },
+    {
+      "id": "reuse.position-state-stays-at-index",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.position-prepend",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.position-truncate",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.keyed-append",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "reuse.condition-recreates-state",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.hidden-preserves-state",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.keyed-event-position",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.position-event-payload",
+      "verdict": "caught",
+      "run": "2026-11-22T06:31:38.554Z",
+      "report": "verify-2026-11-22T06-28-53-811Z.json"
+    },
+    {
+      "id": "reuse.owner-after-reorder",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "reuse.removed-selector",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "reuse.detach-once",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "reuse.reinsert-key-is-fresh",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "reuse.keys-scoped-to-loop",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "reuse.move-between-loops",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "native.button-disabled",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "native.switch-checked",
+      "verdict": "caught",
+      "run": "2026-11-22T06:35:34.817Z",
+      "report": "verify-2026-11-22T06-31-38-744Z.json"
+    },
+    {
+      "id": "native.slider-value",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.progress-percent",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.checkbox-checked",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.radio-checked",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.input-maxlength",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.textarea-maxlength",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.picker-value",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.text-selectable",
+      "verdict": "caught",
+      "run": "2026-11-22T06:38:55.351Z",
+      "report": "verify-2026-11-22T06-35-34-992Z.json"
+    },
+    {
+      "id": "native.image-mode",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "native.swiper-duration",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "css.rpx-viewport",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "css.descendant-rule",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "setdata.render-snapshot",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "render.conditional-remount",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.object-iteration",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.nested-scopes",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.list-remove",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.interpolation-types",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.dynamic-template",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "setdata.sibling-paths",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "setdata.empty-array",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "wxs.inline-module",
+      "verdict": "caught",
+      "run": "2026-11-22T06:41:40.644Z",
+      "report": "verify-2026-11-22T06-38-55-562Z.json"
+    },
+    {
+      "id": "slot.default-content",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "css.class-rule",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "css.dynamic-class",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "route.subpackage-stack-and-lifetimes",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "route.tab-rejects-navigate",
+      "verdict": "caught",
+      "run": "2026-11-22T02:16:13.124Z",
+      "report": "verify-2026-11-22T02-15-29-209Z.json"
+    },
+    {
+      "id": "route.switch-tab-reuses-page",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "route.redirect-replaces-top",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "route.stack-limit-overflow",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "route.switch-tab-rejects-non-tab",
+      "verdict": "caught",
+      "run": "2026-11-22T02:16:55.728Z",
+      "report": "verify-2026-11-22T02-16-28-859Z.json"
+    },
+    {
+      "id": "route.switch-tab-clears-non-tab-stack",
+      "verdict": "caught",
+      "run": "2026-11-22T06:45:13.411Z",
+      "report": "verify-2026-11-22T06-41-40-813Z.json"
+    },
+    {
+      "id": "route.page-not-found-in-app-isolation",
+      "verdict": "weak-known",
+      "run": "2026-11-22T04:13:44.764Z",
+      "report": "verify-2026-11-22T04-11-38-194Z.json"
+    },
+    {
+      "id": "storage.roundtrip-text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.roundtrip-number",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.roundtrip-false",
+      "verdict": "caught",
+      "run": "2026-11-22T03:29:42.579Z",
+      "report": "verify-2026-11-22T03-28-30-464Z.json"
+    },
+    {
+      "id": "storage.roundtrip-zero",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.roundtrip-array",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.roundtrip-nested",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.overwrite-remove",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.async-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.missing-callback-order",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "storage.clear-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.clear-async",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.special-undefined",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.special-nan-infinity",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.special-date",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.special-arraybuffer",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.special-sparse-array",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.large-payload-limit",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "setdata.special-undefined",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "setdata.special-nan-infinity",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "setdata.special-date",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "setdata.special-arraybuffer",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "setdata.special-sparse-array",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "setdata.large-payload",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "base64.encode-single",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.decode-single",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "base64.encode-double",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.decode-double",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.encode-triple",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.decode-triple",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.encode-padding",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "base64.decode-padding",
+      "verdict": "caught",
+      "run": "2026-11-22T02:21:06.880Z",
+      "report": "verify-2026-11-22T02-20-43-902Z.json"
+    },
+    {
+      "id": "fs.write-utf8",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.read-utf8",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.write-hex",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.read-hex",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.write-base64",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.read-base64",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.write-ascii",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.read-ascii",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.write-utf16le",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.read-utf16le",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.append",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.copy-overwrite",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.rename-tree",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.stat-types",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.unlink",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.missing-read",
+      "verdict": "caught",
+      "run": "2026-11-22T03:29:42.579Z",
+      "report": "verify-2026-11-22T03-28-30-464Z.json"
+    },
+    {
+      "id": "fs.async-operations",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.async-missing",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fd.read-range",
+      "verdict": "caught",
+      "run": "2026-11-22T02:23:19.005Z",
+      "report": "verify-2026-11-22T02-22-58-085Z.json"
+    },
+    {
+      "id": "fd.write-position",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "fd.truncate",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "fd.closed-read",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "fs.truncate-path",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.brotli-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.brotli-async",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.zip-entry",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.unzip-tree",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fs.digest-md5",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.digest-sha1",
+      "verdict": "caught",
+      "run": "2026-11-22T03:33:16.346Z",
+      "report": "verify-2026-11-22T03-29-48-149Z.json"
+    },
+    {
+      "id": "fs.digest-sha256",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "fs.async-tree",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "fd.async-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "system.window-dimensions",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.device-platform",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "system.api-capability",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.async-window",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "network.type-result",
+      "verdict": "caught",
+      "run": "2026-11-22T02:27:30.559Z",
+      "report": "verify-2026-11-22T02-27-09-788Z.json"
+    },
+    {
+      "id": "audio.recorder-singleton",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "audio.background-singleton",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "audio.independent-contexts",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "worker.message-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "worker.message-shapes",
+      "verdict": "caught",
+      "run": "2026-11-22T06:48:32.065Z",
+      "report": "verify-2026-11-22T06-45-13-585Z.json"
+    },
+    {
+      "id": "worker.terminate-stops",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "audio.play-pause-resume",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "audio.seek-and-timeupdate",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "audio.play-to-ended",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "audio.stop-resets-state",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "buffer-url.create-unique-and-revoke",
+      "verdict": "caught",
+      "run": "2026-11-22T02:26:27.032Z",
+      "report": "verify-2026-11-22T02-26-06-150Z.json"
+    },
+    {
+      "id": "buffer-url.image-load-and-revoke",
+      "verdict": "caught",
+      "run": "2026-11-22T02:26:27.032Z",
+      "report": "verify-2026-11-22T02-26-06-150Z.json"
+    },
+    {
+      "id": "storage.batch-order",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "storage.detached-copy",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.promise-form",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "system.launch-path",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "system.menu-geometry",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.base-version",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "clock.monotonic",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "random.requested-lengths",
+      "verdict": "caught",
+      "run": "2026-11-22T02:26:05.901Z",
+      "report": "verify-2026-11-22T02-25-44-905Z.json"
+    },
+    {
+      "id": "canvas.png-export",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "animation.applies-computed-style",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "fs.save-remove-cycle",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "clipboard.roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:27:09.542Z",
+      "report": "verify-2026-11-22T02-26-48-370Z.json"
+    },
+    {
+      "id": "page.scroll-to-selector",
+      "verdict": "caught",
+      "run": "2026-11-22T03:52:36.895Z",
+      "report": "verify-2026-11-22T03-46-30-026Z.json"
+    },
+    {
+      "id": "image.info-from-canvas",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "canvas.offscreen-pixels",
+      "verdict": "caught",
+      "run": "2026-11-22T03:45:53.894Z",
+      "report": "verify-2026-11-22T03-43-49-281Z.json"
+    },
+    {
+      "id": "system.api-category",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "storage.missing-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.info-sync-shape",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "system.sync-and-split",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.async-callback",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.device-info-shape",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "system.account-info-shape",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.enter-path",
+      "verdict": "caught",
+      "run": "2026-11-22T07:37:03.031Z",
+      "report": "verify-2026-11-22T07-32-42-656Z.json"
+    },
+    {
+      "id": "system.app-language",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.safe-area",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "storage.async-info",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "ui.navigation-title",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.navigation-loading",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.navigation-bar-color",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "system.setting-shape",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "system.authorize-setting-values",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "ui.loading-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.toast-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.tabbar-badge-fails-with-custom-tabbar",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.background-style",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "ui.scroll-top",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "system.next-tick",
+      "verdict": "caught",
+      "run": "2026-11-22T02:18:55.618Z",
+      "report": "verify-2026-11-22T02-18-34-476Z.json"
+    },
+    {
+      "id": "component.defaults.audio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.audio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.audio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.button",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.button",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.button",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.canvas",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.canvas",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.canvas",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.checkbox-group",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.checkbox",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.checkbox",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.checkbox",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.cover-image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.cover-image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.cover-image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.cover-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.cover-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.cover-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.editor",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.editor",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.editor",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.form",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.form",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.form",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.icon",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.icon",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.icon",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.image",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.input",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.input",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.input",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.label",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.label",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.label",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.map",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.map",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.map",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.match-media",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.match-media",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.match-media",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.movable-area",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.movable-area",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.movable-area",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.movable-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.movable-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.movable-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.navigator",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.navigator",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.navigator",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.picker-view-column",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.picker-view",
+      "verdict": "caught",
+      "run": "2026-11-22T03:43:39.820Z",
+      "report": "verify-2026-11-22T03-40-46-814Z.json"
+    },
+    {
+      "id": "component.bound.picker-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.picker-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.picker",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.picker",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.picker",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.progress",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.progress",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.progress",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.radio-group",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.radio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.radio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.radio",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.rich-text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.rich-text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.rich-text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.scroll-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.scroll-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.scroll-view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.slider",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.slider",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.slider",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.swiper-item",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.swiper-item",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.swiper-item",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.swiper",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.swiper",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.swiper",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.switch",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.switch",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.switch",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.text",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.textarea",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.textarea",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.textarea",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.video",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.video",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.video",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.defaults.view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "component.bound.view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.view",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.audio.controls=true",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.size=mini",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.type=primary",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.type=default",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.type=warn",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.plain=true",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "render.state.button.disabled=true",
+      "verdict": "caught",
+      "run": "2026-11-22T02:19:37.819Z",
+      "report": "verify-2026-11-22T02-19-14-338Z.json"
+    },
+    {
+      "id": "promise.resolves-without-callbacks",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:57.835Z",
+      "report": "verify-2026-11-22T02-22-36-160Z.json"
+    },
+    {
+      "id": "promise.rejects-on-failure",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:57.835Z",
+      "report": "verify-2026-11-22T02-22-36-160Z.json"
+    },
+    {
+      "id": "promise.callback-disables-promise",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "promise.task-api-not-promisified",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "promise.complete-only-disables-promise",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "promise.fail-only-disables-promise",
+      "verdict": "caught",
+      "run": "2026-11-22T03:40:42.504Z",
+      "report": "verify-2026-11-22T03-37-02-758Z.json"
+    },
+    {
+      "id": "promise.reject-matches-fail-errMsg",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:57.835Z",
+      "report": "verify-2026-11-22T02-22-36-160Z.json"
+    },
+    {
+      "id": "promise.sync-api-returns-value-directly",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:57.835Z",
+      "report": "verify-2026-11-22T02-22-36-160Z.json"
+    },
+    {
+      "id": "wxs.change-prop-initial-and-update",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "wxs.owner-call-method",
+      "verdict": "caught",
+      "run": "2026-11-22T06:51:25.486Z",
+      "report": "verify-2026-11-22T06-48-32-192Z.json"
+    },
+    {
+      "id": "wxs.owner-set-style",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.owner-class-toggle",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.owner-get-dataset-and-state",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.owner-select-all-components",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.owner-set-style-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.change-prop-object-payload",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "wxs.owner-trigger-event",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "model.parent-update-flows-to-child",
+      "verdict": "caught",
+      "run": "2026-11-22T06:54:26.599Z",
+      "report": "verify-2026-11-22T06-51-25-652Z.json"
+    },
+    {
+      "id": "model.child-setdata-updates-parent",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "model.numeric-property-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "model.child-write-triggers-observers",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "model.two-children-share-parent-field",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "model.falsy-boolean-and-empty-string",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "model.native-input-binding-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "event.mark-merges-and-overrides",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "event.mark-isolated-at-component-boundary",
+      "verdict": "caught",
+      "run": "2026-11-22T06:57:46.116Z",
+      "report": "verify-2026-11-22T06-54-26-758Z.json"
+    },
+    {
+      "id": "event.mut-bind-stops-same-kind",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "event.mut-bind-allows-regular-bind",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "event.mark-dynamic-update",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "event.mark-distinct-from-dataset",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "event.mut-bind-and-catch-interaction",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "event.capture-bind-and-mut-bind-order",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "component-page.query-to-properties",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "component-page.methods-lifecycles",
+      "verdict": "caught",
+      "run": "2026-11-22T07:01:05.659Z",
+      "report": "verify-2026-11-22T06-57-46-291Z.json"
+    },
+    {
+      "id": "component-page.behavior-and-observers",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-page.query-defaults-and-boolean",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-page.query-encoded-and-setdata",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.virtual-host-layout",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.virtual-host-selector-and-methods",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.add-global-class",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.style-shared",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.style-page-apply-shared",
+      "verdict": "caught",
+      "run": "2026-11-22T07:03:49.932Z",
+      "report": "verify-2026-11-22T07-01-05-833Z.json"
+    },
+    {
+      "id": "component-options.style-page-shared",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "component-options.style-isolated-blocks-global",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "component-options.relation-ancestor-descendant",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "component-options.relation-link-changed",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "component-options.relation-behavior-target-lifecycle",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "subpackage.require-async",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "subpackage.require-callback-and-error",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "subpackage.component-placeholder",
+      "verdict": "caught",
+      "run": "2026-11-22T07:07:44.219Z",
+      "report": "verify-2026-11-22T07-03-50-096Z.json"
+    },
+    {
+      "id": "subpackage.placeholder-props-and-events",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "canvas2d.node-and-context",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "canvas2d.image-load-and-draw",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "canvas2d.request-animation-frame",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "canvas2d.draw-offscreen-canvas",
+      "verdict": "caught",
+      "run": "2026-11-22T03:52:36.895Z",
+      "report": "verify-2026-11-22T03-46-30-026Z.json"
+    },
+    {
+      "id": "query.scroll-view-node-scroll-to",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "query.context-video",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "query.computed-style-and-rect",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "query.scroll-offset-and-viewport",
+      "verdict": "caught",
+      "run": "2026-11-22T03:55:00.337Z",
+      "report": "verify-2026-11-22T03-53-06-516Z.json"
+    },
+    {
+      "id": "query.mark-field",
+      "verdict": "caught",
+      "run": "2026-11-22T07:10:31.253Z",
+      "report": "verify-2026-11-22T07-07-44-389Z.json"
+    },
+    {
+      "id": "query.select-all-order-and-rect",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "query.in-component-scope-isolation",
+      "verdict": "caught",
+      "run": "2026-11-22T03:52:36.895Z",
+      "report": "verify-2026-11-22T03-46-30-026Z.json"
+    },
+    {
+      "id": "query.missing-select-vs-select-all",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "query.native-properties-dynamic-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "query.mixed-batch-exec-order",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "query.scroll-view-horizontal-scroll-to",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "query.dataset-order-on-select-all",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "animate.keyframe-applies-and-clears",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "animate.component-scoped",
+      "verdict": "caught",
+      "run": "2026-11-22T07:13:53.167Z",
+      "report": "verify-2026-11-22T07-10-31-465Z.json"
+    },
+    {
+      "id": "animate.partial-clear-preserves-remaining",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-meta.root-font-size-and-style",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-meta.dynamic-page-style-update",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-meta.scroll-top-binding",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-container.show-events-and-hide",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-container.positions-top-vs-bottom",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "page-container.overlay-and-zindex",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "scroll-view.edge-boundary-events",
+      "verdict": "caught",
+      "run": "2026-11-22T07:16:50.637Z",
+      "report": "verify-2026-11-22T07-13-53-357Z.json"
+    },
+    {
+      "id": "scroll-view.scroll-into-view-horizontal",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "module.global-component-in-page-and-component",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "module.resolve-alias-require",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "module.lazy-code-loading-on-demand",
+      "verdict": "gate-pass",
+      "run": "2026-11-20T15:11:59.489Z",
+      "report": "verify-2026-11-20T15-10-31-611Z.json"
+    },
+    {
+      "id": "subpackage.independent-page-in-stack",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "route.component-router-relative-to-component",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "route.page-router-relative-to-page",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "route.listeners-navigate-and-back",
+      "verdict": "caught",
+      "run": "2026-11-22T03:52:36.895Z",
+      "report": "verify-2026-11-22T03-46-30-026Z.json"
+    },
+    {
+      "id": "route.custom-tab-bar-per-page-instance",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "wxs.event-responder-scroll",
+      "verdict": "caught",
+      "run": "2026-11-22T07:20:45.753Z",
+      "report": "verify-2026-11-22T07-16-50-830Z.json"
+    },
+    {
+      "id": "wxs.event-responder-touch-sets-style",
+      "verdict": "caught",
+      "run": "2026-11-22T04:13:44.764Z",
+      "report": "verify-2026-11-22T04-11-38-194Z.json"
+    },
+    {
+      "id": "wxs.event-responder-return-false-stops-bubbling",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "event.capture-catch-stops-capture",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "event.custom-event-object-fields",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "event.touch-object-fields",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "event.tap-and-longpress-sequence",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "component.moved-on-list-reorder",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "component.before-detach-order",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "component.page-lifetimes-resize",
+      "verdict": "caught",
+      "run": "2026-11-22T07:23:33.033Z",
+      "report": "verify-2026-11-22T07-20-45-895Z.json"
+    },
+    {
+      "id": "component.page-lifetimes-route-done",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "component.group-set-data-applies-each-update",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "style.host-selector",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "style.external-class-forwarded-two-levels",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "style.page-and-parent-class-references",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "style.wxss-import",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "video.context-play-pause",
+      "verdict": "caught",
+      "run": "2026-11-22T07:30:38.903Z",
+      "report": "verify-2026-11-22T07-29-51-872Z.json"
+    },
+    {
+      "id": "video.context-seek-timeupdate-ended",
+      "verdict": "caught",
+      "run": "2026-11-22T07:30:38.903Z",
+      "report": "verify-2026-11-22T07-29-51-872Z.json"
+    },
+    {
+      "id": "route.relaunch-clears-stack-and-query",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "route.relaunch-to-tab-page",
+      "verdict": "caught",
+      "run": "2026-11-22T07:26:21.758Z",
+      "report": "verify-2026-11-22T07-23-33-249Z.json"
+    },
+    {
+      "id": "socket.text-echo",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.binary-echo",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "http.query",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.post-json",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.status",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.arraybuffer",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.header-case",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.text-mode",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.binary-post",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.upload-form",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.abort",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "fs.save-download-async",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "fs.save-download-sync",
+      "verdict": "caught",
+      "run": "2026-11-22T03:36:46.937Z",
+      "report": "verify-2026-11-22T03-33-20-338Z.json"
+    },
+    {
+      "id": "http.download",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.timeout",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.redirect-follow",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.redirect-chain",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.redirect-manual",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.large-transfer",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.large-download",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.chunked-transfer",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.concurrent-requests",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.abort-inflight-and-idempotent",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.abort-isolated-in-concurrency",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.abort-after-complete-noop",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "route.page-not-found-app-hook",
+      "verdict": "caught",
+      "run": "2026-11-22T07:29:51.730Z",
+      "report": "verify-2026-11-22T07-26-21-953Z.json"
+    },
+    {
+      "id": "route.page-not-found-wx-listener",
+      "verdict": "caught",
+      "run": "2026-11-22T07:29:51.730Z",
+      "report": "verify-2026-11-22T07-26-21-953Z.json"
+    },
+    {
+      "id": "route.page-not-found-sync-redirect",
+      "verdict": "caught",
+      "run": "2026-11-22T07:29:51.730Z",
+      "report": "verify-2026-11-22T07-26-21-953Z.json"
+    },
+    {
+      "id": "subpackage.independent-cold-start",
+      "verdict": "caught",
+      "run": "2026-11-22T07:29:51.730Z",
+      "report": "verify-2026-11-22T07-26-21-953Z.json"
+    },
+    {
+      "id": "subpackage.independent-default-app-merge",
+      "verdict": "caught",
+      "run": "2026-11-22T07:29:51.730Z",
+      "report": "verify-2026-11-22T07-26-21-953Z.json"
+    },
+    {
+      "id": "ui.navigation-invalid-params",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:35.877Z",
+      "report": "verify-2026-11-22T02-22-12-963Z.json"
+    },
+    {
+      "id": "http.method-full-set",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.data-type-response-type-combos",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.header-merge-and-case",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.app-timeout-config",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "image.info-local-dimensions",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "image.compress-local",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "storage.key-type-coercion",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.encrypt-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.size-limits",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.info-keys-change",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "system.can-i-use-forms",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T10:24:45.840Z",
+      "report": "verify-2026-11-21T10-18-53-583Z.json"
+    },
+    {
+      "id": "timer.huge-delay",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "animation.transform-chain",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "animation.opacity-color",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "animation.step-options",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.switch-tap-change",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.checkbox-group-change",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.radio-group-exclusive",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.disabled-button-blocks-tap",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.form-submit-reset",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "control.label-for-toggles-checkbox",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "swiper.current-controlled",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.flat-letter-bindings",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.flat-letter-list-flatten",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.interpolated-handler-string",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.interpolated-handler-empty-noop",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.tmpl-recursive-tree",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.wxs-computed-template-name",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.numbered-property-slots",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.linkage-u-props",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.linkage-l-event",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.eh-single-dispatcher",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.comp-self-reference",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.comp-virtualhost-flex",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.wx-createcomponent-entrypoint",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.export-sfc-descriptor",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.vendor-chunk-shared-state",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.vendor-chunk-single-instance",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.form-field-behavior-submit",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.scoped-hash-descendant",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.style-isolation-json-apply-shared",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "idiom.external-classes-factory",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "http.error.dns-fail",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.error.conn-refused",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.error.timeout",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "http.error.invalid-url",
+      "verdict": "caught",
+      "run": "2026-11-22T02:24:13.504Z",
+      "report": "verify-2026-11-22T02-23-52-617Z.json"
+    },
+    {
+      "id": "upload.header-formdata-server",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "upload.abort-midflight",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T10:24:45.840Z",
+      "report": "verify-2026-11-21T10-18-53-583Z.json"
+    },
+    {
+      "id": "download.user-file-path",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "download.progress-fields",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "download.headers-received",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "download.http-error-404",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "socket.concurrent-echo",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.close-code-reason",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.server-close",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.send-after-close",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.error-unreachable",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "page.scroll-selector-rest",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "page.scroll-selector-animated",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "upload.progress-fields",
+      "verdict": "caught",
+      "run": "2026-11-20T22:55:21.135Z",
+      "report": "verify-2026-11-20T22-53-52-582Z.json"
+    },
+    {
+      "id": "input.input-event-detail",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T10:24:45.840Z",
+      "report": "verify-2026-11-21T10-18-53-583Z.json"
+    },
+    {
+      "id": "input.textarea-mirrors-input",
+      "verdict": "caught",
+      "run": "2026-11-21T04:00:48.622Z",
+      "report": "verify-2026-11-21T03-59-21-652Z.json"
+    },
+    {
+      "id": "navigator.tap-route",
+      "verdict": "caught",
+      "run": "2026-11-21T03:51:20.328Z",
+      "report": "verify-2026-11-21T03-50-27-530Z.json"
+    },
+    {
+      "id": "image.load-error",
+      "verdict": "caught",
+      "run": "2026-11-21T03:51:20.328Z",
+      "report": "verify-2026-11-21T03-50-27-530Z.json"
+    },
+    {
+      "id": "progress.activeend-fires",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T10:15:41.365Z",
+      "report": "verify-2026-11-21T10-13-50-339Z.json"
+    },
+    {
+      "id": "icon.size-scales-box",
+      "verdict": "caught",
+      "run": "2026-11-21T03:51:20.328Z",
+      "report": "verify-2026-11-21T03-50-27-530Z.json"
+    },
+    {
+      "id": "richtext.nodes-array-and-entities",
+      "verdict": "caught",
+      "run": "2026-11-21T04:00:48.622Z",
+      "report": "verify-2026-11-21T03-59-21-652Z.json"
+    },
+    {
+      "id": "fs.error-paths",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "canvas.pattern-shadow-dash",
+      "verdict": "caught",
+      "run": "2026-11-21T03:51:20.328Z",
+      "report": "verify-2026-11-21T03-50-27-530Z.json"
+    },
+    {
+      "id": "input.keyboard-selection-range",
+      "verdict": "caught",
+      "run": "2026-11-21T04:24:40.117Z",
+      "report": "verify-2026-11-21T04-24-19-243Z.json"
+    },
+    {
+      "id": "fs.saved-lifecycle",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:43.654Z",
+      "report": "verify-2026-11-22T02-20-21-231Z.json"
+    },
+    {
+      "id": "control.movable-view-offset",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T07:38:09.579Z",
+      "report": "verify-2026-11-21T07-33-10-164Z.json"
+    },
+    {
+      "id": "worker.arraybuffer-transfer",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T07:38:09.579Z",
+      "report": "verify-2026-11-21T07-33-10-164Z.json"
+    },
+    {
+      "id": "storage.batch-sync-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "storage.batch-async-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:20:20.911Z",
+      "report": "verify-2026-11-22T02-19-59-465Z.json"
+    },
+    {
+      "id": "window.resize-listener-and-off",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T11:50:07.406Z",
+      "report": "verify-2026-11-21T11-42-30-072Z.json"
+    },
+    {
+      "id": "observer.wx-create-intersection",
+      "verdict": "caught",
+      "run": "2026-11-22T02:28:15.826Z",
+      "report": "verify-2026-11-22T02-27-30-809Z.json"
+    },
+    {
+      "id": "audio.web-audio-context-graph",
+      "verdict": "caught",
+      "run": "2026-11-22T02:22:12.701Z",
+      "report": "verify-2026-11-22T02-21-07-324Z.json"
+    },
+    {
+      "id": "cache.manager-rules-and-match",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T11:50:07.406Z",
+      "report": "verify-2026-11-21T11-42-30-072Z.json"
+    },
+    {
+      "id": "runtime.idle-callback-and-cancel",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T11:50:07.406Z",
+      "report": "verify-2026-11-21T11-42-30-072Z.json"
+    },
+    {
+      "id": "route.after-page-unload-and-off",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T11:50:07.406Z",
+      "report": "verify-2026-11-21T11-42-30-072Z.json"
+    },
+    {
+      "id": "network.udp-loopback-roundtrip",
+      "verdict": "caught",
+      "run": "2026-11-22T02:27:30.559Z",
+      "report": "verify-2026-11-22T02-27-09-788Z.json"
+    },
+    {
+      "id": "network.tcp-fixture-http-read",
+      "verdict": "caught",
+      "run": "2026-11-22T02:27:30.559Z",
+      "report": "verify-2026-11-22T02-27-09-788Z.json"
+    },
+    {
+      "id": "socket.global-echo-and-close",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "socket.global-error-unreachable",
+      "verdict": "caught",
+      "run": "2026-11-22T02:25:43.247Z",
+      "report": "verify-2026-11-22T02-24-13-783Z.json"
+    },
+    {
+      "id": "tabbar.native-controls-roundtrip",
+      "verdict": "gate-pass",
+      "run": "2026-11-21T14:28:15.383Z",
+      "report": "verify-2026-11-21T14-21-00-574Z.json"
+    },
+    {
+      "id": "theme.listener-and-current-value",
+      "verdict": "gate-pass",
+      "run": "2026-11-22T01:48:49.142Z",
+      "report": "verify-2026-11-22T01-47-05-076Z.json"
+    },
+    {
+      "id": "system.menu-button-weight-listener",
+      "verdict": "gate-pass",
+      "run": "2026-11-22T01:48:49.142Z",
+      "report": "verify-2026-11-22T01-47-05-076Z.json"
+    }
+  ]
+}

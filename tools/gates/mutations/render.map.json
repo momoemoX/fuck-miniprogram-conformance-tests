@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-map\"",
+  "replace": "id=\"d-map\" style=\"margin-left:7px\"",
+  "why": "The map default cell gets a different margin-left, so the host box the render case measures no longer matches the recorded box."
+}

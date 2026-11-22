@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-21T11:50:26.451Z",
+  "generatedAt": "2026-11-22T04:29:44.446Z",
   "reposScanned": 55,
   "api": [
     {
@@ -14,14 +14,14 @@
       "projects": 38,
       "calls": 1491,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "showModal",
       "projects": 33,
       "calls": 501,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getStorageSync",
@@ -42,7 +42,7 @@
       "projects": 30,
       "calls": 179,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "request",
@@ -77,7 +77,7 @@
       "projects": 20,
       "calls": 341,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "createCanvasContext",
@@ -91,14 +91,14 @@
       "projects": 19,
       "calls": 223,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getSystemInfo",
       "projects": 19,
       "calls": 87,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "canvasToTempFilePath",
@@ -112,14 +112,14 @@
       "projects": 17,
       "calls": 49,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "setNavigationBarTitle",
       "projects": 16,
       "calls": 203,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "chooseImage",
@@ -203,7 +203,7 @@
       "projects": 11,
       "calls": 61,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "reLaunch",
@@ -238,14 +238,14 @@
       "projects": 10,
       "calls": 44,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getDeviceInfo",
       "projects": 10,
       "calls": 24,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "uploadFile",
@@ -273,7 +273,7 @@
       "projects": 8,
       "calls": 49,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getStorage",
@@ -308,7 +308,7 @@
       "projects": 7,
       "calls": 15,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getSetting",
@@ -322,14 +322,14 @@
       "projects": 6,
       "calls": 52,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "showNavigationBarLoading",
       "projects": 6,
       "calls": 39,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "showShareMenu",
@@ -539,7 +539,7 @@
       "projects": 3,
       "calls": 8,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "onSocketMessage",
@@ -574,21 +574,21 @@
       "projects": 3,
       "calls": 7,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "setNavigationBarColor",
       "projects": 3,
       "calls": 6,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "setTabBarBadge",
       "projects": 3,
       "calls": 6,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "chooseAddress",
@@ -658,7 +658,7 @@
       "projects": 2,
       "calls": 12,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "requirePrivacyAuthorize",
@@ -938,7 +938,7 @@
       "projects": 1,
       "calls": 2,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "getStorageInfoSync",
@@ -1099,7 +1099,7 @@
       "projects": 1,
       "calls": 1,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "offMenuButtonBoundingClientRectWeightChange",
@@ -8863,7 +8863,7 @@
       "projects": 29,
       "uses": 963,
       "suiteUses": true,
-      "state": "uncovered"
+      "state": "covered"
     },
     {
       "name": "bindinput",

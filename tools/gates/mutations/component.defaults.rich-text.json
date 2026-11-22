@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-rich-text\"",
+  "replace": "id=\"d-rich-text\" nodes=\"mutated\"",
+  "why": "The rich-text default cell now sets nodes to a non-default value, so the documented default the case reads back no longer matches."
+}

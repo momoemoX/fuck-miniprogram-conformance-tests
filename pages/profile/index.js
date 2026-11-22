@@ -34,10 +34,18 @@ Page({
     if (!this.data.available || this.data.started) return;
     this.setData({ started: true, summary: "Running" });
     const report = makeReport();
-    if (this.data.profile === "Physical device") {
-      await device(report.check);
-      await hardware(report.check);
-    } else await services(config.testAppId, report.check);
+    try {
+      if (this.data.profile === "Physical device") {
+        await device(report.check);
+        await hardware(report.check);
+      } else await services(config.testAppId, report.check);
+    } catch (error) {
+      this.setData({
+        summary: report.summary() + " (interrupted: " + String(error.message || error) + ")",
+        results: report.results,
+      });
+      return;
+    }
     this.setData({ summary: report.summary(), results: report.results });
   },
 });

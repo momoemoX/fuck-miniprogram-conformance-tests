@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "hover-class=\"{{values['view'].hoverClass}}\"",
+  "replace": "hover-class=\"mutated\"",
+  "why": "The view bound cell receives a literal instead of the bound hover-class, so the attribute value the case reads back no longer matches the bound fixture."
+}

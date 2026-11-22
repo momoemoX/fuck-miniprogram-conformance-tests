@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "indicator-dots=\"{{values['swiper'].indicatorDots}}\"",
+  "replace": "indicator-dots=\"{{false}}\"",
+  "why": "The swiper bound cell receives a literal instead of the bound indicator-dots, so the attribute value the case reads back no longer matches the bound fixture."
+}

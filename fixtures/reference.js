@@ -5462,5 +5462,31 @@ module.exports = {
   "socket.global-error-unreachable": {
     "errored": true,
     "hasErrMsg": true
+  },
+  "tabbar.native-controls-roundtrip": {
+    "hide": "hideTabBar:ok",
+    "show": "showTabBar:ok",
+    "badge": "setTabBarBadge:ok",
+    "badgeRemoved": "removeTabBarBadge:ok",
+    "redDot": "showTabBarRedDot:ok",
+    "item": "setTabBarItem:ok",
+    "style": "setTabBarStyle:ok",
+    "outOfRangeRejected": true
+  },
+  "theme.listener-and-current-value": {
+    "onThemeChange": true,
+    "offThemeChange": true,
+    "registeredThenRemoved": true,
+    "clearedAllListeners": true
+  },
+  "system.menu-button-weight-listener": {
+    "onWeightChange": true,
+    "offWeightChange": true,
+    "geometry": {
+      "positiveSize": true,
+      "insideWindow": true
+    },
+    "registered": true,
+    "removed": true
   }
 };

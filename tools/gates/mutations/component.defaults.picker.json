@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-picker\"",
+  "replace": "id=\"d-picker\" header-text=\"mutated\"",
+  "why": "The picker default cell now sets header-text to a non-default value, so the documented default the case reads back no longer matches."
+}

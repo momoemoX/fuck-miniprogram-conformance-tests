@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const fail = (name) => {\n    if (typeof wx[name] === \"function\") wx[name] = (options) => {\n      const res = { errMsg: name + \":fail injected\" };\n      if (options && options.fail) options.fail(res);\n      if (options && options.complete) options.complete(res);\n    };\n  };\n  [\"setNavigationBarTitle\", \"showNavigationBarLoading\", \"hideNavigationBarLoading\", \"setNavigationBarColor\", \"showLoading\", \"hideLoading\", \"showToast\", \"setBackgroundColor\", \"setBackgroundTextStyle\", \"pageScrollTo\"].forEach(fail);\n}",
+  "why": "Fault injection of the UI feedback APIs: every call reports a failure instead of :ok, so the resolved callback the case asserts never arrives."
+}

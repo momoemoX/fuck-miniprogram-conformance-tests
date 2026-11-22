@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.getStorageSync === \"function\") {\n    const original = wx.getStorageSync.bind(wx);\n    wx.getStorageSync = (key) => ({ value: original(key) });\n  }\n}",
+  "why": "Fault injection of the sync API return: the value is wrapped in an object, so a case that asserts the documented direct return no longer matches."
+}

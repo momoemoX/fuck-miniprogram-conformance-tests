@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-match-media\"",
+  "replace": "id=\"d-match-media\" min-width=\"7\"",
+  "why": "The match-media default cell now sets min-width to a non-default value, so the documented default the case reads back no longer matches."
+}

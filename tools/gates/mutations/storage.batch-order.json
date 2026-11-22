@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const batchGet = wx.batchGetStorageSync.bind(wx);\n      wx.batchGetStorageSync = (keys) => {\n        const values = batchGet(keys);\n        return Array.isArray(values) ? values.slice().sort() : values;\n      };\n    }",
+  "why": "Batch reads come back key-sorted instead of in the requested order, so the ordered triple the case asserts is reordered."
+}

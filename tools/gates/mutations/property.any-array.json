@@ -1,6 +1,6 @@
 {
   "file": "components/definition-probe/index.js",
   "find": "  observers: {\n    quantity(value) {",
-  "replace": "  observers: {\n    free(value) {\n      this.setData({ free: \"rewritten\" });\n    },\n    quantity(value) {",
-  "why": "A new observer rewrites the free data field on every assignment, so the array the case asserts no longer survives the untyped property write."
+  "replace": "  observers: {\n    free(value) {\n      if (value !== \"rewritten\") this.setData({ free: \"rewritten\" });\n    },\n    quantity(value) {",
+  "why": "A new observer rewrites the free data field on assignment (with a guard against recursion), so the array the case asserts no longer survives the untyped property write."
 }

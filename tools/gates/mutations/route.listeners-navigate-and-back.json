@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  for (const name of [\"onAppRoute\", \"onAppRouteDone\", \"onBeforeAppRoute\"]) {\n    if (typeof wx[name] === \"function\") wx[name] = () => undefined;\n  }\n}",
+  "why": "Fault injection of the app-route listeners: registration is ignored, so the navigation events the case collects never arrive."
+}

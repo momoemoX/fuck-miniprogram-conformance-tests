@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const manager = wx.getFileSystemManager();\n  const readFileSync = manager.readFileSync.bind(manager);\n  manager.readFileSync = (filePath, encoding) => {\n    const value = readFileSync(filePath, encoding);\n    if (typeof value === \"string\") return value + \"-mutated\";\n    const bytes = new Uint8Array(value);\n    if (bytes.length) bytes[0] = bytes[0] ^ 0xff;\n    return bytes.buffer;\n  };\n  const readFileAsync = manager.readFile && manager.readFile.bind(manager);\n  if (readFileAsync) {\n    manager.readFile = (options) => readFileAsync({ ...options, success: (res) => options.success && options.success({ ...res, data: typeof res.data === \"string\" ? res.data + \"-mutated\" : res.data }) });\n  }\n}",
+  "why": "Fault injection at the FileSystemManager read boundary: file contents come back altered, so a case that writes and reads its own payload can no longer match the expected bytes."
+}

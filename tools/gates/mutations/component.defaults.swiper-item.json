@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-swiper-item\"",
+  "replace": "id=\"d-swiper-item\" item-id=\"mutated\"",
+  "why": "The swiper-item default cell now sets item-id to a non-default value, so the documented default the case reads back no longer matches."
+}

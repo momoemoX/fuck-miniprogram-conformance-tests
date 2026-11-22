@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-swiper\"",
+  "replace": "id=\"d-swiper\" style=\"margin-left:7px\"",
+  "why": "The swiper default cell gets a different margin-left, so the host box the render case measures no longer matches the recorded box."
+}

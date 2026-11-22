@@ -51,7 +51,26 @@ node tools/gates/check-sources.cjs
 ```
 
 A mutation file lives at `tools/gates/mutations/<case id>.json` and must break the tested
-behaviour (never the expectation, never a file under `cases/` or `tools/`).
+behaviour (never the expectation, never a file under `cases/` or `tools/`). Every case must
+be accounted for: either it has a mutation file, or it is listed in
+`research/quality/unmutable.json` with a reason why no single-file change can flip it.
+`npm run check:mutations` validates the whole corpus and the ledger.
+
+A mutation file that exists is not yet evidence: only a run that makes the case FAIL while
+the sentinel stays green counts. Run the id in isolation (`--mutation-only --ids <id>`) when
+the injection shares infrastructure with other cases; `--batch` applies every id's mutation
+to one copy, so a FAIL there can be cross-contamination and a PASS still proves the
+injection missed. `node tools/gates/mutation-census.cjs` rebuilds
+`research/quality/mutation-census.json` from the reports under `.scratch`, taking the newest
+verdict per case and treating an isolated mutation pass as `caught`.
+
+Cases that need a derived app configuration (`tools/profiles/build.cjs`) are gated with
+`--profile <name>`: the gate builds that copy, applies the mutation to it and runs it, so
+a value the profile rewrites (such as `app.json` `tabBar.custom`) is a valid mutation target.
+
+```sh
+node tools/gates/verify.cjs --profile native-tabbar --ids tabbar.native-controls-roundtrip
+```
 
 Real-app golden trajectories are recorded with a log-only `wx` proxy:
 
@@ -72,4 +91,5 @@ Record twice and compare: the two runs must match apart from documented exclusio
 - `pages/suite/index.*` — Main automated runner page
 - `fixtures/devtools-3.7.12-observations.json` & `fixtures/reference.js` — Observed 3.7.12 baseline & generated expectations (`tools/reference.cjs`)
 - `tools/visual/` & `fixtures/visual/` — Visual reference recorder, comparator & offline self-check (`tools/visual/verify.cjs`)
+- `tools/profiles/build.cjs` — Derived app configurations (`--profile native-tabbar`) for app-level APIs the default `app.json` cannot host; `tools/devtools/input-profile.cjs` re-observes the interactive input profile
 - `COVERAGE.md` — Historical notes, baseline changes, and profile details

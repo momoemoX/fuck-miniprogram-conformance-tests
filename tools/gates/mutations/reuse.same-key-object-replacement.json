@@ -1,6 +1,6 @@
 {
-  "file": "components/reuse-list/index.js",
-  "find": "rows: [\n      { code: \"a\", label: \"Alpha\" },",
-  "replace": "rows: [\n      { code: \"a\", label: \"Alpha0\" },",
-  "why": "The reuse fixture perturbs the first keyed row's label, the fixture data that the same-key replacement observation builds on."
+  "file": "components/reuse-list/index.wxml",
+  "find": "id=\"keyed-{{item.code}}\" kind=\"keyed\" code=\"{{item.code}}\" label=\"{{item.label}}\"",
+  "replace": "id=\"keyed-{{item.code}}\" kind=\"keyed\" code=\"{{item.code}}\" label=\"fixed\"",
+  "why": "Hardcoding the keyed reuse-item's label prevents the same-key object replacement from propagating the updated label property."
 }

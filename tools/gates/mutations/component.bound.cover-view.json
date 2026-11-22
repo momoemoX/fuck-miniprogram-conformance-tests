@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "scroll-top=\"{{values['cover-view'].scrollTop}}\"",
+  "replace": "scroll-top=\"14\"",
+  "why": "The cover-view bound cell receives a literal instead of the bound scroll-top, so the attribute value the case reads back no longer matches the bound fixture."
+}

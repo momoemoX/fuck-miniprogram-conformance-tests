@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.getNetworkType === \"function\") {\n    wx.getNetworkType = (options) => options && options.success && options.success({ networkType: \"mutated\", errMsg: \"getNetworkType:ok\" });\n  }\n}",
+  "why": "Fault injection of getNetworkType: the reported enum is not one of the documented values, so the membership assertion fails."
+}

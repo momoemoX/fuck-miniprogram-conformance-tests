@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.onUnhandledRejection === \"function\") {\n    const register = wx.onUnhandledRejection.bind(wx);\n    wx.onUnhandledRejection = (listener) => register(() => undefined);\n  }\n}",
+  "why": "Fault injection of the unhandled-rejection hook: the registered listener is replaced by a no-op, so the rejection the case raises is never reported."
+}

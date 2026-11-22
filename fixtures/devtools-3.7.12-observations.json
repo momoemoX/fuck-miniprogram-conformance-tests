@@ -4438,6 +4438,25 @@
       "status": "PASS",
       "expected": "{\"errored\":true,\"hasErrMsg\":true}",
       "actual": "{\"errored\":true,\"hasErrMsg\":true}"
+    },
+    {
+      "id": "tabbar.native-controls-roundtrip",
+      "status": "PASS",
+      "expected": "{\"hide\":\"hideTabBar:ok\",\"show\":\"showTabBar:ok\",\"badge\":\"setTabBarBadge:ok\",\"badgeRemoved\":\"removeTabBarBadge:ok\",\"redDot\":\"showTabBarRedDot:ok\",\"item\":\"setTabBarItem:ok\",\"style\":\"setTabBarStyle:ok\",\"outOfRangeRejected\":true}",
+      "actual": "{\"hide\":\"hideTabBar:ok\",\"show\":\"showTabBar:ok\",\"badge\":\"setTabBarBadge:ok\",\"badgeRemoved\":\"removeTabBarBadge:ok\",\"redDot\":\"showTabBarRedDot:ok\",\"item\":\"setTabBarItem:ok\",\"style\":\"setTabBarStyle:ok\",\"outOfRangeRejected\":true}",
+      "profile": "native-tabbar"
+    },
+    {
+      "id": "theme.listener-and-current-value",
+      "status": "PASS",
+      "expected": "{\"onThemeChange\":true,\"offThemeChange\":true,\"registeredThenRemoved\":true,\"clearedAllListeners\":true}",
+      "actual": "{\"onThemeChange\":true,\"offThemeChange\":true,\"registeredThenRemoved\":true,\"clearedAllListeners\":true}"
+    },
+    {
+      "id": "system.menu-button-weight-listener",
+      "status": "PASS",
+      "expected": "{\"onWeightChange\":true,\"offWeightChange\":true,\"geometry\":{\"positiveSize\":true,\"insideWindow\":true},\"registered\":true,\"removed\":true}",
+      "actual": "{\"onWeightChange\":true,\"offWeightChange\":true,\"geometry\":{\"positiveSize\":true,\"insideWindow\":true},\"registered\":true,\"removed\":true}"
     }
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  // canIUse answers false for every query, so a supported method looks unsupported.\n  if (typeof wx.canIUse === \"function\") wx.canIUse = () => false;\n}",
+  "why": "Fault injection of canIUse: a supported method reports as unsupported, so the capability pair the case asserts flips to false/false."
+}

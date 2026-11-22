@@ -1,0 +1,6 @@
+{
+  "file": "components/animate-probe/index.wxss",
+  "find": "width: 24px;",
+  "replace": "width: 34px;",
+  "why": "The component-scoped node is 10px wider, so the size the case reads through .in(component) no longer matches while page-level isolation still holds."
+}

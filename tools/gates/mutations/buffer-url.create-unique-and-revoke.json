@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.createBufferURL === \"function\") wx.createBufferURL = () => \"mutated://buffer\";\n  if (typeof wx.revokeBufferURL === \"function\") wx.revokeBufferURL = () => undefined;\n}",
+  "why": "Fault injection of the buffer URL API: every URL is the same placeholder, so the uniqueness and revoke behaviour the case asserts no longer holds."
+}

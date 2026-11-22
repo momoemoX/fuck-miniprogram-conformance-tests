@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const clock = wx.getPerformance();\n      if (clock) clock.now = () => 0;\n    }",
+  "why": "The performance clock never advances, so the strictly-increasing pair the case asserts collapses to equal readings."
+}

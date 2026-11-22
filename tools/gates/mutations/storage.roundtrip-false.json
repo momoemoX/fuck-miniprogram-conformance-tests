@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const setStorageSync = wx.setStorageSync.bind(wx);\n      wx.setStorageSync = (key, value) => setStorageSync(key, value === false ? 0 : value);\n    }",
+  "why": "A stored false is coerced to 0, so the value read back is falsy but no longer the boolean the case asserts."
+}

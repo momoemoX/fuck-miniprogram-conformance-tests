@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "item-id=\"{{values['swiper-item'].itemId}}\"",
+  "replace": "item-id=\"mutated\"",
+  "why": "The swiper-item bound cell receives a literal instead of the bound item-id, so the attribute value the case reads back no longer matches the bound fixture."
+}

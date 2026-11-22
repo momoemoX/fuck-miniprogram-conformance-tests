@@ -1,6 +1,6 @@
 {
-  "file": "app.json",
-  "find": "    \"pages/surface/index\",\n    \"pages/input/index\",",
-  "replace": "    \"pages/input/index\",\n    \"pages/surface/index\",",
-  "why": "Reordering the app.json page list perturbs the documented entry-candidate order that wx.getEnterOptionsSync().path is derived from; the case pins the reported path to pages/suite/index and must fail whenever the entry is mutated."
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    const origGetEnter = wx.getEnterOptionsSync;\n    wx.getEnterOptionsSync = function () {\n      return Object.assign({}, origGetEnter.call(wx), { path: \"pages/mutated/index\" });\n    };",
+  "why": "Wrapping wx.getEnterOptionsSync in App.onLaunch returns a wrong path, so system.enter-path fails."
 }

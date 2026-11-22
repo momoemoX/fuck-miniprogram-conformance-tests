@@ -1,6 +1,6 @@
 # Usage Frequency Report
 
-Generated 2026-11-21T11:50:26.451Z from 55 corpus repositories
+Generated 2026-11-22T04:29:44.446Z from 55 corpus repositories
 (55-repo corpus, sparse-cloned at pinned commits by research/usage/fetch.cjs, scanned by
 research/usage/scan.cjs).
 
@@ -14,22 +14,22 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | # | API | Projects | Calls | Suite uses | State |
 | ---: | --- | ---: | ---: | :---: | :---: |
 | 1 | `navigateTo` | 40 | 819 | yes | ✅ |
-| 2 | `showToast` | 38 | 1491 | yes | — |
-| 3 | `showModal` | 33 | 501 | yes | — |
+| 2 | `showToast` | 38 | 1491 | yes | ✅ |
+| 3 | `showModal` | 33 | 501 | yes | ✅ |
 | 4 | `getStorageSync` | 31 | 1039 | yes | ✅ |
 | 5 | `setStorageSync` | 30 | 473 | yes | ✅ |
-| 6 | `getSystemInfoSync` | 30 | 179 | yes | — |
+| 6 | `getSystemInfoSync` | 30 | 179 | yes | ✅ |
 | 7 | `request` | 29 | 307 | yes | ✅ |
 | 8 | `navigateBack` | 25 | 182 | yes | ✅ |
 | 9 | `createSelectorQuery` | 24 | 148 | yes | ✅ |
 | 10 | `previewImage` | 24 | 105 | no | ⬜ |
-| 11 | `hideLoading` | 20 | 341 | yes | — |
+| 11 | `hideLoading` | 20 | 341 | yes | ✅ |
 | 12 | `createCanvasContext` | 20 | 76 | yes | ✅ |
-| 13 | `showLoading` | 19 | 223 | yes | — |
-| 14 | `getSystemInfo` | 19 | 87 | yes | — |
+| 13 | `showLoading` | 19 | 223 | yes | ✅ |
+| 14 | `getSystemInfo` | 19 | 87 | yes | ✅ |
 | 15 | `canvasToTempFilePath` | 18 | 38 | yes | ✅ |
-| 16 | `showActionSheet` | 17 | 49 | yes | — |
-| 17 | `setNavigationBarTitle` | 16 | 203 | yes | — |
+| 16 | `showActionSheet` | 17 | 49 | yes | ✅ |
+| 17 | `setNavigationBarTitle` | 16 | 203 | yes | ✅ |
 | 18 | `chooseImage` | 16 | 51 | no | ⬜ |
 | 19 | `switchTab` | 15 | 110 | yes | ✅ |
 | 20 | `redirectTo` | 15 | 108 | yes | ✅ |
@@ -41,25 +41,25 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 26 | `login` | 11 | 126 | yes | ⬜ |
 | 27 | `stopPullDownRefresh` | 11 | 124 | yes | ✅ |
 | 28 | `getUserInfo` | 11 | 118 | no | — |
-| 29 | `getWindowInfo` | 11 | 61 | yes | — |
+| 29 | `getWindowInfo` | 11 | 61 | yes | ✅ |
 | 30 | `reLaunch` | 11 | 40 | yes | ✅ |
 | 31 | `downloadFile` | 11 | 35 | yes | ✅ |
 | 32 | `pageScrollTo` | 11 | 35 | yes | ✅ |
 | 33 | `saveImageToPhotosAlbum` | 11 | 26 | no | ⬜ |
-| 34 | `getMenuButtonBoundingClientRect` | 10 | 44 | yes | — |
-| 35 | `getDeviceInfo` | 10 | 24 | yes | — |
+| 34 | `getMenuButtonBoundingClientRect` | 10 | 44 | yes | ✅ |
+| 35 | `getDeviceInfo` | 10 | 24 | yes | ✅ |
 | 36 | `uploadFile` | 10 | 24 | yes | ✅ |
 | 37 | `chooseMedia` | 9 | 30 | no | ⬜ |
 | 38 | `createAnimation` | 8 | 67 | yes | ✅ |
-| 39 | `hideToast` | 8 | 49 | yes | — |
+| 39 | `hideToast` | 8 | 49 | yes | ✅ |
 | 40 | `getStorage` | 8 | 46 | yes | ✅ |
 | 41 | `getFileSystemManager` | 8 | 24 | yes | ✅ |
 | 42 | `vibrateShort` | 7 | 160 | no | ⬜ |
 | 43 | `getLocation` | 7 | 31 | yes | ⬜ |
-| 44 | `getAppBaseInfo` | 7 | 15 | yes | — |
+| 44 | `getAppBaseInfo` | 7 | 15 | yes | ✅ |
 | 45 | `getSetting` | 7 | 13 | yes | — |
-| 46 | `hideNavigationBarLoading` | 6 | 52 | yes | — |
-| 47 | `showNavigationBarLoading` | 6 | 39 | yes | — |
+| 46 | `hideNavigationBarLoading` | 6 | 52 | yes | ✅ |
+| 47 | `showNavigationBarLoading` | 6 | 39 | yes | ✅ |
 | 48 | `showShareMenu` | 6 | 22 | no | — |
 | 49 | `env` | 6 | 14 | yes | ✅ |
 | 50 | `makePhoneCall` | 6 | 13 | no | ⬜ |
@@ -89,14 +89,14 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 74 | `hideKeyboard` | 3 | 12 | yes | — |
 | 75 | `onSocketClose` | 3 | 9 | yes | ✅ |
 | 76 | `requestSubscribeMessage` | 3 | 9 | no | — |
-| 77 | `canIUse` | 3 | 8 | yes | — |
+| 77 | `canIUse` | 3 | 8 | yes | ✅ |
 | 78 | `onSocketMessage` | 3 | 8 | yes | ✅ |
 | 79 | `sendSocketMessage` | 3 | 8 | yes | ✅ |
 | 80 | `onNeedPrivacyAuthorization` | 3 | 7 | no | — |
 | 81 | `onSocketOpen` | 3 | 7 | yes | ✅ |
-| 82 | `removeTabBarBadge` | 3 | 7 | yes | — |
-| 83 | `setNavigationBarColor` | 3 | 6 | yes | — |
-| 84 | `setTabBarBadge` | 3 | 6 | yes | — |
+| 82 | `removeTabBarBadge` | 3 | 7 | yes | ✅ |
+| 83 | `setNavigationBarColor` | 3 | 6 | yes | ✅ |
+| 84 | `setTabBarBadge` | 3 | 6 | yes | ✅ |
 | 85 | `chooseAddress` | 3 | 5 | no | — |
 | 86 | `createInterstitialAd` | 3 | 5 | no | — |
 | 87 | `getShareInfo` | 3 | 4 | no | — |
@@ -106,7 +106,7 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 91 | `getBackgroundAudioManager` | 3 | 3 | yes | — |
 | 92 | `playBackgroundAudio` | 2 | 23 | no | — |
 | 93 | `pauseBackgroundAudio` | 2 | 14 | no | — |
-| 94 | `getAccountInfoSync` | 2 | 12 | yes | — |
+| 94 | `getAccountInfoSync` | 2 | 12 | yes | ✅ |
 | 95 | `requirePrivacyAuthorize` | 2 | 12 | no | — |
 | 96 | `onAccelerometerChange` | 2 | 9 | yes | — |
 | 97 | `canvasGetImageData` | 2 | 8 | yes | — |
@@ -165,7 +165,7 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 | 10 | `Page.onLoad` | frameworkOption | 35 | 873 | yes | ✅ |
 | 11 | `App.onLaunch` | frameworkOption | 33 | 140 | yes | ✅ |
 | 12 | `pageJson.component` | pageJson | 30 | 1891 | yes | ✅ |
-| 13 | `pageJson.navigationBarTitleText` | pageJson | 29 | 963 | yes | — |
+| 13 | `pageJson.navigationBarTitleText` | pageJson | 29 | 963 | yes | ✅ |
 | 14 | `bindinput` | directive | 28 | 386 | yes | ✅ |
 | 15 | `bindchange` | directive | 27 | 1090 | yes | ✅ |
 | 16 | `wx:for-item` | directive | 27 | 1016 | yes | ✅ |
@@ -246,21 +246,21 @@ from the weighted denominator (see tools/usage-coverage.cjs).
 
 ## Weighted coverage
 
-Recomputed 2026-11-21T11:50:26.709Z by node tools/usage-coverage.cjs from ranking.json and a fresh scan of this repository.
+Recomputed 2026-11-22T04:29:44.811Z by node tools/usage-coverage.cjs from ranking.json and a fresh scan of this repository.
 Weights are real corpus usage (API calls / component uses); state judgement comes from
 research/usage/coverage-rules.cjs with the curated research/usage/feature-clauses.json mapping.
 
 | Category | Weighted coverage | Features covered | Excluded (out-of-scope only) |
 | --- | ---: | ---: | ---: |
-| API | 51.1% | 46/170 | 22 |
+| API | 93.1% | 69/170 | 22 |
 | Components | 100% | 32/33 | 1 |
-| Framework | 79% | 71/2016 | 13 |
-| **Overall** | **87.8%** | | |
+| Framework | 81.1% | 72/2016 | 13 |
+| **Overall** | **91.8%** | | |
 
 Known approximation: component coverage is judged at clause level, so touch-interaction
 contracts that share a covered clause (e.g. scroll-view in RENDER-01/RENDER-03) count as
 covered even when a dedicated interaction case is still pending.
 
-Top uncovered APIs: showToast, showModal, hideLoading, showLoading, setNavigationBarTitle, getSystemInfoSync, getUserInfo, getSystemInfo, getWindowInfo, hideNavigationBarLoading, showActionSheet, hideToast, getMenuButtonBoundingClientRect, showNavigationBarLoading, worklet
+Top uncovered APIs: getUserInfo, worklet, openSetting, playBackgroundAudio, showShareMenu, navigateToMiniProgram, pauseBackgroundAudio, getSetting, hideKeyboard, requirePrivacyAuthorize, chooseVideo, chooseMessageFile, openDocument, requestSubscribeMessage, onAccelerometerChange
 
-Top uncovered framework features: pageJson.navigationBarTitleText, catchtap, bindclick, bindconfirm, catchtouchmove, Page.mixins, bindclose, Page.onUnload, bindblur, Page.onHide, Page.onPullDownRefresh, mut-bind:tap, App.globalData, pageJson.navigationBarBackgroundColor, bindfocus
+Top uncovered framework features: catchtap, bindclick, bindconfirm, catchtouchmove, Page.mixins, bindclose, Page.onUnload, bindblur, Page.onHide, Page.onPullDownRefresh, mut-bind:tap, App.globalData, pageJson.navigationBarBackgroundColor, bindfocus, Page.onReachBottom

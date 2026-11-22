@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const stub = () => ({\n    play() {}, pause() {}, stop() {}, seek() {}, destroy() {},\n    onCanplay() {}, onPlay() {}, onPause() {}, onStop() {}, onEnded() {}, onTimeUpdate() {}, onError() {}, onWaiting() {}, onSeeking() {}, onSeeked() {},\n    duration: 0, currentTime: 0, paused: true, buffered: 0, src: \"\",\n  });\n  if (typeof wx.createInnerAudioContext === \"function\") wx.createInnerAudioContext = stub;\n  if (typeof wx.getBackgroundAudioManager === \"function\") wx.getBackgroundAudioManager = stub;\n}",
+  "why": "Fault injection of the audio context: playback state stays at its initial values and events never fire, so the transitions the case asserts never happen."
+}

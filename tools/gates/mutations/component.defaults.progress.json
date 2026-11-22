@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-progress\"",
+  "replace": "id=\"d-progress\" percent=\"7\"",
+  "why": "The progress default cell now sets percent to a non-default value, so the documented default the case reads back no longer matches."
+}

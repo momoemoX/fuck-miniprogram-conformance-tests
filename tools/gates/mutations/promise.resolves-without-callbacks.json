@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  // Async APIs keep working through callbacks but stop returning a promise, which is\n  // exactly the contract these cases assert.\n  for (const name of [\"setStorage\", \"getStorage\", \"removeStorage\", \"getStorageInfo\", \"getSystemInfo\"]) {\n    if (typeof wx[name] !== \"function\") continue;\n    const original = wx[name].bind(wx);\n    wx[name] = (options) => {\n      original(options);\n      return undefined;\n    };\n  }\n}",
+  "why": "Fault injection of the async API return value: the call still completes through callbacks but no longer returns a promise, so the thenable the case asserts is absent."
+}

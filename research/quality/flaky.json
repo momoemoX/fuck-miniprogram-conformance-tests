@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-21T10:40:00.000Z",
-  "method": "Two consecutive complete 725-case full-suite runs with both network fixtures (tools/http-fixture.mjs on 8123, tools/socket/echo.cjs on 8124) and driver + cold-start profiles, base library 3.7.12, via tools/devtools/run.cjs --fixtures --chunk-size 150.",
+  "generatedAt": "2026-11-22T04:56:47.000Z",
+  "method": "Two consecutive complete 740-case full-suite runs (739 default cases with both network fixtures tools/http-fixture.mjs on 8123 and tools/socket/echo.cjs on 8124 + driver & cold-start profiles via tools/devtools/run.cjs --fixtures --chunk-size 150, plus 1 native-tabbar profile case tabbar.native-controls-roundtrip via --profile native-tabbar), base library 3.7.12.",
   "runs": [
     {
-      "report": ".scratch/full-sharded-pass1.json",
-      "executed": 725,
-      "passed": 725,
+      "report": ".scratch/full-740-pass1.json + .scratch/tabbar-740-pass1.json",
+      "executed": 740,
+      "passed": 740,
       "failed": 0,
-      "outcome": "complete: 725/725 passed"
+      "outcome": "complete: 740/740 passed"
     },
     {
-      "report": ".scratch/full-sharded-pass2.json",
-      "executed": 725,
-      "passed": 725,
+      "report": ".scratch/full-740-pass2.json + .scratch/tabbar-740-pass2.json",
+      "executed": 740,
+      "passed": 740,
       "failed": 0,
-      "outcome": "complete: 725/725 passed | 725/725 baseline-confirmed (0 diffs vs pass 1)"
+      "outcome": "complete: 740/740 passed | 740/740 baseline-confirmed (0 diffs vs pass 1)"
     }
   ],
   "cases": [],
@@ -41,7 +41,7 @@
     }
   ],
   "unmeasured": {
-    "reason": "All 725 committed cases measured across both complete passes with 0 diffs.",
+    "reason": "All 740 committed cases measured across both complete passes with 0 diffs.",
     "count": 0
   }
 }

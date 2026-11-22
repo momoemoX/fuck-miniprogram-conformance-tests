@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") delete wx.onMenuButtonBoundingClientRectWeightChange;",
+  "why": "Removing the registration half of the capsule-weight listener pair makes the case observe onWeightChange=false and registered=false, while the rest of the app keeps booting."
+}

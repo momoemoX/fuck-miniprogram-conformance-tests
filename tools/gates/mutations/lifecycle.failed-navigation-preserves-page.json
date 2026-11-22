@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.navigateTo === \"function\") {\n    const original = wx.navigateTo.bind(wx);\n    wx.navigateTo = (options) => original({\n      ...options,\n      fail: (error) => {\n        // A failed navigation tears the stack down instead of preserving it.\n        if (typeof wx.reLaunch === \"function\") wx.reLaunch({ url: \"/pages/suite/index?mutated=1\" });\n        if (options && options.fail) options.fail(error);\n      },\n    });\n  }\n}",
+  "why": "Fault injection on the failed-navigation path: the handler relaunches instead of leaving the stack alone, so the preserved page the case asserts is gone."
+}

@@ -4,7 +4,7 @@ A black-box test suite for independent implementations of the Mini Program base 
 
 ## Run
 
-The suite holds **737 observed cases** across **74 in-scope clauses** (87.8% usage-weighted coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
+The suite holds **740 observed cases** across **74 in-scope clauses** (91.8% usage-weighted coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
 
 1. Open the repository root as a Mini Program project. Select base library **3.7.12** and launch `pages/suite/index` with a fresh page stack.
 2. Tap **Run suite**. The navigation cases open another page and return automatically.
@@ -24,6 +24,14 @@ node tools/devtools/run.cjs --appid <your AppID> --out report.json
 ```
 
 The script runs a temporary copy of the repository, prints the simulator's SDK version and every failing case, and writes the JSON report. It also provides the driver profile: cases that need touches queue a request through `cases/driver.js`, and the script performs the touch on the named element with `miniprogram-automator`. After the suite it restarts the mini program for the cold-start checks (`App.onPageNotFound` recovery and an independent subpackage launch) and adds their results to the same report. Add `--fixtures` after starting both network fixtures, `--ids a,b` for selected cases, and `--lib` for another base library. Current tool versions no longer load 3.7.0; requesting it falls back to a newer library, which is why the target is 3.7.12.
+
+A few APIs only exist in an app configuration the default project cannot use. `--profile native-tabbar` builds such a copy through `tools/profiles/build.cjs` (the repository plus a documented `app.json` rewrite to `tabBar.custom: false`) and runs the cases that need it:
+
+```sh
+node tools/devtools/run.cjs --appid <your AppID> --profile native-tabbar --ids tabbar.native-controls-roundtrip --out tabbar.json
+```
+
+The native tabBar controls (`showTabBar`, `hideTabBar`, `setTabBarBadge`, `setTabBarItem`, `setTabBarStyle`, `showTabBarRedDot`, `removeTabBarBadge`) are covered that way, because the default app keeps `tabBar.custom: true` for the custom-tab-bar case. A default run does not include the profile case; it stays in the observation record (with a `profile` marker) and in the spec matrix, so its coverage remains visible.
 
 The component cases are generated from the attribute catalog that the developer tool ships for WXML completion; `COVERAGE.md` describes how to regenerate and re-record them with `tools/components/`.
 
@@ -70,7 +78,7 @@ Set `fixtureUrl` and `socketUrl` in `suite-config.js` to addresses reachable fro
 
 | Entry | What it checks |
 | --- | --- |
-| Run input and gesture cases | Seventeen checks (expectations recorded on an earlier 3.7.0 host, not yet re-run on 3.7.12) for real text entry, caret movement, selected text range, confirm key, form submission including a custom form-field component, form reset, native dialog and action sheet, control values, event delivery between controls and views, and long press. Follow the instructions on the page. |
+| Run input and gesture cases | Eleven of the seventeen checks have been re-observed on the 3.7.12 simulator by `node tools/devtools/input-profile.cjs` (text entry, radio/checkbox/switch, form submit and reset, `wx://form-field`, longpress, bindinput return value, value retention, event bubbling); the evidence is `fixtures/input-profile-3.7.12.json`. Six stay manual: caret placement, text selection, the keyboard confirm key, `maxlength=0` (programmatic input bypasses the native guard), and the two native dialogs. Follow the instructions on the page. |
 | Physical device cases | Nine checks for location, sensors, wireless adapters, battery and brightness. Use a test device connected to Wi-Fi, with Bluetooth enabled and the applicable permissions granted. |
 | Hosted service cases | Three checks for account identity, login and settings. Configure a test app ID in the project and set the same value in `suite-config.js`. Login codes are discarded locally. |
 | Inspect API availability | Compare public member names and value types with the 3.7.12 simulator baseline. Inspect the broader interface catalog and missing names. |
@@ -80,6 +88,7 @@ Set `fixtureUrl` and `socketUrl` in `suite-config.js` to addresses reachable fro
 - [`SPEC_MATRIX.md`](SPEC_MATRIX.md) & [`fixtures/spec-matrix.json`](fixtures/spec-matrix.json) — Authoritative clause-level spec coverage matrix, stopping criterion, and `MISSING` / `PARTIAL` backlog (validated in CI via `npm run check:matrix`).
 - [`AGENTS.md`](AGENTS.md) — Entry guide and workflow rules for AI coding agents working on this repository.
 - [`COVERAGE.md`](COVERAGE.md) — Historical notes, baseline changes when retargeting to 3.7.12, earlier cross-checks and profile details.
+- [`STATUS.md`](STATUS.md) — What the current working tree changes, the exact ledger numbers, and the remaining work with acceptance criteria.
 
 To add a behavior, pick a `MISSING` or `PARTIAL` clause in `SPEC_MATRIX.md`, write a minimal isolated case with an explicit expected result, verify it against 3.7.12, update `fixtures/spec-matrix.json`, and run `npm run check`. Include the suite commit, implementation version, execution environment and enabled profiles when sharing results.
 

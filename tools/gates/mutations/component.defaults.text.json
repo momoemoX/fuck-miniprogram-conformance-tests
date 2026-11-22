@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-text\"",
+  "replace": "id=\"d-text\" selectable=\"{{true}}\"",
+  "why": "The text default cell now sets selectable to a non-default value, so the documented default the case reads back no longer matches."
+}

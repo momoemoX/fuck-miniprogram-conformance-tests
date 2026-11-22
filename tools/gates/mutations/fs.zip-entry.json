@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const factory = wx.getFileSystemManager.bind(wx);\n      let manager = null;\n      wx.getFileSystemManager = () => {\n        if (manager) return manager;\n        manager = factory();\n        manager.readZipEntry = (options) => {\n          const res = { entries: { \"fruit/name.txt\": { data: \"mutated\" } }, errMsg: \"readZipEntry:ok\" };\n          if (options && options.success) options.success(res);\n          if (options && options.complete) options.complete(res);\n        };\n        return manager;\n      };\n    }",
+  "why": "The zip member is replaced by placeholder text, so the entry content the case asserts no longer matches."
+}

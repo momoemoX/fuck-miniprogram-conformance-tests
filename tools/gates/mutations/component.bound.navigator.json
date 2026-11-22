@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "target=\"{{values['navigator'].target}}\"",
+  "replace": "target=\"self\"",
+  "why": "The navigator bound cell receives a literal instead of the bound target, so the attribute value the case reads back no longer matches the bound fixture."
+}

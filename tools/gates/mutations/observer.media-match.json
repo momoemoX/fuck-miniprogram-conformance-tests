@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.js",
+  "find": "  onLoad(options) {\n    this.entryOptions = options || {};",
+  "replace": "  onLoad(options) {\n    this.entryOptions = options || {};\n    if (typeof this.createMediaQueryObserver === \"function\") {\n      const create = this.createMediaQueryObserver.bind(this);\n      this.createMediaQueryObserver = () => {\n        const observer = create();\n        return {\n          observe(query, callback) {\n            if (callback) callback({ matches: false, minWidth: 0, maxWidth: 0 });\n          },\n          disconnect() {\n            if (observer && typeof observer.disconnect === \"function\") observer.disconnect();\n          },\n        };\n      };\n    }",
+  "why": "The page-level media query observer reports a non-matching result, so the matches flag the case asserts flips to false."
+}

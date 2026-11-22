@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const factory = wx.getFileSystemManager.bind(wx);\n      let manager = null;\n      wx.getFileSystemManager = () => {\n        if (manager) return manager;\n        manager = factory();\n        manager.readSync = () => ({ bytesRead: 1, arrayBuffer: new ArrayBuffer(1) });\n        return manager;\n      };\n    }",
+  "why": "Reading through a closed descriptor returns bytes instead of throwing, so the error the case requires never appears."
+}

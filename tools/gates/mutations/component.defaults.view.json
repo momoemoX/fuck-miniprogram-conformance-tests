@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-view\"",
+  "replace": "id=\"d-view\" hover-class=\"mutated\"",
+  "why": "The view default cell now sets hover-class to a non-default value, so the documented default the case reads back no longer matches."
+}

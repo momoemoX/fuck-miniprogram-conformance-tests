@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.switchTab === \"function\") {\n    const original = wx.switchTab.bind(wx);\n    wx.switchTab = (options) => {\n      if (options && String(options.url || \"\").indexOf(\"/pages/lifecycle/index\") !== -1) {\n        if (options.complete) options.complete({ errMsg: \"switchTab:fail injected\" });\n        return undefined;\n      }\n      return original(options);\n    };\n  }\n}",
+  "why": "Fault injection on the rejected switchTab: the call reports completion without the failure callback, so the fail/complete pair the case asserts no longer matches and no tab switch happens."
+}

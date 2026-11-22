@@ -71,6 +71,8 @@ const { richAndFiles } = require("../../cases/rich-files");
 const { canvasLongtail } = require("../../cases/canvas-extra");
 const { storageSerialization } = require("../../cases/storage-serialization");
 const { mediaBoundaries, videoBoundaries } = require("../../cases/media-boundaries");
+const { tabbarNative } = require("../../cases/tabbar-native");
+const { systemListeners } = require("../../cases/system-listeners");
 const config = require("../../suite-config");
 
 // Fails fast when the primitives every case depends on are unavailable.
@@ -224,6 +226,7 @@ Page({
       "Core",
       config.fixtureUrl ? "HTTP enabled" : "HTTP skipped",
       config.socketUrl ? "Socket enabled" : "Socket skipped",
+      config.profile ? "Profile " + config.profile : "Default app config",
     ].join(" · "),
   },
 
@@ -282,6 +285,7 @@ Page({
       await mediaBoundaries(this, check);
       await extended(this, check);
       await system(check);
+      await systemListeners(this, check);
       await componentCatalog(this, check);
       await promiseContract(check);
       await wxsResponder(this, check);
@@ -319,6 +323,9 @@ Page({
       await idiomsComposition(this, check);
       await idiomsStyling(this, check);
       await apiLongtail(this, config, check);
+      // Profile-only cases: the native tabBar APIs need an app without a custom tabBar,
+      // so they are registered only for the project copy built by --profile native-tabbar.
+      if (config.profile === "native-tabbar") await tabbarNative(this, check);
       // Destructive-stack reLaunch cases replace this page instance with a fresh
       // pages/suite/index, so they MUST run last after every case that uses `this`.
       await reLaunchBoundaries(check);

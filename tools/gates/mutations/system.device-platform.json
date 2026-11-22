@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      wx.getDeviceInfo = () => ({ brand: \"mutated\", model: \"mutated\", system: \"mutated\", platform: \"mutated\", memorySize: 0 });\n    }",
+  "why": "platform reports a value outside the documented enum, so the membership check the case asserts fails."
+}

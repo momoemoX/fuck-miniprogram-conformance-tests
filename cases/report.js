@@ -58,6 +58,10 @@ const SHAPE_CHECKS = new Set([
   "system.setting-shape",
   "system.sync-and-split",
   "system.window-dimensions",
+  // Listener-pair cases whose trigger is a host setting rather than a wx.* call: they
+  // pin the registration/removal contract and the current enum/geometry, not a change.
+  "theme.listener-and-current-value",
+  "system.menu-button-weight-listener",
 ]);
 
 function categoryOf(id) {

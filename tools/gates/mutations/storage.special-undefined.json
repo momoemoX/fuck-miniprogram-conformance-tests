@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const readStorage = wx.getStorageSync.bind(wx);\n  wx.getStorageSync = (key) => {\n    const value = readStorage(key);\n    if (typeof value === \"string\") return value + \"-mutated\";\n    if (typeof value === \"number\") return value + 1;\n    if (typeof value === \"boolean\") return !value;\n    if (Array.isArray(value)) return value.concat(\"mutated\");\n    if (value && typeof value === \"object\") return { ...value, mutated: true };\n    return \"mutated-empty\";\n  };\n  const readStorageAsync = wx.getStorage && wx.getStorage.bind(wx);\n  if (readStorageAsync) {\n    wx.getStorage = (options) => readStorageAsync({ ...options, success: (res) => options.success && options.success({ ...res, data: \"mutated-async\" }) });\n  }\n}",
+  "why": "Fault injection at the storage boundary: the value read back (or the write result) no longer matches what the case stored, so the assertion cannot be satisfied by re-reading its own input."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"v-button-size-1\"",
+  "replace": "id=\"v-button-size-1\" style=\"margin-left:7px\"",
+  "why": "The button.size=mini state cell gets a different margin-left, so the box the state case measures no longer matches the recorded box."
+}

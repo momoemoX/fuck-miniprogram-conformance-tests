@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.pageScrollTo === \"function\") {\n    wx.pageScrollTo = (options) => options && options.fail && options.fail({ errMsg: \"pageScrollTo:fail injected\" });\n  }\n}",
+  "why": "Fault injection of pageScrollTo: the call fails instead of scrolling, so the offset the case asserts never changes."
+}

@@ -19,5 +19,19 @@ Component({
         this.setData({ value: second });
       });
     },
+    separateSlow(first, second, spinMs) {
+      this.setData({ value: first });
+      const end = Date.now() + (spinMs || 500);
+      while (Date.now() < end) {}
+      this.setData({ value: second });
+    },
+    groupedSlow(first, second, spinMs) {
+      this.groupSetData(() => {
+        this.setData({ value: first });
+        const end = Date.now() + (spinMs || 500);
+        while (Date.now() < end) {}
+        this.setData({ value: second });
+      });
+    },
   },
 });

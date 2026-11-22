@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "value=\"{{values['checkbox'].value}}\"",
+  "replace": "value=\"mutated\"",
+  "why": "The checkbox bound cell receives a literal instead of the bound value, so the attribute value the case reads back no longer matches the bound fixture."
+}

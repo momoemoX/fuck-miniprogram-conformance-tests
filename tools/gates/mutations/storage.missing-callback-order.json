@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      wx.getStorage = (options) => {\n        const res = { data: \"\", errMsg: \"getStorage:ok\" };\n        if (options && options.success) options.success(res);\n        if (options && options.complete) options.complete(res);\n      };\n    }",
+  "why": "Reading a missing key succeeds, so the fail/complete pair the case asserts becomes success/complete."
+}

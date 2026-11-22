@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-map\"",
+  "replace": "id=\"d-map\" longitude=\"123.46\"",
+  "why": "The map default cell now sets longitude to a non-default value, so the documented default the case reads back no longer matches."
+}

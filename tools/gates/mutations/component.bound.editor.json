@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "read-only=\"{{values['editor'].readOnly}}\"",
+  "replace": "read-only=\"{{false}}\"",
+  "why": "The editor bound cell receives a literal instead of the bound read-only, so the attribute value the case reads back no longer matches the bound fixture."
+}

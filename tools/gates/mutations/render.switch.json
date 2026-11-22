@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-switch\"",
+  "replace": "id=\"d-switch\" style=\"margin-left:7px\"",
+  "why": "The switch default cell gets a different margin-left, so the host box the render case measures no longer matches the recorded box."
+}

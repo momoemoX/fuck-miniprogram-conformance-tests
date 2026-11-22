@@ -1,6 +1,0 @@
-{
-  "file": "fixtures/runtime-fixtures.js",
-  "find": "stressKeys: [\"k1\", \"k2\", \"k3\", \"k4\", \"k5\", \"k6\"],",
-  "replace": "stressKeys: [\"k1\", \"k2\", \"k3\", \"k4\", \"k1\", \"k6\"],",
-  "why": "Duplicate wx:key values break keyed reconciliation, so per-key instance identity can no longer be stable."
-}

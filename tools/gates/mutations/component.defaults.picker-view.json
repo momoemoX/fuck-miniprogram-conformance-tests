@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-picker-view\"",
+  "replace": "id=\"d-picker-view\" mask-class=\"mutated\"",
+  "why": "The picker-view default cell sets a mask class, so the empty default string the case reads back no longer matches."
+}

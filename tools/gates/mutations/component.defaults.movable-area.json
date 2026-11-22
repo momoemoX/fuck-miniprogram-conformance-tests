@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-movable-area\"",
+  "replace": "id=\"d-movable-area\" scale-area=\"{{true}}\"",
+  "why": "The movable-area default cell now sets scale-area to a non-default value, so the documented default the case reads back no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-navigator\"",
+  "replace": "id=\"d-navigator\" target=\"miniProgram\"",
+  "why": "The navigator default cell now sets target to a non-default value, so the documented default the case reads back no longer matches."
+}

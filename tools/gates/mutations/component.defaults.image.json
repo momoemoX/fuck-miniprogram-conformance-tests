@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-image\"",
+  "replace": "id=\"d-image\" src=\"mutated\"",
+  "why": "The image default cell now sets src to a non-default value, so the documented default the case reads back no longer matches."
+}

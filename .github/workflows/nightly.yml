@@ -1,0 +1,81 @@
+name: Nightly Conformance (3.7.12 Simulator)
+
+on:
+  schedule:
+    # Run daily at 03:00 UTC (11:00 CST)
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  conformance-3-7-12:
+    # Requires a self-hosted macOS runner with WeChat DevTools logged in and
+    # its CLI/automation service port enabled, plus MINIPROGRAM_APPID secret.
+    runs-on: [self-hosted, macOS]
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install DevTools runner dependencies
+        run: npm ci --prefix tools/devtools
+
+      - name: Run full 3.7.12 conformance suite (with network fixtures)
+        env:
+          APPID: ${{ secrets.MINIPROGRAM_APPID }}
+        run: |
+          if [ -z "$APPID" ]; then
+            echo "MINIPROGRAM_APPID secret is not configured." >&2
+            exit 1
+          fi
+          mkdir -p .scratch
+          node tools/http-fixture.mjs > .scratch/nightly-http.log 2>&1 &
+          HTTP_PID=$!
+          node tools/socket/echo.cjs > .scratch/nightly-ws.log 2>&1 &
+          WS_PID=$!
+          trap 'kill "$HTTP_PID" "$WS_PID" 2>/dev/null || true' EXIT
+          sleep 2
+
+          node tools/devtools/run.cjs \
+            --appid "$APPID" \
+            --fixtures \
+            --chunk-size 150 \
+            --out .scratch/nightly-full.json
+
+          node tools/devtools/run.cjs \
+            --appid "$APPID" \
+            --profile native-tabbar \
+            --ids tabbar.native-controls-roundtrip \
+            --out .scratch/nightly-native-tabbar.json
+
+      - name: Verify zero failures
+        run: |
+          node -e '
+            const fs = require("fs");
+            let failed = 0;
+            for (const file of [".scratch/nightly-full.json", ".scratch/nightly-native-tabbar.json"]) {
+              const r = JSON.parse(fs.readFileSync(file, "utf8"));
+              const results = (r.report && r.report.results) || r.results || [];
+              const fails = results.filter((x) => x.status !== "PASS");
+              console.log(file, "executed=" + results.length, "failed=" + fails.length);
+              for (const f of fails) {
+                console.error("  FAIL:", f.id, "expected=", JSON.stringify(f.expected), "actual=", JSON.stringify(f.actual));
+              }
+              failed += fails.length;
+            }
+            if (failed > 0) process.exit(1);
+          '
+
+      - name: Upload conformance reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-conformance-3.7.12-${{ github.run_id }}
+          path: |
+            .scratch/nightly-full.json
+            .scratch/nightly-native-tabbar.json
+            .scratch/nightly-http.log
+            .scratch/nightly-ws.log
+          retention-days: 30

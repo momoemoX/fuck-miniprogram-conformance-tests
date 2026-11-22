@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.getRandomValues === \"function\") {\n    wx.getRandomValues = (options) => {\n      const res = { randomValues: new ArrayBuffer(1), errMsg: \"getRandomValues:ok\" };\n      if (options && options.success) options.success(res);\n      if (options && options.complete) options.complete(res);\n    };\n  }\n}",
+  "why": "Fault injection of the random source: every request returns a single byte instead of the requested length, so the byte lengths the case asserts no longer match."
+}

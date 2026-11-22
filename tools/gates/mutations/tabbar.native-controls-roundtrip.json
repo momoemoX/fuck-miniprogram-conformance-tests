@@ -1,0 +1,7 @@
+{
+  "file": "app.json",
+  "find": "\"custom\": false",
+  "replace": "\"custom\": true",
+  "why": "Switching the profile app back to a custom tabBar removes the native slots the case drives, so every showTabBar/hideTabBar/setTabBar* call reports a failure while the sentinel case keeps running.",
+  "profile": "native-tabbar"
+}

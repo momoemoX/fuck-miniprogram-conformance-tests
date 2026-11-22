@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.createOffscreenCanvas === \"function\") {\n    wx.createOffscreenCanvas = () => ({ width: 1, height: 1, getContext: () => null });\n  }\n}",
+  "why": "Fault injection of the offscreen canvas factory: the context is missing, so the pixel reads the case performs return nothing."
+}

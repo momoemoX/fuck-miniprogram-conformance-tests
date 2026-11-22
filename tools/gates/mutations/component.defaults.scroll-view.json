@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-scroll-view\"",
+  "replace": "id=\"d-scroll-view\" scroll-x=\"{{true}}\"",
+  "why": "The scroll-view default cell now sets scroll-x to a non-default value, so the documented default the case reads back no longer matches."
+}

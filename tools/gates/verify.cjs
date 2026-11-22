@@ -2,6 +2,7 @@
 //
 //   node tools/gates/verify.cjs --ids case.a,case.b [--fixtures] [--mutation-only]
 //                               [--batch] [--appid <appid>] [--skip-mutation]
+//                               [--profile native-tabbar]
 //
 // For every id it checks:
 //   1. Stability      three runs of run.cjs produce identical per-id results, all PASS.
@@ -77,6 +78,18 @@ const batch = Boolean(option("batch", false));
 if (batch && !mutationOnly) fail("--batch is only meaningful together with --mutation-only");
 if (batch && skipMutation) fail("--batch cannot be combined with --skip-mutation");
 
+// Profile cases run against a derived app configuration (see tools/profiles/build.cjs).
+// The profile copy replaces the checkout as the base for the baseline runs, for the
+// mutation copies and for the static "snippet occurs once" check, so a mutation may
+// target a value the profile rewrites (app.json tabBar.custom) without being present in
+// the checkout in that form.
+const profile = option("profile", null);
+if (profile === true) fail("pass a profile name to --profile");
+const profileRoot = profile
+  ? require("../profiles/build.cjs").build(String(profile))
+  : null;
+const baseRoot = profileRoot || root;
+
 let appid = option("appid", null);
 if (!appid || appid === true) {
   const appidPath = path.join(root, ".scratch/appid");
@@ -129,7 +142,7 @@ function loadMutation(id) {
   if (normalized.startsWith("cases/") || normalized.startsWith("tools/")) {
     return { error: "mutation targets test code (" + mutation.file + "); it must change a fixture or config" };
   }
-  const target = path.join(root, mutation.file);
+  const target = path.join(baseRoot, mutation.file);
   if (!fs.existsSync(target)) return { error: "mutation target file " + mutation.file + " does not exist" };
   const content = fs.readFileSync(target, "utf8");
   const occurrences = content.split(mutation.find).length - 1;
@@ -215,6 +228,9 @@ function runSuite({ ids, projectRoot, label, timeoutMs }) {
   const args = [runScript, "--appid", appid, "--out", out, "--ids", ids.join(",")];
   if (useFixtures) args.push("--fixtures");
   if (projectRoot) args.push("--project-root", projectRoot);
+  // --profile only tags suite-config here: the project copy named by --project-root was
+  // already built from the profile, and a mutation run must keep running that copy.
+  if (profile) args.push("--profile", String(profile));
   console.log("verify: run " + runCounter + " (" + label + "): " + ids.join(","));
   const result = spawnSync(process.execPath, args, {
     cwd: root,
@@ -256,7 +272,7 @@ function perIdDiffs(runs, ids) {
 
 function makeTempProject() {
   const project = fs.mkdtempSync(path.join(os.tmpdir(), "mp-gate-mutated-"));
-  fs.cpSync(root, project, {
+  fs.cpSync(baseRoot, project, {
     recursive: true,
     filter: (source) => !/[\\/](\.git|node_modules|\.scratch)$/.test(source),
   });
@@ -287,11 +303,15 @@ async function main() {
   let ok = true;
 
   if (!mutationOnly) {
-    const run1 = runSuite({ ids: wanted, label: "stability 1/2" });
+    const run1 = runSuite({ ids: wanted, label: "stability 1/2", projectRoot: profileRoot });
     if (run1.error) fail(run1.error);
-    const run2 = runSuite({ ids: wanted, label: "stability 2/2" });
+    const run2 = runSuite({ ids: wanted, label: "stability 2/2", projectRoot: profileRoot });
     if (run2.error) fail(run2.error);
-    const run3 = runSuite({ ids: [SENTINEL, ...wanted], label: "order shuffled (+" + SENTINEL + ")" });
+    const run3 = runSuite({
+      ids: [SENTINEL, ...wanted],
+      label: "order shuffled (+" + SENTINEL + ")",
+      projectRoot: profileRoot,
+    });
     if (run3.error) fail(run3.error);
     for (const run of [run1, run2, run3]) {
       if (run.interrupted) fail("suite run was interrupted (" + run.file + "); fix stability first");
@@ -393,11 +413,12 @@ async function main() {
     } else {
       for (const entry of verdicts) {
       const { mutation } = loadMutation(entry.id);
+      const sentinelId = entry.id === SENTINEL ? "app.instance" : SENTINEL;
       const project = makeTempProject();
       let mutated;
       try {
         applyMutation(project, mutation);
-        mutated = runSuite({ ids: [SENTINEL, entry.id], projectRoot: project, label: "mutation" });
+        mutated = runSuite({ ids: [sentinelId, entry.id], projectRoot: project, label: "mutation" });
       } catch (error) {
         mutated = { error: error.message };
       } finally {
@@ -410,7 +431,7 @@ async function main() {
         entry.mutation = { ok: false, error: "mutated run was interrupted", why: mutation.why };
         console.error("verify: " + entry.id + " mutated run was interrupted");
       } else {
-        const sentinelEntry = mutated.results.get(SENTINEL);
+        const sentinelEntry = mutated.results.get(sentinelId);
         const targetEntry = mutated.results.get(entry.id);
         const sentinelPass = Boolean(sentinelEntry && sentinelEntry.status === "PASS");
         const targetFail = Boolean(targetEntry && targetEntry.status === "FAIL");

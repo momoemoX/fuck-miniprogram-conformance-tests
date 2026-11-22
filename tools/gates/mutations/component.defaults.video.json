@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-video\"",
+  "replace": "id=\"d-video\" src=\"mutated\"",
+  "why": "The video default cell now sets src to a non-default value, so the documented default the case reads back no longer matches."
+}

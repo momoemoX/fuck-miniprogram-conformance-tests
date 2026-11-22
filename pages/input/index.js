@@ -1,6 +1,12 @@
-// These expectations come from the earlier 3.7.0 browser host and have not yet been
-// re-run on the 3.7.12 simulator baseline; they need real keystrokes, native dialogs
-// and gestures that the automation driver does not reproduce faithfully.
+// The 17 checks on this page were first recorded on the earlier 3.7.0 browser host. The
+// 11 checks that do not need a caret, the keyboard or a native dialog were re-observed on
+// the 3.7.12 simulator by tools/devtools/input-profile.cjs (evidence:
+// fixtures/input-profile-3.7.12.json) and still match, so no expected value changed.
+// Six checks stay manual because the automation layer cannot produce them:
+// input.cursor-insert and input.selected-range need caret/selection control,
+// input.confirm needs the keyboard confirm key, input.maxlength-zero needs real
+// keystrokes (element.input() bypasses the native maxlength guard), and ui.modal-confirm /
+// ui.actionsheet-select are native host windows.
 const expected = {
   "input.detail": { value: "lime", cursor: 4 },
   "form.text": "lime",
@@ -31,6 +37,10 @@ Page({
     rows: Object.keys(expected).map((id) => ({ id, status: "NOT RUN", detail: "" })),
   },
   record(id, value) {
+    // The value is kept verbatim so tools/devtools/input-profile.cjs can read back what
+    // the 3.7.12 host produced instead of parsing the Expected/actual detail string.
+    this.observed = this.observed || {};
+    this.observed[id] = value;
     const expectedText = JSON.stringify(expected[id]);
     const actualText = JSON.stringify(value);
     this.setData({

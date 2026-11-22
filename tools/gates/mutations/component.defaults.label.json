@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-label\"",
+  "replace": "id=\"d-label\" for=\"mutated\"",
+  "why": "The label default cell now sets for to a non-default value, so the documented default the case reads back no longer matches."
+}

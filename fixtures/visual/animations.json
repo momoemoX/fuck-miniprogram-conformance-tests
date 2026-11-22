@@ -1,0 +1,27 @@
+{
+  "sdk": "3.7.12",
+  "recordedAt": "2026-11-22",
+  "tool": "tools/visual/frames.cjs",
+  "cells": {
+    "state.button.loading=true": {
+      "cell": "v-button-loading-0",
+      "stageHeight": 56,
+      "animated": true,
+      "maxPairDiffPixels": 88,
+      "keyframes": [
+        "animations/state.button.loading_true.k0.png",
+        "animations/state.button.loading_true.k1.png"
+      ]
+    },
+    "state.progress.active=true": {
+      "cell": "v-progress-active-0",
+      "stageHeight": 22,
+      "animated": false,
+      "maxPairDiffPixels": 0,
+      "keyframes": [
+        "animations/state.progress.active_true.k0.png",
+        "animations/state.progress.active_true.k1.png"
+      ]
+    }
+  }
+}

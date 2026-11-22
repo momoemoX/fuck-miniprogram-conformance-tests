@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const create = wx.createInnerAudioContext.bind(wx);\n      let shared = null;\n      wx.createInnerAudioContext = () => (shared = shared || create());\n    }",
+  "why": "Both calls hand back one shared context, so the pair of independent volumes the case asserts collapse into one."
+}

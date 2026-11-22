@@ -170,8 +170,10 @@ lines.push(
 // Skipped (line omitted) when the research artifacts are absent so CI works without them.
 try {
   const ranking = JSON.parse(fs.readFileSync(path.join(root, "research/usage/ranking.json"), "utf8"));
+  const { scanRepo } = require(path.join(root, "research/usage/scan.cjs"));
   const { computeWeightedCoverage } = require(path.join(root, "research/usage/coverage-rules.cjs"));
-  const computed = computeWeightedCoverage(ranking, null);
+  const self = scanRepo({ name: "__self__", kind: "native", license: "MIT", commit: "workdir" }, root);
+  const computed = computeWeightedCoverage(ranking, self);
   if (computed.overall.totalWeight > 0) {
     const pct = Math.round(computed.overall.weightedCoverage * 1000) / 10;
     lines.push(
@@ -288,6 +290,41 @@ for (const domain of matrix.domains) {
     );
   }
   lines.push("");
+}
+
+const outOfScopeClauses = [];
+for (const domain of matrix.domains) {
+  for (const clause of domain.clauses) {
+    if (clause.status === "out-of-scope") outOfScopeClauses.push(clause);
+  }
+}
+if (outOfScopeClauses.length || (matrix.outOfScopeCapabilities && matrix.outOfScopeCapabilities.length)) {
+  lines.push("## Out-of-Scope & Intentionally Excluded Capabilities");
+  lines.push("");
+  lines.push(
+    "This summary separates **intentionally excluded** capabilities from unverified gaps so readers can tell at a glance why an area has no automated cases in the core suite.",
+  );
+  lines.push("");
+  if (outOfScopeClauses.length) {
+    lines.push("### Out-of-Scope Clauses (Tracked in Matrix)");
+    lines.push("");
+    lines.push("| Clause | Title | Reason |");
+    lines.push("| --- | --- | --- |");
+    for (const clause of outOfScopeClauses) {
+      lines.push("| `" + clause.id + "` | " + clause.title + " | " + clause.contract + " |");
+    }
+    lines.push("");
+  }
+  if (matrix.outOfScopeCapabilities && matrix.outOfScopeCapabilities.length) {
+    lines.push("### Intentionally Excluded Capabilities (Not Tracked as Clauses)");
+    lines.push("");
+    lines.push("| Capability | Examples | Why Excluded |");
+    lines.push("| --- | --- | --- |");
+    for (const item of matrix.outOfScopeCapabilities) {
+      lines.push("| " + item.capability + " | " + item.examples + " | " + item.reason + " |");
+    }
+    lines.push("");
+  }
 }
 
 const rendered = lines.join("\n") + "\n";

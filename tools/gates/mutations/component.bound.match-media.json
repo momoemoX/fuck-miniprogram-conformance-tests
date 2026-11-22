@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "min-width=\"{{values['match-media'].minWidth}}\"",
+  "replace": "min-width=\"14\"",
+  "why": "The match-media bound cell receives a literal instead of the bound min-width, so the attribute value the case reads back no longer matches the bound fixture."
+}

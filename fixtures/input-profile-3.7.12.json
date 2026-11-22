@@ -1,0 +1,47 @@
+{
+  "sdk": "3.7.12",
+  "recordedAt": "2026-11-21",
+  "tool": "tools/devtools/input-profile.cjs",
+  "observed": {
+    "input.detail": {
+      "value": "lime",
+      "cursor": 4
+    },
+    "form.text": "lime",
+    "form.radio": "red",
+    "form.checkbox": [
+      "peel"
+    ],
+    "form.switch": true,
+    "form.custom-field": "custom-value",
+    "touch.longpress": [
+      "start",
+      "hold",
+      "end"
+    ],
+    "form.reset-defaults": {
+      "text": "",
+      "enabled": false,
+      "parts": [],
+      "color": "",
+      "amount": ""
+    },
+    "input.return-ignored": {
+      "display": "abc",
+      "detail": "abc"
+    },
+    "input.keeps-typed-value": {
+      "afterUnrelated": "seed",
+      "afterBound": "explicit"
+    },
+    "input.bubbles-parent": null
+  },
+  "manual": {
+    "input.cursor-insert": "needs caret placement, which the automation layer cannot set",
+    "input.confirm": "needs the keyboard confirm key, which the automation layer cannot press",
+    "input.maxlength-zero": "element.input() bypasses the native maxlength guard",
+    "ui.modal-confirm": "native dialog outside the WebView",
+    "ui.actionsheet-select": "native action sheet outside the WebView",
+    "input.selected-range": "needs a text selection, which the automation layer cannot set"
+  }
+}

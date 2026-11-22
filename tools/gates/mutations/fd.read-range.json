@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const manager = wx.getFileSystemManager();\n  const readSync = manager.readSync.bind(manager);\n  manager.readSync = (options) => {\n    const result = readSync(options);\n    if (options && options.arrayBuffer && result && result.bytesRead) {\n      const bytes = new Uint8Array(options.arrayBuffer);\n      if (bytes.length) bytes[0] = bytes[0] ^ 0xff;\n    }\n    return result;\n  };\n}",
+  "why": "Fault injection at the file-descriptor read boundary: the first byte of every fd read is flipped, so the content the case reads back no longer matches what it wrote."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "for=\"{{values['label'].for}}\"",
+  "replace": "for=\"mutated\"",
+  "why": "The label bound cell receives a literal instead of the bound for, so the attribute value the case reads back no longer matches the bound fixture."
+}

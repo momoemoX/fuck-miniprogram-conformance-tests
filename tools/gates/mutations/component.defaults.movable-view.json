@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-movable-view\"",
+  "replace": "id=\"d-movable-view\" direction=\"mutated\"",
+  "why": "The movable-view default cell now sets direction to a non-default value, so the documented default the case reads back no longer matches."
+}

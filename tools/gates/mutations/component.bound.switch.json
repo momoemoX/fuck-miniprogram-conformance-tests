@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "checked=\"{{values['switch'].checked}}\"",
+  "replace": "checked=\"{{false}}\"",
+  "why": "The switch bound cell receives a literal instead of the bound checked, so the attribute value the case reads back no longer matches the bound fixture."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "header-text=\"{{values['picker'].headerText}}\"",
+  "replace": "header-text=\"mutated\"",
+  "why": "The picker bound cell receives a literal instead of the bound header-text, so the attribute value the case reads back no longer matches the bound fixture."
+}

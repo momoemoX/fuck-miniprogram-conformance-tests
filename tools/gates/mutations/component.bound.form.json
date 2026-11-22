@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "report-submit=\"{{values['form'].reportSubmit}}\"",
+  "replace": "report-submit=\"{{false}}\"",
+  "why": "The form bound cell receives a literal instead of the bound report-submit, so the attribute value the case reads back no longer matches the bound fixture."
+}

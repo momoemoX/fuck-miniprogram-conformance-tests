@@ -1,6 +1,6 @@
 {
   "file": "pages/suite/index.wxml",
-  "find": "left:{{ioTargetLeft}}px;width:20px;height:20px",
-  "replace": "left:{{ioTargetLeft}}px;width:400px;height:20px",
-  "why": "The observed target is wide enough to overlap the reference root at mount, so the default observer is no longer silent and the initial-ratio contrast the case asserts breaks."
+  "find": "<view id=\"io-root\" style=\"position:fixed;top:0;left:200px;width:100px;height:100px\"/>",
+  "replace": "<view id=\"io-root\" style=\"position:fixed;top:0;left:0;width:100px;height:100px\"/>",
+  "why": "The reference box moves under the position the fixture calls outside, so the target already intersects at mount time and the initial callback the case asserts is no longer the 0/absent pair."
 }

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-button\"",
+  "replace": "id=\"d-button\" size=\"mini\"",
+  "why": "The button default cell now sets size to a non-default value, so the documented default the case reads back no longer matches."
+}

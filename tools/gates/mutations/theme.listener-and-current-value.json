@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") delete wx.offThemeChange;",
+  "why": "Removing the removal half of the theme listener pair makes the case observe offThemeChange=false and both registration results false; the rest of the app still boots."
+}

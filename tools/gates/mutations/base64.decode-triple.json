@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  wx.arrayBufferToBase64 = () => \"AAAA\";\n  wx.base64ToArrayBuffer = () => new ArrayBuffer(1);\n}",
+  "why": "Fault injection at the Base64 codec boundary: both conversions return a fixed wrong payload, so the encoded/decoded value the case asserts no longer matches."
+}

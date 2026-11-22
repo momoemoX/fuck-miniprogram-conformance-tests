@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-image\"",
+  "replace": "id=\"d-image\" style=\"margin-left:7px\"",
+  "why": "The image default cell gets a different margin-left, so the host box the render case measures no longer matches the recorded box."
+}

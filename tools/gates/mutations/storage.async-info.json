@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      wx.getStorageInfo = (options) => {\n        const res = { keys: [], currentSize: 0, limitSize: -1, errMsg: \"getStorageInfo:ok\" };\n        if (options && options.success) options.success(res);\n        if (options && options.complete) options.complete(res);\n      };\n    }",
+  "why": "The reported quota is negative, so the limit-versus-usage relation the case asserts cannot hold."
+}

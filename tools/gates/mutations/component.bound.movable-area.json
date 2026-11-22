@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "scale-area=\"{{values['movable-area'].scaleArea}}\"",
+  "replace": "scale-area=\"{{false}}\"",
+  "why": "The movable-area bound cell receives a literal instead of the bound scale-area, so the attribute value the case reads back no longer matches the bound fixture."
+}

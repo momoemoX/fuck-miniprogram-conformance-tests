@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\" && typeof wx.getStorageSync === \"function\") {\n  const readStorage = wx.getStorageSync.bind(wx);\n  // Fault injection: every stored value comes back altered, so a case that only round-trips\n  // its own write must fail instead of re-asserting its own input.\n  wx.getStorageSync = (key) => {\n    const value = readStorage(key);\n    if (typeof value === \"string\") return value + \"-mutated\";\n    if (typeof value === \"number\") return value + 1;\n    if (typeof value === \"boolean\") return !value;\n    if (Array.isArray(value)) return value.concat(\"mutated\");\n    if (value && typeof value === \"object\") return { ...value, mutated: true };\n    return \"mutated-empty\";\n  };\n}",
+  "why": "Fault injection at the storage read boundary: stored values come back altered, so the round-trip value the case asserts no longer matches while the rest of the app still boots."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-swiper\"",
+  "replace": "id=\"d-swiper\" indicator-dots=\"{{true}}\"",
+  "why": "The swiper default cell now sets indicator-dots to a non-default value, so the documented default the case reads back no longer matches."
+}

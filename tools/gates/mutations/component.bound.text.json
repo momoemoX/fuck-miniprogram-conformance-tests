@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "selectable=\"{{values['text'].selectable}}\"",
+  "replace": "selectable=\"{{false}}\"",
+  "why": "The text bound cell receives a literal instead of the bound selectable, so the attribute value the case reads back no longer matches the bound fixture."
+}

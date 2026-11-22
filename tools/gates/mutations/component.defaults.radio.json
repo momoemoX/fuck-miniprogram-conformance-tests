@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-radio\"",
+  "replace": "id=\"d-radio\" value=\"mutated\"",
+  "why": "The radio default cell now sets value to a non-default value, so the documented default the case reads back no longer matches."
+}

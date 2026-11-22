@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const getStorage = wx.getStorage.bind(wx);\n      wx.getStorage = (options) => {\n        getStorage(options);\n        return Promise.resolve({ data: undefined, errMsg: \"getStorage:ok\" });\n      };\n    }",
+  "why": "The failing call also returns a promise, so the documented rule is inverted while the fail callback still receives an errMsg."
+}

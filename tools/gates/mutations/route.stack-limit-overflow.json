@@ -1,6 +1,6 @@
 {
   "file": "pages/lifecycle/index.js",
   "find": "  record(phase) {",
-  "replace": "  record(phase) {\n    if (this.suiteName === \"s10\" && phase === \"unload\") phase = \"unloaded\";",
-  "why": "The navigation fixture page reports the tenth page's unload under a different event name, so the case's assertion that redirectTo at the stack limit unloads the replaced page no longer matches."
+  "replace": "  record(phase) {\n    if (this.suiteName === \"s9\" && phase === \"unload\") phase = \"unloaded\";",
+  "why": "The navigation fixture page reports the 10th-stack page (s9) unload under a different event name, so the case's assertion that redirectTo at the stack limit unloads the replaced page no longer matches."
 }

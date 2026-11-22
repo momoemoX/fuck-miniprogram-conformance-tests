@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "scroll-top=\"{{nodeScrollTop}}\"",
+  "replace": "scroll-top=\"{{40}}\"",
+  "why": "The scroll view starts (and stays) at a 40px offset, so the zero scroll offset the case asserts no longer holds."
+}

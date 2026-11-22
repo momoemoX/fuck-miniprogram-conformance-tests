@@ -1,2 +1,7 @@
 <wxs module="seen" src="./seen.wxs"/>
-<view id="group-value" prop="{{value}}" change:prop="{{seen.observe}}"/>
+<view
+  id="group-value"
+  prop="{{value}}"
+  change:prop="{{seen.observe}}"
+  style="position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:{{value === 1 || value === 3 ? '#ff0000' : (value === 2 || value === 4 ? '#0000ff' : '#ffffff')}};"
+/>

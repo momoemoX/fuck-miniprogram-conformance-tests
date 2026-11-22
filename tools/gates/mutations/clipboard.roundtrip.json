@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  const fail = (options) => {\n    const res = { errMsg: \"clipboard:fail injected\" };\n    if (options && options.fail) options.fail(res);\n    if (options && options.complete) options.complete(res);\n  };\n  if (typeof wx.setClipboardData === \"function\") wx.setClipboardData = fail;\n  if (typeof wx.getClipboardData === \"function\") wx.getClipboardData = fail;\n}",
+  "why": "Fault injection of the clipboard APIs: every call reports a failure, so the clipboard round-trip the case asserts never completes."
+}

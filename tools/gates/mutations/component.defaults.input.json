@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-input\"",
+  "replace": "id=\"d-input\" value=\"mutated\"",
+  "why": "The input default cell now sets value to a non-default value, so the documented default the case reads back no longer matches."
+}

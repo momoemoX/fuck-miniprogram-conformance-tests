@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  wx.downloadFile = (options) => {\n    const res = { statusCode: 200, tempFilePath: \"mutated\", errMsg: \"downloadFile:ok\" };\n    if (options && options.success) options.success(res);\n    if (options && options.complete) options.complete(res);\n  };\n}",
+  "why": "Fault injection at the network boundary: the request resolves with a fixed placeholder payload instead of the fixture server response, so the body/status the case asserts no longer matches."
+}

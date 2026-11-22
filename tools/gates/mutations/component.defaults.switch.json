@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-switch\"",
+  "replace": "id=\"d-switch\" checked=\"{{true}}\"",
+  "why": "The switch default cell now sets checked to a non-default value, so the documented default the case reads back no longer matches."
+}

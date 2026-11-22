@@ -1,0 +1,134 @@
+{
+  "generatedAt": "2026-11-22",
+  "method": "Reviewed every case that has no tools/gates/mutations/<id>.json after the 2026-11-22 backfill. A case belongs here only when no single-file change under components/, fixtures/, pages/ or app.json/app.wxss can flip its assertion, which is the mutation format the gate supports. Cases that merely lacked a mutation were given one instead.",
+  "cases": [
+    {
+      "id": "canvas.pixel-roundtrip",
+      "reason": "Draws with inline canvas calls on a canvas whose size the case sets after mount, then reads its own pixels. No repository fixture participates, and the only inputs are the base library's 2D context and pixel pipeline."
+    },
+    {
+      "id": "canvas2d.fill-and-read-pixels",
+      "reason": "Same shape as canvas.pixel-roundtrip: inline drawing, self-set canvas size, self-read pixels."
+    },
+    {
+      "id": "canvas2d.put-and-clear-rect",
+      "reason": "Inline putImageData/clearRect calls followed by a pixel read; the compared pixels are produced entirely by the case."
+    },
+    {
+      "id": "canvas2d.save-restore-transform",
+      "reason": "Asserts the 2D context's save/restore transform stack, which the case drives with inline calls."
+    },
+    {
+      "id": "canvas2d.to-data-url-and-export-file",
+      "reason": "Encodes the canvas the case just drew with inline calls and inspects the produced data URL/file; no fixture value is compared."
+    },
+    {
+      "id": "canvas2d.measure-text",
+      "reason": "Compares the 2D context's measureText output for inline strings; the font metrics come from the runtime, not from a repository fixture."
+    },
+    {
+      "id": "canvas2d.dpr-scale-alignment",
+      "reason": "Derives the expected device-pixel alignment from the pixel ratio the runtime reports and compares it with pixels it drew itself."
+    },
+    {
+      "id": "canvas2d.path-stroke-and-fill",
+      "reason": "Inline path construction plus stroke/fill, then a pixel read; nothing outside the case participates."
+    },
+    {
+      "id": "canvas2d.arc-circle-pixels",
+      "reason": "Inline arc drawing and pixel sampling; a fixture edit cannot change the rasterised shape."
+    },
+    {
+      "id": "canvas2d.clip-region",
+      "reason": "Inline clip path plus fill, verified through the case's own pixel reads."
+    },
+    {
+      "id": "canvas2d.linear-gradient",
+      "reason": "Inline gradient definition and pixel sampling; the gradient stops are case-local values."
+    },
+    {
+      "id": "canvas2d.global-alpha-blending",
+      "reason": "Inline globalAlpha blending, verified against pixels the case rendered."
+    },
+    {
+      "id": "canvas2d.composite-destination-out",
+      "reason": "Inline composite mode with self-drawn shapes and self-read pixels."
+    },
+    {
+      "id": "canvas2d.path2d-support",
+      "reason": "Asserts Path2D construction and use with inline path data; no fixture is read."
+    },
+    {
+      "id": "canvas2d.image-onerror",
+      "reason": "Asserts the error path of an image with a deliberately broken source the case supplies inline."
+    },
+    {
+      "id": "module.cache-identity",
+      "reason": "Asserts that require() hands back the same registered module object twice. A fixture edit changes what the module exports, not whether the loader caches it, so the identity the case observes is unaffected."
+    },
+    {
+      "id": "module.explicit-extension",
+      "reason": "Asserts that require('x') and require('x.js') resolve to the same cached module; resolution is base-library behaviour and is not driven by the fixture's contents."
+    },
+    {
+      "id": "module.directory-shorthand-rejected",
+      "reason": "Asserts that a directory shorthand require is rejected. Removing or adding files cannot change the loader's resolution rule."
+    },
+    {
+      "id": "app.instance",
+      "reason": "Asserts getApp() returns one stable instance. Registration happens through App() in the harness itself; no fixture edit can make the runtime hand out a second instance."
+    },
+    {
+      "id": "page.initial-route",
+      "reason": "The runner reLaunches pages/suite/index explicitly before the suite, so the recorded route and entry options do not depend on a repository value a mutation could change."
+    },
+    {
+      "id": "component.scope-boundary",
+      "reason": "Asserts a page-level selector query cannot see a node that lives inside a component. Exposing it would mean moving the node across the component boundary, which needs a coordinated page plus component edit; the mutation format applies one file."
+    },
+    {
+      "id": "contract.setdata-empty-callback",
+      "reason": "Asserts the framework still invokes the setData callback for an empty patch. Callback dispatch lives in the base library; the patch content is produced by the case."
+    },
+    {
+      "id": "pure.logic-field-update",
+      "reason": "Asserts pure-data/WXS propagation inside a component from a binding the case sets itself; the observed value is computed by the renderer, with no fixture value in between."
+    },
+    {
+      "id": "route.switch-tab-query-stripped",
+      "reason": "Records a 3.7.12 quirk: switchTab strips the query instead of rejecting. The stripped query never reaches any repository page, so there is nothing to mutate."
+    },
+    {
+      "id": "animation.step-snapshot",
+      "reason": "The Animation API queue and its step snapshots are built inline by the case; the probe's static styles are not among the asserted values."
+    },
+    {
+      "id": "animation.export-clears-queue",
+      "reason": "Asserts the Animation API's export/clear semantics driven by inline animation steps; no repository fixture participates."
+    },
+    {
+      "id": "animate.override-previous-keyframe",
+      "reason": "The keyframes are supplied inline through the Animation API; the repository defines no @keyframes for the probe, so a stylesheet edit cannot change what the case observes."
+    },
+    {
+      "id": "animate.scroll-driven-keyframe",
+      "reason": "The scroll-driven keyframe is applied inline by the case; no repository stylesheet declares it."
+    },
+    {
+      "id": "animate.missing-selector-no-throw",
+      "reason": "Asserts that animating a missing selector does not throw; the selector is a case-local string and the behaviour belongs to the Animation API."
+    },
+    {
+      "id": "error.console-not-onerror",
+      "reason": "Asserts that console output does not reach the App.onError hook. The hook is only invoked by the base library, so no fixture or config edit can make console.error produce an onError delivery."
+    },
+    {
+      "id": "query.field-selection",
+      "reason": "Asserts that requesting only dataset does not also return size fields. That is the selector-query field-selection rule in the base library; the queried node exists either way, so no fixture edit can make width appear."
+    },
+    {
+      "id": "query.viewport-offset",
+      "reason": "Asserts that selectViewport().scrollOffset() reports two finite numbers. Both values are produced by the base library from the host scroll state; no edit under components/, fixtures/, pages/ or app.json can make a platform-provided number non-finite."
+    }
+  ]
+}

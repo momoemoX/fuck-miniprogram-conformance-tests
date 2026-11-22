@@ -3,6 +3,7 @@
 //   node tools/devtools/run.cjs --appid wx0123456789abcdef [--lib 3.7.12] [--out report.json]
 //                               [--fixtures] [--ids case.a,case.b] [--cli /path/to/cli]
 //                               [--project-root /custom/copy] [--chunk-size 150]
+//                               [--profile native-tabbar]
 //
 // The developer tool must be logged in with its service port enabled. Automation does
 // not accept the tourist AppID, so pass an AppID the logged-in account can open. The
@@ -13,6 +14,10 @@
 // simulator sessions of N cases each and merges them into one report, avoiding the
 // automator WebSocket bridge degradation that appears ~35 minutes into a 700+ case
 // single session. Default behaviour (without --chunk-size) is unchanged.
+// --profile NAME builds a derived project through tools/profiles/build.cjs and runs it;
+// app-level configurations that cannot coexist with the default app.json (a native
+// tabBar instead of the custom one) are expressed that way. The profile name reaches
+// pages/suite/index.js through suite-config.js, which registers the profile-only cases.
 //
 // Besides starting the suite, this runner is the driver profile: it performs the touch
 // input that cases request through cases/driver.js, and after the suite it runs the
@@ -47,13 +52,29 @@ if (!appid) {
   process.exit(2);
 }
 
-const projectRoot = path.resolve(option("project-root", root));
+const projectRootOption = option("project-root", null);
+const profile = option("profile", null);
+if (profile === true) {
+  console.error("Pass a profile name to --profile (see tools/profiles/build.cjs).");
+  process.exit(2);
+}
+let projectRoot;
+if (profile && !projectRootOption) {
+  projectRoot = require("../profiles/build.cjs").build(profile);
+} else if (profile) {
+  // An explicit --project-root is already the project to run; --profile only names the
+  // configuration it carries (the acceptance gate builds and mutates its own copies).
+  projectRoot = path.resolve(projectRootOption);
+} else {
+  projectRoot = path.resolve(projectRootOption || root);
+}
 const fixtures = Boolean(option("fixtures", false));
 const suiteConfig = {
   fixtureUrl: fixtures ? "http://127.0.0.1:8123" : "",
   socketUrl: fixtures ? "ws://127.0.0.1:8124" : "",
   testAppId: "",
   driver: true,
+  profile: profile ? String(profile) : "",
 };
 
 function prepareTempProject() {

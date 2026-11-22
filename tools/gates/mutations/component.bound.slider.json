@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "min=\"{{values['slider'].min}}\"",
+  "replace": "min=\"14\"",
+  "why": "The slider bound cell receives a literal instead of the bound min, so the attribute value the case reads back no longer matches the bound fixture."
+}

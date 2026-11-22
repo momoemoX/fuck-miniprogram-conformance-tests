@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const request = wx.request.bind(wx);\n      wx.request = (options) => Object.assign({ then() {} }, request(options));\n    }",
+  "why": "The request task gains a then method, so the case that asserts task APIs are not promisified observes the opposite."
+}

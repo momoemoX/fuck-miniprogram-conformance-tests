@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "value=\"{{values['radio'].value}}\"",
+  "replace": "value=\"mutated\"",
+  "why": "The radio bound cell receives a literal instead of the bound value, so the attribute value the case reads back no longer matches the bound fixture."
+}

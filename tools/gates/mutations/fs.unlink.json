@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "    this.bootTrace.push(\"launch\");",
+  "replace": "    this.bootTrace.push(\"launch\");\n    if (typeof wx !== \"undefined\") {\n      const factory = wx.getFileSystemManager.bind(wx);\n      let manager = null;\n      wx.getFileSystemManager = () => {\n        if (manager) return manager;\n        manager = factory();\n        manager.unlinkSync = () => undefined;\n        return manager;\n      };\n    }",
+  "why": "unlinkSync silently does nothing, so the directory listing still holds the removed entry."
+}

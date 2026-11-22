@@ -1,0 +1,6 @@
+{
+  "file": "components/gallery/index.wxml",
+  "find": "id=\"d-checkbox\"",
+  "replace": "id=\"d-checkbox\" value=\"mutated\"",
+  "why": "The checkbox default cell now sets value to a non-default value, so the documented default the case reads back no longer matches."
+}

@@ -1,0 +1,6 @@
+{
+  "file": "app.js",
+  "find": "const wxPageNotFoundEvents = [];",
+  "replace": "const wxPageNotFoundEvents = [];\nif (typeof wx !== \"undefined\") {\n  if (typeof wx.connectSocket === \"function\") {\n    wx.connectSocket = () => ({\n      onOpen() {}, onMessage() {}, onClose() {}, onError() {},\n      send() {}, close() {},\n    });\n  }\n}",
+  "why": "Fault injection of the socket: the returned task never opens, receives or sends, so the echoed payload the case asserts never arrives."
+}
