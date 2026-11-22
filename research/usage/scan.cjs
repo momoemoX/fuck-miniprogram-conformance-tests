@@ -380,6 +380,20 @@ function scanJsonFile(full, bucket) {
   }
 }
 
+function scanStyleFeatures(files) {
+  let fixed = 0;
+  for (const file of files) {
+    const ext = path.extname(file).slice(1);
+    if (!['wxss', 'css', 'scss', 'less', 'sass', 'vue', 'wpy', 'wxml'].includes(ext)) continue;
+    let source = fs.readFileSync(file, 'utf8');
+    if (ext === 'vue' || ext === 'wpy') source = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+    if (ext === 'wxml') source = [...source.replace(/<!--[\s\S]*?-->/g, '').matchAll(/\bstyle\s*=\s*["']([^"']*)["']/g)].map(m => m[1]).join('\n');
+    source = source.replace(/\/\*[\s\S]*?\*\//g, '');
+    fixed += [...source.matchAll(/(?:^|[;{\s])position\s*:\s*fixed\b/gi)].length;
+  }
+  return fixed ? { 'wxss.position.fixed': fixed } : {};
+}
+
 function scanRepo(repo, repoDir) {
   const bucket = {
     files: { js: 0, template: 0, json: 0, wxs: 0 },
@@ -509,6 +523,7 @@ function scanRepo(repo, repoDir) {
     appJsonKeys: toObj(bucket._appJson),
     pageJsonKeys: toObj(bucket._pageJson),
     wxs: bucket._wxs,
+    wxssFeatures: scanStyleFeatures(files),
   };
 }
 
@@ -532,7 +547,11 @@ function main() {
     }
     try {
       const result = scanRepo(repo, repoDir);
-      fs.writeFileSync(path.join(rawDir, dirName(repo) + ".json"), JSON.stringify(result, null, 2) + "\n");
+      const output = path.join(rawDir, dirName(repo) + ".json");
+      const record = arg('styles-only', false) && fs.existsSync(output)
+        ? { ...JSON.parse(fs.readFileSync(output, 'utf8')), wxssFeatures: result.wxssFeatures }
+        : result;
+      fs.writeFileSync(output, JSON.stringify(record, null, 2) + "\n");
       done += 1;
       console.log("scan: " + repo.name + " (" + result.filesScanned + " files, " + Object.keys(result.wxApi).length + " wx APIs)");
     } catch (error) {

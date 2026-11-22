@@ -1,0 +1,81 @@
+{
+  "interactive-e2e": {
+    "api": [
+      "previewImage",
+      "previewMedia",
+      "chooseImage",
+      "chooseMedia",
+      "chooseVideo",
+      "chooseMessageFile",
+      "saveImageToPhotosAlbum",
+      "chooseLocation",
+      "choosePoi",
+      "openLocation",
+      "openDocument",
+      "showModal",
+      "showActionSheet",
+      "showToast",
+      "showLoading",
+      "pageScrollTo",
+      "stopPullDownRefresh"
+    ],
+    "component": [
+      "picker",
+      "scroll-view",
+      "swiper",
+      "movable-view",
+      "movable-area"
+    ],
+    "framework": [
+      "Page.onPageScroll",
+      "Page.onReachBottom",
+      "Page.onPullDownRefresh",
+      "wxss.position.fixed"
+    ]
+  },
+  "excluded-platform": {
+    "api": [
+      "requestPayment",
+      "cloud",
+      "login",
+      "checkSession",
+      "getUserProfile",
+      "getUserInfo",
+      "scanCode",
+      "makePhoneCall",
+      "vibrateShort",
+      "vibrateLong",
+      "requestSubscribeMessage"
+    ],
+    "component": [
+      "ad",
+      "official-account",
+      "open-data"
+    ],
+    "framework": [
+      "Page.onShareAppMessage",
+      "Page.onShareTimeline",
+      "Page.onAddToFavorites",
+      "appJson.embeddedAppIdList"
+    ]
+  },
+  "parameterCases": {
+    "previewImage": [
+      "preview-image.empty-urls",
+      "preview-image.missing-urls"
+    ],
+    "previewMedia": [
+      "preview-media.empty-sources",
+      "web.preview-media.current-out-of-range"
+    ],
+    "saveImageToPhotosAlbum": [
+      "web.save-image.empty-path",
+      "web.save-image.missing-file"
+    ],
+    "openLocation": [
+      "open-location.missing-coordinates",
+      "open-location.missing-latitude",
+      "open-location.missing-longitude"
+    ]
+  }
+}

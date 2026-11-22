@@ -73,6 +73,7 @@ const { storageSerialization } = require("../../cases/storage-serialization");
 const { mediaBoundaries, videoBoundaries } = require("../../cases/media-boundaries");
 const { tabbarNative } = require("../../cases/tabbar-native");
 const { systemListeners } = require("../../cases/system-listeners");
+const { interactiveErrors, strictInteractiveErrors } = require("../../cases/interactive-errors");
 const config = require("../../suite-config");
 
 // Fails fast when the primitives every case depends on are unavailable.
@@ -235,6 +236,7 @@ Page({
     this.setData({ started: true, summary: "Running" });
     const report = makeReport(this.selectedIds);
     const { check } = report;
+    const strictWebContracts = Boolean(config.strictWebContracts || (this.selectedIds || []).some(id => id.indexOf("web.") === 0));
     let interrupted = null;
     try {
       // The harness itself relies on timers, promises and setData callbacks. Without
@@ -283,6 +285,7 @@ Page({
       await formats(check);
       await platform(check);
       await mediaBoundaries(this, check);
+      await interactiveErrors(check);
       await extended(this, check);
       await system(check);
       await systemListeners(this, check);
@@ -329,6 +332,9 @@ Page({
       // Destructive-stack reLaunch cases replace this page instance with a fresh
       // pages/suite/index, so they MUST run last after every case that uses `this`.
       await reLaunchBoundaries(check);
+      if (strictWebContracts) {
+        await strictInteractiveErrors(check);
+      }
     } catch (error) {
       interrupted = String(error && error.message ? error.message : error);
     }
@@ -348,6 +354,7 @@ Page({
         http: !!config.fixtureUrl,
         socket: !!config.socketUrl,
         driver: !!config.driver,
+        strictWebContracts,
       },
       breakdown: report.breakdown(),
       results: report.results,

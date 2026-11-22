@@ -1,133 +1,108 @@
-// Usage-frequency-weighted coverage of the suite.
-//
-//   node tools/usage-coverage.cjs [--json <out>]
-//
-// Reads research/usage/ranking.json (produced by research/usage/rank.cjs, which already
-// annotates every entry with suiteUses and a covered/uncovered/excluded state using the
-// shared research/usage/coverage-rules.cjs), re-scans this repository to confirm the
-// annotation is current, and reports what share of real-world usage weight the suite
-// covers. Excluded features (out-of-scope-only mappings) are removed from the denominator.
-// Prints per-category weighted coverage, overall coverage, and the top uncovered features
-// (the coverage backlog). Re-run after every case batch and record the overall number in the ledger.
-const fs = require("fs");
-const path = require("path");
-
+// Usage: node tools/usage-coverage.cjs [--json out.json] [--semantic-report core.json]
+//        [--visual-report visual.json] [--interactive-report interactive.json]
+const fs = require("node:fs");
+const path = require("node:path");
 const root = path.resolve(__dirname, "..");
-const rankingPath = path.join(root, "research/usage/ranking.json");
-const { scanRepo } = require(path.join(root, "research/usage/scan.cjs"));
-
-const outIndex = process.argv.indexOf("--json");
-const outPath = outIndex === -1 ? null : path.resolve(process.argv[outIndex + 1]);
-
-if (!fs.existsSync(rankingPath)) {
-  console.error("usage-coverage: research/usage/ranking.json missing — run node research/usage/rank.cjs first");
-  process.exit(1);
+const { scanRepo } = require("../research/usage/scan.cjs");
+const {
+  computeWeightedCoverage,
+} = require("../research/usage/coverage-rules.cjs");
+function option(name) {
+  const index = process.argv.indexOf("--" + name);
+  if (index < 0) return null;
+  const value = process.argv[index + 1];
+  if (!value || value.startsWith("--"))
+    throw new Error("Missing value for --" + name);
+  return path.resolve(value);
 }
-const ranking = JSON.parse(fs.readFileSync(rankingPath, "utf8"));
-const self = scanRepo({ name: "__self__", kind: "native", license: "MIT", commit: "workdir" }, root);
-
-const { computeWeightedCoverage } = require(path.join(root, "research/usage/coverage-rules.cjs"));
-const computed = computeWeightedCoverage(ranking, self);
-const apiResult = computed.api;
-const componentResult = computed.components;
-const frameworkResult = computed.framework;
-const totalWeight = computed.overall.totalWeight;
-const totalCovered = computed.overall.coveredWeight;
-
+const readReport = (name) => {
+  const file = option(name);
+  return file ? JSON.parse(fs.readFileSync(file, "utf8")) : undefined;
+};
+const evidence = {
+  semanticReport: readReport("semantic-report"),
+  visualReport: readReport("visual-report"),
+  interactiveReport: readReport("interactive-report"),
+};
+const ranking = JSON.parse(
+  fs.readFileSync(path.join(root, "research/usage/ranking.json"), "utf8"),
+);
+const self = scanRepo(
+  { name: "__self__", kind: "native", license: "MIT", commit: "workdir" },
+  root,
+);
 const summary = {
   generatedAt: new Date().toISOString(),
   reposScanned: ranking.reposScanned,
-  api: apiResult,
-  components: componentResult,
-  framework: frameworkResult,
-  overall: {
-    totalWeight,
-    coveredWeight: totalCovered,
-    weightedCoverage: totalWeight ? totalCovered / totalWeight : 0,
-  },
+  ...computeWeightedCoverage(ranking, self, evidence),
 };
 const pct = (value) => Math.round(value * 1000) / 10;
 console.log("usage-coverage: repos scanned " + summary.reposScanned);
-console.log(
-  "usage-coverage: API weighted coverage " +
-    pct(apiResult.weightedCoverage) +
-    "% (" +
-    apiResult.featuresCovered +
-    "/" +
-    apiResult.featuresTotal +
-    " features, " +
-    apiResult.featuresExcluded +
-    " excluded)",
-);
-console.log(
-  "usage-coverage: component weighted coverage " +
-    pct(componentResult.weightedCoverage) +
-    "% (" +
-    componentResult.featuresCovered +
-    "/" +
-    componentResult.featuresTotal +
-    " features)",
-);
-console.log(
-  "usage-coverage: framework weighted coverage " +
-    pct(frameworkResult.weightedCoverage) +
-    "% (" +
-    frameworkResult.featuresCovered +
-    "/" +
-    frameworkResult.featuresTotal +
-    " features)",
-);
-console.log("usage-coverage: OVERALL weighted coverage " + pct(summary.overall.weightedCoverage) + "%");
-if (apiResult.staleAnnotations || componentResult.staleAnnotations || frameworkResult.staleAnnotations) {
+for (const key of ["api", "components", "framework"]) {
+  const category = summary[key];
   console.log(
-    "usage-coverage: NOTE " +
-      (apiResult.staleAnnotations + componentResult.staleAnnotations + frameworkResult.staleAnnotations) +
-      " ranking annotations are stale — re-run node research/usage/rank.cjs",
+    `usage-coverage: ${key} ${pct(category.weightedCoverage)}% (${category.featuresCovered}/${category.featuresTotal - category.featuresExcluded} in-scope features; ${category.featuresInteractive} interactive-e2e; ${category.featuresExcluded} excluded-platform)`,
   );
 }
-console.log("usage-coverage: top uncovered APIs: " + apiResult.uncovered.slice(0, 10).map((entry) => entry.name).join(", "));
-console.log("usage-coverage: top uncovered components: " + componentResult.uncovered.slice(0, 10).map((entry) => entry.name).join(", "));
-console.log("usage-coverage: top uncovered framework features: " + frameworkResult.uncovered.slice(0, 10).map((entry) => entry.name).join(", "));
-if (outPath) fs.writeFileSync(outPath, JSON.stringify(summary, null, 2) + "\n");
-
-// Maintain the  section of research/usage/REPORT.md between markers so the report
-// always states the current weighted coverage.
-const reportPath = path.join(root, "research/usage/REPORT.md");
-if (fs.existsSync(reportPath)) {
-  const topUncovered = (list, key, n) =>
-    list
-      .slice(0, n)
-      .map((entry) => entry.name)
-      .join(", ");
-  const section = [
+for (const [key, layer] of Object.entries(summary.dimensions)) {
+  console.log(
+    `usage-coverage: ${key} ${pct(layer.weightedCoverage)}% (${layer.coveredWeight}/${layer.totalWeight} usage weight; ${layer.evidence})`,
+  );
+}
+console.log(
+  "usage-coverage: OVERALL " +
+    pct(summary.overall.weightedCoverage) +
+    "% (each feature counted once; every required layer must pass)",
+);
+const out = option("json");
+if (out) {
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, JSON.stringify(summary, null, 2) + "\n");
+}
+if (!Object.values(evidence).some(Boolean)) {
+  const reportPath = path.join(root, "research/usage/REPORT.md");
+  const report = fs.readFileSync(reportPath, "utf8");
+  const start = report.indexOf("## Weighted coverage");
+  const lines = [
     "## Weighted coverage",
     "",
-    "Recomputed " +
-      summary.generatedAt +
-      " by node tools/usage-coverage.cjs from ranking.json and a fresh scan of this repository.",
-    "Weights are real corpus usage (API calls / component uses); state judgement comes from",
-    "research/usage/coverage-rules.cjs with the curated research/usage/feature-clauses.json mapping.",
+    "Recomputed by `node tools/usage-coverage.cjs` from ranking.json and a fresh repository scan.",
+    "Only `excluded-platform` leaves the denominator. `interactive-e2e` always stays in it.",
+    "Layer 1 is the suite baseline unless `--semantic-report` supplies candidate results. Layers 2 and 3 require candidate reports; missing evidence counts as uncovered.",
+    "Interactive features require Layer 3 and their mapped Layer 1 parameter contracts; components with visual references additionally require every Layer 2 reference. Other features require Layer 1.",
     "",
-    "| Category | Weighted coverage | Features covered | Excluded (out-of-scope only) |",
-    "| --- | ---: | ---: | ---: |",
-    "| API | " + pct(apiResult.weightedCoverage) + "% | " + apiResult.featuresCovered + "/" + apiResult.featuresTotal + " | " + apiResult.featuresExcluded + " |",
-    "| Components | " + pct(componentResult.weightedCoverage) + "% | " + componentResult.featuresCovered + "/" + componentResult.featuresTotal + " | " + componentResult.featuresExcluded + " |",
-    "| Framework | " + pct(frameworkResult.weightedCoverage) + "% | " + frameworkResult.featuresCovered + "/" + frameworkResult.featuresTotal + " | " + frameworkResult.featuresExcluded + " |",
-    "| **Overall** | **" + pct(summary.overall.weightedCoverage) + "%** | | |",
+    "| Category | Weighted coverage | Covered / in-scope features | interactive-e2e | excluded-platform |",
+    "| --- | ---: | ---: | ---: | ---: |",
+  ];
+  for (const key of ["api", "components", "framework"]) {
+    const c = summary[key];
+    lines.push(
+      `| ${key} | ${pct(c.weightedCoverage)}% | ${c.featuresCovered}/${c.featuresTotal - c.featuresExcluded} | ${c.featuresInteractive} | ${c.featuresExcluded} |`,
+    );
+  }
+  lines.push(
     "",
-    "Known approximation: component coverage is judged at clause level, so touch-interaction",
-    "contracts that share a covered clause (e.g. scroll-view in RENDER-01/RENDER-03) count as",
-    "covered even when a dedicated interaction case is still pending.",
+    "| Dimension | Covered / required usage weight | Coverage | Evidence |",
+    "| --- | ---: | ---: | --- |",
+  );
+  for (const [key, c] of Object.entries(summary.dimensions))
+    lines.push(
+      `| ${key} | ${c.coveredWeight}/${c.totalWeight} | ${pct(c.weightedCoverage)}% | ${c.evidence} |`,
+    );
+  lines.push(
     "",
-    "Top uncovered APIs: " + topUncovered(apiResult.uncovered, "name", 15) + "",
+    `**Overall: ${pct(summary.overall.weightedCoverage)}%.** Feature usage weight is counted once, and a feature needs every required layer to pass.`,
     "",
-    "Top uncovered framework features: " + topUncovered(frameworkResult.uncovered, "name", 15) + "",
+    "Run with `--semantic-report core.json --visual-report visual.json --interactive-report interactive.json --json coverage.json` to measure a Web candidate. Candidate runs do not overwrite this baseline report.",
     "",
-  ].join("\n");
-  const startMarker = "## Weighted coverage";
-  const report = fs.readFileSync(reportPath, "utf8");
-  const startIndex = report.indexOf(startMarker);
-  const base = startIndex === -1 ? report.replace(/## Weighted coverage[\s\S]*$/, "") : report.slice(0, startIndex);
-  fs.writeFileSync(reportPath, base + section);
-  console.log("usage-coverage: updated REPORT.md weighted-coverage section");
+    "Top uncovered APIs: " +
+      summary.api.uncovered.map((e) => e.name).join(", "),
+    "",
+    "Three-dimensional coverage is not comparable with the historical semantic-only percentage.",
+    "",
+  );
+  fs.writeFileSync(
+    reportPath,
+    (start < 0 ? report : report.slice(0, start)) + lines.join("\n"),
+  );
 }

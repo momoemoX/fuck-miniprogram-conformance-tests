@@ -11,7 +11,8 @@
       "Core deterministic wx.* APIs (Promise contract, Storage, FileSystemManager, FileDescriptor, Base64, Worker, Clipboard, System/Device info, HTTP/WebSocket fixture contracts).",
       "Baseline policy: expectations reproduce what base library 3.7.12 does in the official simulator with the WebView renderer and the default component framework. Where 3.7.12 deviates from the documentation, the observed behavior is the expectation, the case is tagged 'quirk' in cases/report.js, and the clause contract names the deviation.",
       "Denominator rule: every clause cites the official documentation sections it is derived from in 'sources'. A documented feature without cases must appear as a 'missing' clause, or as an 'out-of-scope' clause that states why, so that 0 MISSING means the documented surface is accounted for rather than only that the listed clauses pass.",
-      "Driver profile: cases that need real touch input or a mini program restart run only under tools/devtools/run.cjs, which performs touches requested through cases/driver.js and runs the cold-start checks after the suite. A manual run of pages/suite/index leaves them out, like the HTTP and WebSocket fixture profiles."
+      "Driver profile: cases that need real touch input or a mini program restart run only under tools/devtools/run.cjs, which performs touches requested through cases/driver.js and runs the cold-start checks after the suite. A manual run of pages/suite/index leaves them out, like the HTTP and WebSocket fixture profiles.",
+      "Web-reproducible media, file, location, feedback and picker UI plus viewport/gesture contracts belong to interactive-e2e (Layer 3) and remain in the weighted coverage denominator. Only excluded-platform capabilities leave that denominator."
     ],
     "outOfScope": [
       "Generic Web/DOM/HTML5 Canvas drawing minutiae already covered by Web Platform Tests (WPT) where Mini Program engines delegate directly to WebView/Skia (e.g., exhaustive Canvas path join/miter/bezier permutations).",
@@ -1442,6 +1443,36 @@
           ],
           "cases": [],
           "gaps": []
+        },
+        {
+          "id": "RENDER-07",
+          "title": "Real scrolling, fixed viewport layout and touch gestures",
+          "priority": "P1",
+          "automatable": "interactive",
+          "status": "missing",
+          "contract": "A fixed fixture keeps exactly the same viewport top after actual 300px page scrolling. pageScrollTo moves content, bottom/pull gestures trigger Page callbacks, swiper emits change/animationfinish with a new index, and movable-view changes both geometry and a touch-sourced event.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/scroll-view.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/swiper.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/movable-view.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/scroll/wx.pageScrollTo.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html"
+          ],
+          "cases": [],
+          "interactiveCases": [
+            "interactive.viewport.fixed",
+            "interactive.page-scroll-to",
+            "interactive.reach-bottom",
+            "interactive.pull-down",
+            "interactive.swiper.drag",
+            "interactive.movable.drag",
+            "interactive.scroll-view.wheel"
+          ],
+          "contractCases": [],
+          "gaps": [
+            "Run all interactive/cases/d.json scenarios against the Web host; callbacks without visible displacement or synthetic dispatchEvent calls do not prove real gesture support."
+          ]
         }
       ]
     },
@@ -1944,6 +1975,115 @@
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/network/udp/wx.createUDPSocket.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/network/tcp/wx.createTCPSocket.html"
+          ]
+        },
+        {
+          "id": "NET-11",
+          "title": "Media pick/preview/file UI and parameter failures",
+          "priority": "P1",
+          "automatable": "interactive",
+          "status": "partial",
+          "contract": "Invalid preview lists deliver fail then complete without success or a synchronous throw. Web media/file UI must render decoded media, intercept hit testing, navigate and unmount, and selected files must survive getImageInfo and previewImage. Strict Web error requirements are recorded separately from 3.7.12 observations.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.previewImage.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.previewMedia.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseImage.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseMedia.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/video/wx.chooseVideo.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.saveImageToPhotosAlbum.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/media/image/wx.chooseMessageFile.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/file/wx.openDocument.html"
+          ],
+          "cases": [
+            "preview-image.empty-urls",
+            "preview-image.missing-urls",
+            "preview-media.empty-sources"
+          ],
+          "interactiveCases": [
+            "interactive.preview-image.url",
+            "interactive.preview-image.index",
+            "interactive.preview-image.local",
+            "interactive.preview-media.mixed",
+            "interactive.chooseImage.file-loop",
+            "interactive.chooseMedia.file-loop",
+            "interactive.chooseVideo.file-loop",
+            "interactive.chooseMessageFile.file-loop",
+            "interactive.save-image.download",
+            "interactive.open-document.close"
+          ],
+          "contractCases": [
+            "web.preview-media.current-out-of-range",
+            "web.save-image.empty-path",
+            "web.save-image.missing-file"
+          ],
+          "gaps": [
+            "Run all mapped interactive/cases/a.json scenarios against the Web host; a static wx API mention is not evidence of a rendered or clickable UI.",
+            "The 3.7.12 probe resolves previewMedia current=3 with one source successfully. Numeric previewImage.current is a requested Web compatibility extension (official current is a URL string). Neither is claimed as a confirmed 3.7.12 failure contract.",
+            "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed."
+          ]
+        },
+        {
+          "id": "NET-12",
+          "title": "Location picker/map UI and required coordinate failures",
+          "priority": "P1",
+          "automatable": "interactive",
+          "status": "partial",
+          "contract": "openLocation requires both coordinates and fails through fail+complete when either is absent. chooseLocation coordinates are optional: no-coordinate calls open a chooser. The Web picker must accept real confirm/cancel clicks and unmount; chooseLocation and choosePoi return location fields, while openLocation has no documented location result payload.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.chooseLocation.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.choosePoi.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/location/wx.openLocation.html"
+          ],
+          "cases": [
+            "open-location.missing-coordinates",
+            "open-location.missing-latitude",
+            "open-location.missing-longitude"
+          ],
+          "interactiveCases": [
+            "interactive.chooseLocation.cancel",
+            "interactive.chooseLocation.confirm",
+            "interactive.choosePoi.cancel",
+            "interactive.choosePoi.confirm",
+            "interactive.open-location.close"
+          ],
+          "contractCases": [],
+          "gaps": [
+            "Run all mapped interactive/cases/b.json scenarios, using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
+          ]
+        },
+        {
+          "id": "NET-13",
+          "title": "Modal, feedback mask and five picker modes",
+          "priority": "P1",
+          "automatable": "interactive",
+          "status": "missing",
+          "contract": "Dialogs and pickers respond to real clicks/typing and unmount with the matching callback result. Masked toast/loading intercept an otherwise working underlying button. Selector/multiSelector/time/date/region return the selected values.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showModal.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showActionSheet.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showToast.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showLoading.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/picker.html"
+          ],
+          "cases": [],
+          "interactiveCases": [
+            "interactive.modal.confirm",
+            "interactive.modal.cancel",
+            "interactive.modal.editable",
+            "interactive.action-sheet.select",
+            "interactive.action-sheet.cancel",
+            "interactive.action-sheet.mask",
+            "interactive.showToast.mask",
+            "interactive.showLoading.mask",
+            "interactive.picker.selector",
+            "interactive.picker.multiSelector",
+            "interactive.picker.time",
+            "interactive.picker.date",
+            "interactive.picker.region"
+          ],
+          "contractCases": [],
+          "gaps": [
+            "Host-driven scenarios are specified in interactive/cases/c.json; run and retain candidate JSON reports. Layer 1 callback shape checks do not close these interaction gaps."
           ]
         }
       ]

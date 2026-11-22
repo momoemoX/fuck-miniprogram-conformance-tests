@@ -105,6 +105,17 @@ for (const entry of unmutable) {
   }
 }
 
+const strictIds = require('../../cases/interactive-errors').STRICT_IDS;
+const contractLedger = JSON.parse(fs.readFileSync(unmutablePath, 'utf8')).contractCases || [];
+const contractIds = new Set();
+for (const entry of contractLedger) {
+  if (!strictIds.includes(entry.id) || !entry.reason || contractIds.has(entry.id)) {
+    problems.push('Invalid or duplicate strict contract ledger entry: ' + entry.id);
+  }
+  contractIds.add(entry.id);
+}
+for (const id of strictIds) if (!contractIds.has(id)) problems.push(id + ': strict Web contract has no mutation disposition');
+
 const unaccounted = caseIds.filter((id) => !mutated.has(id) && !unmutableIds.has(id));
 for (const id of unaccounted) {
   problems.push(id + ": neither a mutation file nor an unmutable entry");
@@ -131,6 +142,6 @@ if (!quiet) {
       caseIds.length +
       " cases have a mutation (" +
       percent +
-      "%), 0 unaccounted.",
+      "%), 0 unaccounted; " + contractIds.size + " strict Web contracts separately reviewed.",
   );
 }

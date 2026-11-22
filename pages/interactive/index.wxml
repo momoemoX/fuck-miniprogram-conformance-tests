@@ -1,0 +1,27 @@
+<view wx:if="{{ready}}" id="interactive-fixture">
+  <view id="fixed-probe">Fixed viewport probe</view>
+  <button id="underlay" bindtap="underlay">Underlying button</button>
+  <button wx:if="{{kind === 'api'}}" id="run" bindtap="run">Run API</button>
+  <button wx:if="{{kind === 'api'}}" id="inspect-file" bindtap="inspectFile">Inspect chosen image</button>
+  <button wx:if="{{kind === 'api'}}" id="preview-file" bindtap="previewFile">Preview chosen image</button>
+  <picker wx:if="{{kind === 'picker'}}" id="picker" mode="{{mode}}"
+    range="{{mode === 'multiSelector' ? multiRange : range}}" value="{{pickerValue}}"
+    bindchange="pickerChange" bindcancel="pickerCancel" bindcolumnchange="pickerColumnChange">
+    <button>Open {{mode}} picker</button>
+  </picker>
+  <swiper wx:if="{{kind === 'swiper'}}" id="swiper" duration="200" bindchange="swiperChange" bindanimationfinish="swiperFinish">
+    <swiper-item><view class="slide">First slide</view></swiper-item>
+    <swiper-item><view class="slide second">Second slide</view></swiper-item>
+  </swiper>
+  <movable-area wx:if="{{kind === 'movable'}}" id="movable-area">
+    <movable-view id="movable" direction="all" inertia="{{false}}" bindchange="movableChange">Drag me</movable-view>
+  </movable-area>
+  <scroll-view wx:if="{{kind === 'scroll-view'}}" id="inner-scroll" scroll-y bindscroll="scrollViewScroll">
+    <view id="inner-marker">Scroll-view content marker</view>
+    <view style="height: 1600px">Inner scroll content</view>
+  </scroll-view>
+  <view id="gesture-surface">Pull down here</view>
+  <text id="interactive-state">{{stateJSON}}</text>
+  <view wx:if="{{kind === 'scroll' || kind === 'api'}}" id="scroll-space">Scroll content</view>
+  <view id="bottom-marker">Bottom of fixture</view>
+</view>

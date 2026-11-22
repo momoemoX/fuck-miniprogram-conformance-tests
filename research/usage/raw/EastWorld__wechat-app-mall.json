@@ -405,5 +405,8 @@
     "modules": 7,
     "src": 0,
     "files": 1
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 71
   }
 }

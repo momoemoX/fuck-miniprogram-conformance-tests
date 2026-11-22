@@ -833,5 +833,8 @@
     "modules": 147,
     "src": 140,
     "files": 35
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 46
   }
 }

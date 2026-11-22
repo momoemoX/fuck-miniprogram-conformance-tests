@@ -142,5 +142,8 @@
     "modules": 0,
     "src": 0,
     "files": 0
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 7
   }
 }

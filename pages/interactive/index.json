@@ -1,0 +1,5 @@
+{
+  "navigationBarTitleText": "Interactive conformance",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 40
+}

@@ -1,0 +1,587 @@
+[
+  {
+    "id": "interactive.preview-image.url",
+    "group": "A",
+    "title": "User switches both directions and dismisses a multi-image preview",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User switches both directions and dismisses a multi-image preview",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "previewImage"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "previewImage",
+      "options": {
+        "urls": [
+          "$image1",
+          "$image2",
+          "$image3"
+        ],
+        "current": "$image2"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "image",
+        "asset": "image2"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "click",
+        "target": "next"
+      },
+      {
+        "action": "image-changed"
+      },
+      {
+        "action": "click",
+        "target": "previous"
+      },
+      {
+        "action": "image",
+        "asset": "image2"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewImage",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.preview-image.index",
+    "group": "A",
+    "title": "User switches both directions and dismisses a multi-image preview",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User switches both directions and dismisses a multi-image preview",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "previewImage"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "previewImage",
+      "options": {
+        "urls": [
+          "$image1",
+          "$image2",
+          "$image3"
+        ],
+        "current": 1
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "image",
+        "asset": "image2"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "click",
+        "target": "next"
+      },
+      {
+        "action": "image-changed"
+      },
+      {
+        "action": "click",
+        "target": "previous"
+      },
+      {
+        "action": "image",
+        "asset": "image2"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewImage",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.preview-image.local",
+    "group": "A",
+    "title": "User previews a local wxfile image and dismisses it",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User opens a generated local image",
+    "then": "The local path is wxfile://, decoded media is hit-testable, and dismissal unmounts it",
+    "features": {
+      "api": [
+        "previewImage"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "previewImage",
+      "options": {
+        "urls": [
+          "$localImage"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "local-file"
+      },
+      {
+        "action": "image"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewImage",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.preview-media.mixed",
+    "group": "A",
+    "title": "User switches from a loaded image to playable video and back",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User switches from a loaded image to playable video and back",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "previewMedia"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "previewMedia",
+      "options": {
+        "sources": [
+          {
+            "url": "$image1",
+            "type": "image"
+          },
+          {
+            "url": "$video",
+            "type": "video",
+            "poster": "$image2"
+          }
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "image",
+        "asset": "image1"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "click",
+        "target": "next"
+      },
+      {
+        "action": "video"
+      },
+      {
+        "action": "click",
+        "target": "previous"
+      },
+      {
+        "action": "image",
+        "asset": "image1"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewMedia",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.chooseImage.file-loop",
+    "group": "A",
+    "title": "User selects a real file and receives a usable wxfile path",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User selects a real file and receives a usable wxfile path",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseImage",
+        "getImageInfo",
+        "previewImage"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseImage",
+      "options": {
+        "count": 1,
+        "sourceType": [
+          "album"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "upload",
+        "asset": "image1"
+      },
+      {
+        "action": "callback",
+        "method": "chooseImage",
+        "event": "success"
+      },
+      {
+        "action": "file-result",
+        "method": "chooseImage",
+        "asset": "image1"
+      },
+      {
+        "action": "click",
+        "target": "inspect-file"
+      },
+      {
+        "action": "callback",
+        "method": "getImageInfo",
+        "event": "success"
+      },
+      {
+        "action": "image-info"
+      },
+      {
+        "action": "click",
+        "target": "preview-file"
+      },
+      {
+        "action": "image",
+        "asset": "image1"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewImage",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.chooseMedia.file-loop",
+    "group": "A",
+    "title": "User selects a real file and receives a usable wxfile path",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User selects a real file and receives a usable wxfile path",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseMedia",
+        "getImageInfo",
+        "previewImage"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseMedia",
+      "options": {
+        "count": 1,
+        "sourceType": [
+          "album"
+        ],
+        "mediaType": [
+          "image"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "upload",
+        "asset": "image1"
+      },
+      {
+        "action": "callback",
+        "method": "chooseMedia",
+        "event": "success"
+      },
+      {
+        "action": "file-result",
+        "method": "chooseMedia",
+        "asset": "image1"
+      },
+      {
+        "action": "click",
+        "target": "inspect-file"
+      },
+      {
+        "action": "callback",
+        "method": "getImageInfo",
+        "event": "success"
+      },
+      {
+        "action": "image-info"
+      },
+      {
+        "action": "click",
+        "target": "preview-file"
+      },
+      {
+        "action": "image",
+        "asset": "image1"
+      },
+      {
+        "action": "hit-media"
+      },
+      {
+        "action": "dismiss-media"
+      },
+      {
+        "action": "media-closed"
+      },
+      {
+        "action": "callback",
+        "method": "previewImage",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.chooseVideo.file-loop",
+    "group": "A",
+    "title": "User selects a real file and receives a usable wxfile path",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User selects a real file and receives a usable wxfile path",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseVideo"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseVideo",
+      "options": {
+        "count": 1,
+        "sourceType": [
+          "album"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "upload",
+        "asset": "video"
+      },
+      {
+        "action": "callback",
+        "method": "chooseVideo",
+        "event": "success"
+      },
+      {
+        "action": "file-result",
+        "method": "chooseVideo",
+        "asset": "video"
+      }
+    ]
+  },
+  {
+    "id": "interactive.chooseMessageFile.file-loop",
+    "group": "A",
+    "title": "User selects a real file and receives a usable wxfile path",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User selects a real file and receives a usable wxfile path",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseMessageFile"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseMessageFile",
+      "options": {
+        "count": 1,
+        "type": "file"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "upload",
+        "asset": "document"
+      },
+      {
+        "action": "callback",
+        "method": "chooseMessageFile",
+        "event": "success"
+      },
+      {
+        "action": "file-result",
+        "method": "chooseMessageFile",
+        "asset": "document"
+      }
+    ]
+  },
+  {
+    "id": "interactive.save-image.download",
+    "group": "A",
+    "title": "User saves a local image and receives actual downloadable bytes",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User saves a local image and receives actual downloadable bytes",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "saveImageToPhotosAlbum"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "saveImageToPhotosAlbum",
+      "options": {
+        "filePath": "$localImage"
+      }
+    },
+    "steps": [
+      {
+        "action": "download"
+      },
+      {
+        "action": "callback",
+        "method": "saveImageToPhotosAlbum",
+        "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.open-document.close",
+    "group": "A",
+    "title": "User opens readable document content and closes the viewer",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User opens readable document content and closes the viewer",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "openDocument"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "openDocument",
+      "options": {
+        "filePath": "$localDocument",
+        "fileType": "pdf"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "document"
+      },
+      {
+        "action": "click",
+        "target": "close"
+      },
+      {
+        "action": "closed"
+      },
+      {
+        "action": "callback",
+        "method": "openDocument",
+        "event": "success"
+      }
+    ]
+  }
+]

@@ -1,18 +1,14 @@
-// Shared coverage judgement for the usage reports (used by rank.cjs and tools/usage-coverage.cjs).
-//
-// A feature counts as covered when the suite itself uses it AND it maps to at least one
-// COVERED spec-matrix clause. Mapping comes from the curated research/usage/feature-clauses.json;
-// unlisted features fall back to clause-text mention matching (word boundaries) for APIs and
-// components, and to principled prefix rules for directives. A feature is "excluded" from the
-// weighted denominator when its curated clause list is empty or every mapped clause is
-// out-of-scope (device/commercial behaviour the suite cannot observe).
+// Shared usage classification and evidence-based coverage for the three suite layers.
 const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..", "..");
 const matrix = require(path.join(root, "fixtures/spec-matrix.json"));
 const featureClauses = JSON.parse(
-  fs.readFileSync(path.join(root, "research/usage/feature-clauses.json"), "utf8"),
+  fs.readFileSync(
+    path.join(root, "research/usage/feature-clauses.json"),
+    "utf8",
+  ),
 );
 
 const clauseById = new Map();
@@ -20,7 +16,10 @@ const clauseTexts = [];
 for (const domain of matrix.domains) {
   for (const clause of domain.clauses) {
     clauseById.set(clause.id, clause);
-    clauseTexts.push([clause.id, (clause.id + " " + clause.title + " " + clause.contract).toLowerCase()]);
+    clauseTexts.push([
+      clause.id,
+      (clause.id + " " + clause.title + " " + clause.contract).toLowerCase(),
+    ]);
   }
 }
 
@@ -32,55 +31,71 @@ function clausesMentioning(text) {
   const looseRegex = new RegExp(escaped);
   const hits = [];
   for (const [id, text] of clauseTexts) {
-    if (wordRegex.test(text) || (needle.length >= 8 && looseRegex.test(text))) hits.push(id);
+    if (wordRegex.test(text) || (needle.length >= 8 && looseRegex.test(text)))
+      hits.push(id);
   }
   return hits;
 }
 
-function resolveOutcome(clauseIds, curatedEmpty) {
-  // curated empty list -> excluded (deliberately unobservable); nothing found at all -> uncovered
-  if (!clauseIds.length) return curatedEmpty ? "excluded" : "uncovered";
+function resolveOutcome(clauseIds) {
+  if (!clauseIds.length) return "uncovered";
   const statuses = clauseIds.map((id) => (clauseById.get(id) || {}).status);
   if (statuses.some((status) => !status)) return "uncovered"; // unknown clause id is a data bug
-  if (statuses.every((status) => status === "out-of-scope")) return "excluded";
-  return clauseIds.some((id) => clauseById.get(id).status === "covered") ? "covered" : "uncovered";
+  if (statuses.every((status) => status === "out-of-scope"))
+    return "excluded-platform";
+  return clauseIds.some((id) => clauseById.get(id).status === "covered")
+    ? "covered"
+    : "uncovered";
 }
 
 function directiveClause(name) {
-  if (name.startsWith("capture-bind:") || name.startsWith("capture-catch:")) return ["EVT-01"];
+  if (name.startsWith("capture-bind:") || name.startsWith("capture-catch:"))
+    return ["EVT-01"];
   if (name.startsWith("mut-bind:")) return ["EVT-03"];
   if (name.startsWith("model:")) return ["WXML-06"];
   if (name.startsWith("mark:")) return ["EVT-02"];
   if (name.startsWith("generic:")) return ["COMP-05"];
   if (name === "data-*") return ["EVT-01"];
-  if (name.startsWith("wx:if") || name.startsWith("wx:elif") || name.startsWith("wx:else") || name === "hidden")
+  if (
+    name.startsWith("wx:if") ||
+    name.startsWith("wx:elif") ||
+    name.startsWith("wx:else") ||
+    name === "hidden"
+  )
     return ["WXML-01"];
   if (name.startsWith("wx:for") || name === "wx:key") return ["WXML-02"];
-  if (name.startsWith("bind") || name.startsWith("catch")) return ["EVT-01", "RENDER-01"];
+  if (name.startsWith("bind") || name.startsWith("catch"))
+    return ["EVT-01", "RENDER-01"];
   return null;
 }
 
-function makeJudge(suiteUsage) {
+const policy = require("./coverage-policy.json");
+function classify(kind, name, clauses) {
+  for (const outcome of ["interactive-e2e", "excluded-platform"]) {
+    if ((policy[outcome][kind] || []).includes(name))
+      return { outcome, clauses };
+  }
+  return { outcome: resolveOutcome(clauses), clauses };
+}
+
+function makeJudge() {
   function api(name) {
     const curated = featureClauses.api[name];
-    const curatedEmpty = curated !== undefined && curated.length === 0;
     const clauses = curated !== undefined ? curated : clausesMentioning(name);
-    const outcome = resolveOutcome(clauses, curatedEmpty);
-    return { outcome, clauses };
+    return classify("api", name, clauses);
   }
   function component(name) {
     const curated = featureClauses.component[name];
-    const curatedEmpty = curated !== undefined && curated.length === 0;
     const clauses = curated !== undefined ? curated : clausesMentioning(name);
-    const outcome = resolveOutcome(clauses, curatedEmpty);
-    return { outcome, clauses };
+    return classify("component", name, clauses);
   }
   function framework(name, kind) {
     let clauses = featureClauses.framework[name];
     if (clauses === undefined) {
       if (kind === "directive") {
         const ruled = directiveClause(name);
-        clauses = ruled !== null ? ruled : clausesMentioning(name.replace(/:.*/, ""));
+        clauses =
+          ruled !== null ? ruled : clausesMentioning(name.replace(/:.*/, ""));
       } else if (kind === "appJson" || kind === "pageJson") {
         clauses = clausesMentioning(name.split(".")[1]);
       } else if (kind === "frameworkOption") {
@@ -89,34 +104,49 @@ function makeJudge(suiteUsage) {
         clauses = clausesMentioning(name);
       }
     }
-    const curatedEmpty = clauses !== undefined && featureClauses.framework[name] !== undefined && clauses.length === 0;
-    return { outcome: resolveOutcome(clauses, curatedEmpty), clauses };
+    return classify("framework", name, clauses);
   }
   return { api, component, framework };
 }
 
-const aliases = JSON.parse(fs.readFileSync(path.join(root, "research/usage/aliases.json"), "utf8"));
+const aliases = JSON.parse(
+  fs.readFileSync(path.join(root, "research/usage/aliases.json"), "utf8"),
+);
 const suiteDynamic = new Set(aliases.suiteDynamic.map((entry) => entry.member));
 // Suite usage: static wx.<member> occurrences plus string-parameterised helper call sites
 // recorded in research/usage/aliases.json.
 function suiteApiKeys(self) {
+  const interactive = new Set(
+    require("../../tools/interactive/catalog.cjs")
+      .loadCases()
+      .flatMap((c) => c.features.api),
+  );
   return (name) =>
     Boolean(
-      (self.wxApi && Object.prototype.hasOwnProperty.call(self.wxApi, name)) || suiteDynamic.has(name),
+      (self.wxApi && Object.prototype.hasOwnProperty.call(self.wxApi, name)) ||
+        suiteDynamic.has(name) ||
+        interactive.has(name),
     );
 }
 function suiteComponentKeys(self) {
   return (name) =>
     Boolean(
-      (self.builtinComponents && Object.prototype.hasOwnProperty.call(self.builtinComponents, name)) ||
-        (self.customComponents && Object.prototype.hasOwnProperty.call(self.customComponents, name)),
+      (self.builtinComponents &&
+        Object.prototype.hasOwnProperty.call(self.builtinComponents, name)) ||
+        (self.customComponents &&
+          Object.prototype.hasOwnProperty.call(self.customComponents, name)),
     );
 }
 
 function suiteFrameworkKeys(self) {
   return (entry) => {
     const { name, kind } = entry;
-    if (kind === "directive") return Boolean(self.directives && Object.prototype.hasOwnProperty.call(self.directives, name));
+    if (kind === "wxss") return Boolean(self.wxssFeatures?.[name]);
+    if (kind === "directive")
+      return Boolean(
+        self.directives &&
+          Object.prototype.hasOwnProperty.call(self.directives, name),
+      );
     if (kind === "appJson" || kind === "pageJson") {
       const short = name.split(".")[1];
       const bag = kind === "appJson" ? self.appJsonKeys : self.pageJsonKeys;
@@ -130,47 +160,153 @@ function suiteFrameworkKeys(self) {
         self.frameworkOptions &&
           self.frameworkOptions[construct] &&
           self.frameworkOptions[construct].options &&
-          Object.prototype.hasOwnProperty.call(self.frameworkOptions[construct].options, option),
+          Object.prototype.hasOwnProperty.call(
+            self.frameworkOptions[construct].options,
+            option,
+          ),
       );
     }
     return name === "wxs" && Boolean(self.wxs && self.wxs.tags > 0);
   };
 }
 
-// Single source of truth for usage-frequency-weighted coverage (shared by
-// tools/usage-coverage.cjs and tools/spec-matrix.cjs). Excludes out-of-scope-only
-// features from the denominator and requires both suite usage and a COVERED clause.
-function computeWeightedCoverage(ranking, self) {
-  const judge = makeJudge();
-  const usesApi = self ? suiteApiKeys(self) : null;
-  const usesComp = self ? suiteComponentKeys(self) : null;
-  const usesFw = self ? suiteFrameworkKeys(self) : null;
+function resultMap(report) {
+  const list = report?.report?.results || report?.results || [];
+  const map = new Map();
+  for (const entry of list) {
+    map.set(
+      entry.id,
+      map.has(entry.id) ? { id: entry.id, status: "DUPLICATE" } : entry,
+    );
+  }
+  return map;
+}
 
-  function weighted(list, weightKey, judgeFn, usesFn) {
-    let total = 0;
-    let covered = 0;
-    let excluded = 0;
-    let featuresCovered = 0;
-    let featuresExcluded = 0;
+function computeWeightedCoverage(ranking, self, evidence = {}) {
+  const {
+    loadCases,
+    suiteDigest,
+  } = require("../../tools/interactive/catalog.cjs");
+  const interactiveCases = loadCases();
+  const manifest = require("../../fixtures/visual/manifest.json").references;
+  const judge = makeJudge();
+  const interactive = resultMap(evidence.interactiveReport);
+  const interactiveValid =
+    evidence.interactiveReport?.layer === "interactive-e2e" &&
+    evidence.interactiveReport?.suiteDigest === suiteDigest();
+  const visual = resultMap(evidence.visualReport);
+  const semantic = evidence.semanticReport
+    ? resultMap(evidence.semanticReport)
+    : null;
+  const dimensions = Object.fromEntries(
+    ["semantic", "visual", "interactive"].map((key) => [
+      key,
+      {
+        totalWeight: 0,
+        coveredWeight: 0,
+        evidence:
+          key === "semantic"
+            ? semantic
+              ? "candidate-report"
+              : "suite-baseline"
+            : key === "visual"
+              ? evidence.visualReport
+                ? "candidate-report"
+                : "missing-report"
+              : interactiveValid
+                ? "candidate-report"
+                : "missing-or-stale-report",
+      },
+    ]),
+  );
+  function weighted(list, weightKey, kind, judgeFn, usesFn) {
+    let total = 0,
+      covered = 0,
+      excluded = 0,
+      featuresCovered = 0,
+      featuresExcluded = 0,
+      featuresInteractive = 0,
+      staleAnnotations = 0;
     const uncovered = [];
-    let staleAnnotations = 0;
     for (const entry of list || []) {
       const weight = entry[weightKey] || 0;
       const usesNow = usesFn ? usesFn(entry) : Boolean(entry.suiteUses);
       if (usesFn && usesNow !== Boolean(entry.suiteUses)) staleAnnotations += 1;
-      const { outcome } = judgeFn(entry);
-      if (outcome === "excluded") {
+      const { outcome, clauses } = judgeFn(entry);
+      if (outcome === "excluded-platform") {
         excluded += weight;
-        featuresExcluded += 1;
+        featuresExcluded++;
         continue;
       }
       total += weight;
-      if (outcome === "covered" && usesNow) {
-        covered += weight;
-        featuresCovered += 1;
+      const checks = {};
+      if (outcome === "interactive-e2e") {
+        featuresInteractive++;
+        const required = interactiveCases.filter((c) =>
+          c.features[kind === "component" ? "components" : kind].includes(
+            entry.name,
+          ),
+        );
+        checks.interactive =
+          interactiveValid &&
+          required.length > 0 &&
+          required.every((c) => interactive.get(c.id)?.status === "PASS");
+        const parameters =
+          kind === "api" ? policy.parameterCases[entry.name] : null;
+        if (parameters)
+          checks.semantic = parameters.every((id) =>
+            semantic
+              ? semantic.get(id)?.status === "PASS"
+              : Object.hasOwn(require("../../fixtures/reference"), id),
+          );
       } else {
-        uncovered.push(entry);
+        const ids = [
+          ...new Set(
+            clauses.flatMap((id) => {
+              const clause = clauseById.get(id);
+              if (!clause || clause.status !== "covered") return [];
+              return [
+                ...(clause.cases || []),
+                ...Object.keys(require("../../fixtures/reference")).filter(
+                  (c) =>
+                    (clause.casePrefixes || []).some((prefix) =>
+                      c.startsWith(prefix),
+                    ),
+                ),
+              ];
+            }),
+          ),
+        ];
+        checks.semantic =
+          outcome === "covered" &&
+          usesNow &&
+          (!semantic ||
+            (ids.length > 0 &&
+              ids.every((id) => semantic.get(id)?.status === "PASS")));
       }
+      if (kind === "component") {
+        const refs = Object.keys(manifest).filter(
+          (key) =>
+            key === entry.name || key.startsWith("state." + entry.name + "."),
+        );
+        if (refs.length)
+          checks.visual = refs.every(
+            (key) => visual.get("visual." + key)?.status === "PASS",
+          );
+      }
+      for (const [layer, passed] of Object.entries(checks)) {
+        dimensions[layer].totalWeight += weight;
+        if (passed) dimensions[layer].coveredWeight += weight;
+      }
+      if (Object.values(checks).every(Boolean)) {
+        covered += weight;
+        featuresCovered++;
+      } else
+        uncovered.push({
+          ...entry,
+          state: outcome === "interactive-e2e" ? outcome : "uncovered",
+          missingLayers: Object.keys(checks).filter((key) => !checks[key]),
+        });
     }
     return {
       totalWeight: total,
@@ -180,29 +316,54 @@ function computeWeightedCoverage(ranking, self) {
       featuresTotal: (list || []).length,
       featuresCovered,
       featuresExcluded,
-      uncovered: uncovered.slice().sort((a, b) => (b[weightKey] || 0) - (a[weightKey] || 0)).slice(0, 25),
+      featuresInteractive,
+      uncovered: uncovered
+        .sort((a, b) => (b[weightKey] || 0) - (a[weightKey] || 0))
+        .slice(0, 25),
       staleAnnotations,
     };
   }
-
-  const api = weighted(ranking.api, "calls", (e) => judge.api(e.name), usesApi ? (e) => usesApi(e.name) : null);
+  const usesApi = self ? suiteApiKeys(self) : null;
+  const usesComp = self ? suiteComponentKeys(self) : null;
+  const usesFw = self ? suiteFrameworkKeys(self) : null;
+  const api = weighted(
+    ranking.api,
+    "calls",
+    "api",
+    (e) => judge.api(e.name),
+    usesApi ? (e) => usesApi(e.name) : null,
+  );
   const components = weighted(
     ranking.components,
     "uses",
+    "component",
     (e) => judge.component(e.name),
     usesComp ? (e) => usesComp(e.name) : null,
   );
-  const framework = weighted(ranking.framework, "uses", (e) => judge.framework(e.name, e.kind), usesFw);
-  const totalWeight = api.totalWeight + components.totalWeight + framework.totalWeight;
-  const totalCovered = api.coveredWeight + components.coveredWeight + framework.coveredWeight;
+  const framework = weighted(
+    ranking.framework,
+    "uses",
+    "framework",
+    (e) => judge.framework(e.name, e.kind),
+    usesFw,
+  );
+  for (const layer of Object.values(dimensions))
+    layer.weightedCoverage = layer.totalWeight
+      ? layer.coveredWeight / layer.totalWeight
+      : 0;
+  const totalWeight =
+    api.totalWeight + components.totalWeight + framework.totalWeight;
+  const coveredWeight =
+    api.coveredWeight + components.coveredWeight + framework.coveredWeight;
   return {
     api,
     components,
     framework,
+    dimensions,
     overall: {
       totalWeight,
-      coveredWeight: totalCovered,
-      weightedCoverage: totalWeight ? totalCovered / totalWeight : 0,
+      coveredWeight,
+      weightedCoverage: totalWeight ? coveredWeight / totalWeight : 0,
     },
   };
 }

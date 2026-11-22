@@ -29,10 +29,10 @@
       "API-05"
     ],
     "showModal": [
-      "API-05"
+      "NET-13"
     ],
     "showActionSheet": [
-      "API-05"
+      "NET-13"
     ],
     "setNavigationBarTitle": [
       "API-05"
@@ -282,10 +282,10 @@
       "NET-05"
     ],
     "chooseLocation": [
-      "NET-05"
+      "NET-12"
     ],
     "openLocation": [
-      "NET-05"
+      "NET-12"
     ],
     "makePhoneCall": [
       "NET-05"
@@ -297,40 +297,36 @@
       "NET-05"
     ],
     "getNetworkType": [
-      "NET-05"
+      "API-05"
     ],
-    "onNetworkStatusChange": [
-      "NET-05"
-    ],
+    "onNetworkStatusChange": [],
     "login": [],
     "checkSession": [],
     "getUserProfile": [],
     "requestPayment": [],
     "cloud": [],
     "chooseImage": [
-      "NET-05"
+      "NET-11"
     ],
     "chooseMedia": [
-      "NET-05"
+      "NET-11"
     ],
     "previewImage": [
-      "NET-05"
+      "NET-11"
     ],
     "saveImageToPhotosAlbum": [
-      "NET-05"
+      "NET-11"
     ],
     "compressImage": [
-      "NET-05"
+      "NET-03"
     ],
     "getImageInfo": [
-      "NET-05"
+      "NET-03"
     ],
     "scanCode": [
       "NET-05"
     ],
-    "setKeepScreenOn": [
-      "NET-05"
-    ],
+    "setKeepScreenOn": [],
     "getWeRunData": [
       "NET-05"
     ],
@@ -375,6 +371,21 @@
     ],
     "createTCPSocket": [
       "NET-10"
+    ],
+    "previewMedia": [
+      "NET-11"
+    ],
+    "chooseVideo": [
+      "NET-11"
+    ],
+    "chooseMessageFile": [
+      "NET-11"
+    ],
+    "openDocument": [
+      "NET-11"
+    ],
+    "choosePoi": [
+      "NET-12"
     ]
   },
   "component": {
@@ -425,8 +436,7 @@
       "RENDER-01"
     ],
     "picker": [
-      "RENDER-01",
-      "NET-04"
+      "NET-13"
     ],
     "picker-view": [
       "RENDER-01"
@@ -836,6 +846,9 @@
     ],
     "pageJson.disableScroll": [
       "ROUTE-06"
+    ],
+    "wxss.position.fixed": [
+      "RENDER-07"
     ]
   }
 }

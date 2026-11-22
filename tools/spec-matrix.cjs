@@ -35,6 +35,25 @@ for (const domain of matrix.domains) {
   }
 }
 
+const { loadCases } = require('./interactive/catalog.cjs');
+const { STRICT_IDS } = require('../cases/interactive-errors');
+const interactiveIds = new Set(loadCases().map(c => c.id));
+const mappedInteractive = new Set();
+const mappedContracts = new Set();
+for (const domain of matrix.domains) for (const clause of domain.clauses) {
+  for (const id of clause.interactiveCases || []) {
+    if (!interactiveIds.has(id)) errors.push(clause.id + ': unknown interactive case ' + id);
+    if (!clause.sources?.length) errors.push(clause.id + ': interactive cases require documentation sources');
+    mappedInteractive.add(id);
+  }
+  for (const id of clause.contractCases || []) {
+    if (!STRICT_IDS.includes(id)) errors.push(clause.id + ': unknown strict Web contract ' + id);
+    mappedContracts.add(id);
+  }
+}
+for (const id of interactiveIds) if (!mappedInteractive.has(id)) errors.push('Unmapped interactive case: ' + id);
+for (const id of STRICT_IDS) if (!mappedContracts.has(id)) errors.push('Unmapped strict Web contract: ' + id);
+
 // Resolve matched cases per clause (explicit cases + unclaimed prefix matches).
 const allClaimed = new Set();
 const resolvedByClause = new Map();
@@ -166,7 +185,7 @@ lines.push(
 );
 // usage-frequency-weighted coverage over the API/component/framework ranking
 // produced by research/usage, using the exact same shared calculation as
-// tools/usage-coverage.cjs (out-of-scope-only features excluded from the denominator).
+// tools/usage-coverage.cjs (platform exclusions only; missing visual/E2E evidence stays uncovered).
 // Skipped (line omitted) when the research artifacts are absent so CI works without them.
 try {
   const ranking = JSON.parse(fs.readFileSync(path.join(root, "research/usage/ranking.json"), "utf8"));
@@ -208,6 +227,17 @@ for (const row of domainRows) {
   );
 }
 lines.push("");
+lines.push('## Separate Web acceptance layers');
+lines.push('');
+lines.push('These are executable requirements, not confirmed 3.7.12 baseline results. Missing candidate reports never count as interactive coverage.');
+lines.push('');
+lines.push('| Clause | Host-driven E2E scenarios | Strict Layer 1 Web error contracts |');
+lines.push('| --- | --- | --- |');
+for (const domain of matrix.domains) for (const clause of domain.clauses) {
+  if (!(clause.interactiveCases?.length || clause.contractCases?.length)) continue;
+  lines.push('| `' + clause.id + '` | ' + (clause.interactiveCases || []).map(id => '`' + id + '`').join(', ') + ' | ' + (clause.contractCases || []).map(id => '`' + id + '`').join(', ') + ' |');
+}
+lines.push('');
 lines.push("## Scope & Stopping Criterion (for Humans and AI Agents)");
 lines.push("");
 lines.push("**In scope (Mini Program-specific contracts):**");

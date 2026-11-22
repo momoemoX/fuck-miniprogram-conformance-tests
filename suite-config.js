@@ -4,4 +4,4 @@
 // are left out of the run. profile names a derived app configuration built by
 // tools/profiles/build.cjs (only --profile runs set it) and gates the cases that cannot
 // run against the default app.json, such as the native tabBar controls.
-module.exports = { fixtureUrl: "", socketUrl: "", testAppId: "", driver: false, profile: "" };
+module.exports = { fixtureUrl: "", socketUrl: "", testAppId: "", driver: false, profile: "", strictWebContracts: false };

@@ -383,5 +383,8 @@
     "modules": 21,
     "src": 17,
     "files": 33
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 55
   }
 }

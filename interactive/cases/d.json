@@ -1,0 +1,265 @@
+[
+  {
+    "id": "interactive.viewport.fixed",
+    "group": "D",
+    "title": "User scrolls 300px while a fixed element stays at the same viewport top",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User scrolls 300px while a fixed element stays at the same viewport top",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [],
+      "framework": [
+        "Page.onPageScroll",
+        "wxss.position.fixed"
+      ]
+    },
+    "fixture": {
+      "kind": "scroll"
+    },
+    "steps": [
+      {
+        "action": "fixed-before"
+      },
+      {
+        "action": "wheel",
+        "delta": 300
+      },
+      {
+        "action": "scrolled",
+        "minimum": 290
+      },
+      {
+        "action": "fixed-after"
+      }
+    ]
+  },
+  {
+    "id": "interactive.page-scroll-to",
+    "group": "D",
+    "title": "User requests pageScrollTo and observes actual page displacement",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User requests pageScrollTo and observes actual page displacement",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "pageScrollTo"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "pageScrollTo",
+      "options": {
+        "scrollTop": 300,
+        "duration": 0
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "callback",
+        "method": "pageScrollTo",
+        "event": "success"
+      },
+      {
+        "action": "scrolled",
+        "minimum": 290
+      }
+    ]
+  },
+  {
+    "id": "interactive.reach-bottom",
+    "group": "D",
+    "title": "User scrolls to the bottom and receives onReachBottom",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User scrolls to the bottom and receives onReachBottom",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [],
+      "framework": [
+        "Page.onReachBottom"
+      ]
+    },
+    "fixture": {
+      "kind": "scroll"
+    },
+    "steps": [
+      {
+        "action": "no-event",
+        "event": "reachBottom"
+      },
+      {
+        "action": "wheel",
+        "delta": 6000
+      },
+      {
+        "action": "event",
+        "event": "reachBottom"
+      },
+      {
+        "action": "bottom-visible"
+      }
+    ]
+  },
+  {
+    "id": "interactive.pull-down",
+    "group": "D",
+    "title": "User pulls down from the top and receives a refresh event",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User pulls down from the top and receives a refresh event",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "stopPullDownRefresh"
+      ],
+      "components": [],
+      "framework": [
+        "Page.onPullDownRefresh"
+      ]
+    },
+    "fixture": {
+      "kind": "scroll"
+    },
+    "steps": [
+      {
+        "action": "drag",
+        "target": "gesture-surface",
+        "dx": 0,
+        "dy": 300
+      },
+      {
+        "action": "event",
+        "event": "pullDownRefresh"
+      }
+    ]
+  },
+  {
+    "id": "interactive.swiper.drag",
+    "group": "D",
+    "title": "User drags a swiper to a different slide",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User drags a swiper to a different slide",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "swiper"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "swiper"
+    },
+    "steps": [
+      {
+        "action": "drag",
+        "target": "swiper",
+        "dx": -220,
+        "dy": 0
+      },
+      {
+        "action": "event",
+        "event": "swiperChange",
+        "detail": {
+          "current": 1
+        }
+      },
+      {
+        "action": "event",
+        "event": "swiperAnimationfinish",
+        "detail": {
+          "current": 1
+        }
+      },
+      {
+        "action": "slide-visible"
+      }
+    ]
+  },
+  {
+    "id": "interactive.movable.drag",
+    "group": "D",
+    "title": "User drags movable-view and observes both movement and a touch change",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User drags movable-view and observes both movement and a touch change",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "movable-view",
+        "movable-area"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "movable"
+    },
+    "steps": [
+      {
+        "action": "rect-before",
+        "target": "movable"
+      },
+      {
+        "action": "drag",
+        "target": "movable",
+        "dx": 100,
+        "dy": 80
+      },
+      {
+        "action": "moved",
+        "target": "movable",
+        "minimum": 40
+      },
+      {
+        "action": "event",
+        "event": "movableChange",
+        "touch": true
+      }
+    ]
+  },
+  {
+    "id": "interactive.scroll-view.wheel",
+    "group": "D",
+    "title": "User scrolls a scroll-view while its viewport stays in place",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User wheels 300px over a scroll-view",
+    "then": "The inner content moves and a matching scroll callback is observed",
+    "features": {
+      "api": [],
+      "components": [
+        "scroll-view"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "scroll-view"
+    },
+    "steps": [
+      {
+        "action": "rect-before",
+        "target": "inner-marker"
+      },
+      {
+        "action": "wheel",
+        "target": "inner-scroll",
+        "delta": 300
+      },
+      {
+        "action": "event",
+        "event": "scrollViewScroll",
+        "minScroll": 250
+      },
+      {
+        "action": "moved",
+        "target": "inner-marker",
+        "minimum": 250
+      }
+    ]
+  }
+]

@@ -1,5 +1,13 @@
 # Coverage for base library 3.7.12
 
+## Three-layer acceptance update (2026-11-22)
+
+The current reference contains **746 confirmed expectations**. Six new default cases pin previewImage empty/missing urls, previewMedia empty sources and openLocation missing both/either coordinate to fail+complete without success or a synchronous throw. All six passed the official 3.7.12 baseline and the stability/order gate; native parameter validation has no allowed single-file fixture mutation, as recorded in `research/quality/unmutable.json`.
+
+[Interactive acceptance](interactive/README.md) adds **35 host-driven scenarios** across media/files, location, feedback/pickers and real scrolling/gestures. They are separate requirements with official sources in NET-11/12/13 and RENDER-07, not additional confirmed simulator expectations. Usage coverage now has semantic, static-visual and interactive dimensions; Web UI stays in the denominator and needs execution evidence. The former semantic-only coverage percentage is not comparable to the three-layer total.
+
+By explicit decision, three `web.*` error contracts remain separate from the official baseline: out-of-range previewMedia.current and empty/missing save-image paths. [Probe results](research/quality/interactive-3.7.12-probes.json) retain the discrepancies. chooseLocation coordinates are optional and no-coordinate picker flows are tested in Layer 3. The tables below retain the earlier profile history; the generated spec matrix and reference file are the current totals.
+
 ## Executable suite
 
 | Group | Cases | Evidence collected |

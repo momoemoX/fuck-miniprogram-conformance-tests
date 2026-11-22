@@ -88,6 +88,7 @@ for (const scan of scans) {
   for (const [name, count] of Object.entries(scan.directives || {})) {
     addFeature(name, "directive", 1, count);
   }
+  for (const [name, count] of Object.entries(scan.wxssFeatures || {})) addFeature(name, "wxss", 1, count);
   if (scan.wxs && scan.wxs.tags > 0) addFeature("wxs", "language", 1, scan.wxs.tags);
   for (const [construct, info] of Object.entries(scan.frameworkOptions || {})) {
     for (const [option, count] of Object.entries(info.options || {})) {
@@ -110,6 +111,7 @@ const judge = makeJudge();
 const suiteUsesApi = suiteApiKeys(self);
 const suiteUsesComponent = suiteComponentKeys(self);
 function suiteUsesFramework(name, kind) {
+  if (kind === "wxss") return Boolean(self.wxssFeatures?.[name]);
   if (kind === "directive") return Boolean(self.directives && Object.prototype.hasOwnProperty.call(self.directives, name));
   if (kind === "appJson" || kind === "pageJson") {
     const short = name.split(".")[1];
@@ -159,7 +161,7 @@ const ranking = {
 fs.writeFileSync(rankingPath, JSON.stringify(ranking, null, 2) + "\n");
 
 // ---------------------------------------------------------------- REPORT.md
-const stateIcon = { covered: "✅", uncovered: "—", excluded: "⬜" };
+const stateIcon = { covered: "✅", uncovered: "—", "excluded-platform": "⬜ excluded-platform", "interactive-e2e": "🖱 interactive-e2e" };
 const section = (title, list, columns) => {
   const lines = [];
   lines.push("## " + title);
@@ -182,8 +184,9 @@ lines.push("research/usage/scan.cjs).");
 lines.push("");
 lines.push("State legend: ✅ covered — the suite exercises the feature and it maps to a COVERED");
 lines.push("clause · — uncovered — suite does not exercise it or its clauses are not covered yet ·");
-lines.push("⬜ excluded — mapped clauses are all out-of-scope (device/commercial), so it is removed");
-lines.push("from the weighted denominator (see tools/usage-coverage.cjs).");
+lines.push("⬜ excluded-platform — proprietary platform/hardware capabilities are removed from the denominator.");
+lines.push("🖱 interactive-e2e — Web UI stays in the denominator and needs all mapped Layer 3 scenarios to PASS.");
+lines.push("Static API mentions never prove interactive coverage. See interactive/README.md and tools/usage-coverage.cjs.");
 lines.push("");
 lines.push(...section(
   "Top 100 APIs",

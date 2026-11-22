@@ -4457,6 +4457,42 @@
       "status": "PASS",
       "expected": "{\"onWeightChange\":true,\"offWeightChange\":true,\"geometry\":{\"positiveSize\":true,\"insideWindow\":true},\"registered\":true,\"removed\":true}",
       "actual": "{\"onWeightChange\":true,\"offWeightChange\":true,\"geometry\":{\"positiveSize\":true,\"insideWindow\":true},\"registered\":true,\"removed\":true}"
+    },
+    {
+      "id": "preview-image.empty-urls",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "preview-image.missing-urls",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "preview-media.empty-sources",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "open-location.missing-coordinates",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "open-location.missing-latitude",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "open-location.missing-longitude",
+      "status": "PASS",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"fail\",\"complete\"],true,true]"
     }
   ]
 }

@@ -205,5 +205,6 @@
     "modules": 4,
     "src": 1,
     "files": 1
-  }
+  },
+  "wxssFeatures": {}
 }

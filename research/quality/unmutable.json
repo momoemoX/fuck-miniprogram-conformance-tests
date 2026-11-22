@@ -129,6 +129,44 @@
     {
       "id": "query.viewport-offset",
       "reason": "Asserts that selectViewport().scrollOffset() reports two finite numbers. Both values are produced by the base library from the host scroll state; no edit under components/, fixtures/, pages/ or app.json can make a platform-provided number non-finite."
+    },
+    {
+      "id": "preview-image.empty-urls",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "preview-image.missing-urls",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "preview-media.empty-sources",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "open-location.missing-coordinates",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "open-location.missing-latitude",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "open-location.missing-longitude",
+      "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    }
+  ],
+  "contractCases": [
+    {
+      "id": "web.preview-media.current-out-of-range",
+      "reason": "Strict Web-only requirement with inline API arguments. The native/Web API validator and callback dispatch live in the external host, not an allowed mutable repository fixture; these cases are not confirmed 3.7.12 baseline observations."
+    },
+    {
+      "id": "web.save-image.empty-path",
+      "reason": "Strict Web-only requirement with inline API arguments. The native/Web API validator and callback dispatch live in the external host, not an allowed mutable repository fixture; these cases are not confirmed 3.7.12 baseline observations."
+    },
+    {
+      "id": "web.save-image.missing-file",
+      "reason": "Strict Web-only requirement with inline API arguments. The native/Web API validator and callback dispatch live in the external host, not an allowed mutable repository fixture; these cases are not confirmed 3.7.12 baseline observations."
     }
   ]
 }

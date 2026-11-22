@@ -9,8 +9,11 @@
     "check:matrix": "node tools/spec-matrix.cjs --check",
     "check:visual": "node tools/visual/verify.cjs && node tools/visual/frames.cjs --verify",
     "check:input": "node tools/input-profile-check.cjs",
-    "check": "npm run check:syntax && npm run check:generated && npm run check:reference && npm run check:matrix && npm run check:visual && npm run check:input && npm run check:mutations",
+    "check": "npm run check:syntax && npm run check:generated && npm run check:reference && npm run check:matrix && npm run check:visual && npm run check:input && npm run check:mutations && npm run check:interactive",
     "check:mutations": "node tools/gates/mutation-coverage.cjs",
-    "census": "node tools/gates/mutation-census.cjs"
+    "census": "node tools/gates/mutation-census.cjs",
+    "check:interactive": "node --test tools/interactive/coverage.test.cjs && node tools/interactive/run.mjs --validate",
+    "test:interactive-driver": "node --test tools/interactive/driver.test.mjs",
+    "interactive": "node tools/interactive/run.mjs"
   }
 }

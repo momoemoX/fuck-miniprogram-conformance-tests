@@ -1,0 +1,14 @@
+page { background: #fff; color: #102030; }
+#interactive-fixture { padding: 52px 12px 12px; }
+#fixed-probe { position: fixed; top: 8px; left: 12px; z-index: 10; padding: 4px; background: #ffda55; }
+#interactive-state { display: block; height: 80px; overflow: auto; font-size: 10px; overflow-wrap: break-word; }
+#gesture-surface { height: 100px; background: #ddf3ff; }
+#scroll-space { height: 2400px; background: linear-gradient(#fff, #bcd); }
+#bottom-marker { height: 60px; }
+#swiper { height: 220px; }
+.slide { height: 220px; background: #92c5ff; }
+.second { background: #ffa9c5; }
+#movable-area { width: 320px; height: 280px; background: #e0f0e0; }
+#movable { width: 80px; height: 80px; background: #409060; color: white; }
+
+#inner-scroll { height: 280px; background: #edf4ff; }

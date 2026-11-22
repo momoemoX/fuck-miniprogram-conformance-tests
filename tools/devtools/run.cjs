@@ -74,6 +74,7 @@ const suiteConfig = {
   socketUrl: fixtures ? "ws://127.0.0.1:8124" : "",
   testAppId: "",
   driver: true,
+  strictWebContracts: Boolean(option("strict-web-contracts", false)),
   profile: profile ? String(profile) : "",
 };
 
@@ -248,6 +249,9 @@ function discoverBaselineIds() {
       }
     }
   }
+  if (suiteConfig.strictWebContracts) {
+    for (const id of require('../../cases/interactive-errors').STRICT_IDS) if (!seen.has(id)) ordered.push(id);
+  }
   return ordered;
 }
 
@@ -350,6 +354,7 @@ async function runSession({ idsToRun, runSuite, coldStartFilter }) {
             http: Boolean(suiteConfig.fixtureUrl),
             socket: Boolean(suiteConfig.socketUrl),
             driver: true,
+            strictWebContracts: suiteConfig.strictWebContracts,
           },
           breakdown: summarize([]).breakdown,
           results: [],
@@ -418,6 +423,7 @@ async function runSession({ idsToRun, runSuite, coldStartFilter }) {
       http: Boolean(suiteConfig.fixtureUrl),
       socket: Boolean(suiteConfig.socketUrl),
       driver: true,
+      strictWebContracts: suiteConfig.strictWebContracts,
     };
     let interrupted = null;
     let target = lib;

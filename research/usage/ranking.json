@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T04:29:44.446Z",
+  "generatedAt": "2026-11-22T14:46:07.241Z",
   "reposScanned": 55,
   "api": [
     {
@@ -14,14 +14,14 @@
       "projects": 38,
       "calls": 1491,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "showModal",
       "projects": 33,
       "calls": 501,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "getStorageSync",
@@ -69,8 +69,8 @@
       "name": "previewImage",
       "projects": 24,
       "calls": 105,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "hideLoading",
@@ -91,7 +91,7 @@
       "projects": 19,
       "calls": 223,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "getSystemInfo",
@@ -112,7 +112,7 @@
       "projects": 17,
       "calls": 49,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "setNavigationBarTitle",
@@ -125,8 +125,8 @@
       "name": "chooseImage",
       "projects": 16,
       "calls": 51,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "switchTab",
@@ -147,7 +147,7 @@
       "projects": 15,
       "calls": 39,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "covered"
     },
     {
       "name": "setStorage",
@@ -175,28 +175,28 @@
       "projects": 11,
       "calls": 247,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "login",
       "projects": 11,
       "calls": 126,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "stopPullDownRefresh",
       "projects": 11,
       "calls": 124,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "getUserInfo",
       "projects": 11,
       "calls": 118,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "excluded-platform"
     },
     {
       "name": "getWindowInfo",
@@ -224,14 +224,14 @@
       "projects": 11,
       "calls": 35,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "saveImageToPhotosAlbum",
       "projects": 11,
       "calls": 26,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "getMenuButtonBoundingClientRect",
@@ -258,8 +258,8 @@
       "name": "chooseMedia",
       "projects": 9,
       "calls": 30,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "createAnimation",
@@ -294,14 +294,14 @@
       "projects": 7,
       "calls": 160,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "getLocation",
       "projects": 7,
       "calls": 31,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "getAppBaseInfo",
@@ -350,21 +350,21 @@
       "projects": 6,
       "calls": 13,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "onThemeChange",
       "projects": 6,
       "calls": 8,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "openLocation",
       "projects": 5,
       "calls": 27,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "openSetting",
@@ -377,15 +377,15 @@
       "name": "chooseVideo",
       "projects": 5,
       "calls": 11,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "getNetworkType",
       "projects": 5,
       "calls": 11,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "covered"
     },
     {
       "name": "connectSocket",
@@ -405,22 +405,22 @@
       "name": "openDocument",
       "projects": 5,
       "calls": 9,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "requestPayment",
       "projects": 5,
       "calls": 9,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "chooseLocation",
       "projects": 5,
       "calls": 6,
-      "suiteUses": false,
-      "state": "excluded"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "nextTick",
@@ -454,8 +454,8 @@
       "name": "chooseMessageFile",
       "projects": 4,
       "calls": 10,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "removeStorage",
@@ -476,14 +476,14 @@
       "projects": 4,
       "calls": 8,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "checkSession",
       "projects": 4,
       "calls": 5,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "clearStorage",
@@ -497,7 +497,7 @@
       "projects": 4,
       "calls": 4,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "worklet",
@@ -511,7 +511,7 @@
       "projects": 3,
       "calls": 14,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "hideKeyboard",
@@ -532,7 +532,7 @@
       "projects": 3,
       "calls": 9,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "excluded-platform"
     },
     {
       "name": "canIUse",
@@ -616,7 +616,7 @@
       "projects": 3,
       "calls": 4,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "openPrivacyContract",
@@ -630,7 +630,7 @@
       "projects": 3,
       "calls": 3,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "covered"
     },
     {
       "name": "getBackgroundAudioManager",
@@ -741,8 +741,8 @@
       "name": "previewMedia",
       "projects": 2,
       "calls": 4,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "interactive-e2e"
     },
     {
       "name": "base64ToArrayBuffer",
@@ -882,7 +882,7 @@
       "projects": 1,
       "calls": 4,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "onCompassChange",
@@ -924,7 +924,7 @@
       "projects": 1,
       "calls": 3,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "shareFileMessage",
@@ -951,7 +951,7 @@
       "name": "offThemeChange",
       "projects": 1,
       "calls": 2,
-      "suiteUses": false,
+      "suiteUses": true,
       "state": "uncovered"
     },
     {
@@ -979,7 +979,7 @@
       "name": "onMenuButtonBoundingClientRectWeightChange",
       "projects": 1,
       "calls": 2,
-      "suiteUses": false,
+      "suiteUses": true,
       "state": "uncovered"
     },
     {
@@ -1105,7 +1105,7 @@
       "name": "offMenuButtonBoundingClientRectWeightChange",
       "projects": 1,
       "calls": 1,
-      "suiteUses": false,
+      "suiteUses": true,
       "state": "uncovered"
     },
     {
@@ -1321,7 +1321,7 @@
       "projects": 29,
       "uses": 542,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "textarea",
@@ -1349,7 +1349,7 @@
       "projects": 23,
       "uses": 167,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "navigator",
@@ -1370,7 +1370,7 @@
       "projects": 17,
       "uses": 278,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "form",
@@ -1454,7 +1454,7 @@
       "projects": 9,
       "uses": 21,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "progress",
@@ -1468,14 +1468,14 @@
       "projects": 6,
       "uses": 17,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "movable-view",
       "projects": 6,
       "uses": 17,
       "suiteUses": true,
-      "state": "covered"
+      "state": "interactive-e2e"
     },
     {
       "name": "cover-image",
@@ -8770,6 +8770,14 @@
       "state": "covered"
     },
     {
+      "name": "wxss.position.fixed",
+      "kind": "wxss",
+      "projects": 42,
+      "uses": 1120,
+      "suiteUses": true,
+      "state": "interactive-e2e"
+    },
+    {
       "name": "data-*",
       "kind": "directive",
       "projects": 40,
@@ -8911,7 +8919,7 @@
       "projects": 25,
       "uses": 38,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "Component.methods",
@@ -9007,7 +9015,7 @@
       "projects": 16,
       "uses": 127,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "bindtouchmove",
@@ -9119,7 +9127,7 @@
       "projects": 11,
       "uses": 129,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "interactive-e2e"
     },
     {
       "name": "Component.observers",
@@ -9167,7 +9175,7 @@
       "projects": 10,
       "uses": 93,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "interactive-e2e"
     },
     {
       "name": "bindgetuserinfo",
@@ -9287,7 +9295,7 @@
       "projects": 8,
       "uses": 50,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "uncovered"
     },
     {
       "name": "bindchooseavatar",
@@ -9326,8 +9334,8 @@
       "kind": "directive",
       "projects": 7,
       "uses": 89,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "Component.options.addGlobalClass",
@@ -9615,7 +9623,7 @@
       "projects": 4,
       "uses": 96,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "model:value",
@@ -9775,7 +9783,7 @@
       "projects": 4,
       "uses": 6,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "interactive-e2e"
     },
     {
       "name": "Page.tabClick",
@@ -9791,7 +9799,7 @@
       "projects": 4,
       "uses": 4,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "appJson.requiredPrivateInfos",
@@ -9799,7 +9807,7 @@
       "projects": 4,
       "uses": 4,
       "suiteUses": true,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "pageJson.renderer",
@@ -9807,7 +9815,7 @@
       "projects": 3,
       "uses": 47,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "Behavior.definitionFilter",
@@ -10119,7 +10127,7 @@
       "projects": 3,
       "uses": 3,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "appJson.subpackages",
@@ -10223,7 +10231,7 @@
       "projects": 2,
       "uses": 12,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "bindexited",
@@ -10247,7 +10255,7 @@
       "projects": 2,
       "uses": 11,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "bindfinish",
@@ -10327,7 +10335,7 @@
       "projects": 2,
       "uses": 8,
       "suiteUses": false,
-      "state": "uncovered"
+      "state": "excluded-platform"
     },
     {
       "name": "Page.refresh",
@@ -10598,7 +10606,7 @@
       "kind": "pageJson",
       "projects": 2,
       "uses": 4,
-      "suiteUses": false,
+      "suiteUses": true,
       "state": "uncovered"
     },
     {
@@ -13014,8 +13022,8 @@
       "kind": "directive",
       "projects": 1,
       "uses": 2,
-      "suiteUses": false,
-      "state": "uncovered"
+      "suiteUses": true,
+      "state": "covered"
     },
     {
       "name": "bindcreateliveactivity",
@@ -14471,7 +14479,7 @@
       "projects": 1,
       "uses": 1,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "App.loginOut",
@@ -14743,7 +14751,7 @@
       "projects": 1,
       "uses": 1,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "appJson.resizable",
@@ -20031,7 +20039,7 @@
       "projects": 1,
       "uses": 1,
       "suiteUses": false,
-      "state": "excluded"
+      "state": "excluded-platform"
     },
     {
       "name": "Page.loginAndFetchTodos",

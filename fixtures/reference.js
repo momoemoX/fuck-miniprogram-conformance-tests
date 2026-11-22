@@ -5488,5 +5488,59 @@ module.exports = {
     },
     "registered": true,
     "removed": true
-  }
+  },
+  "preview-image.empty-urls": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "preview-image.missing-urls": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "preview-media.empty-sources": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "open-location.missing-coordinates": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "open-location.missing-latitude": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ],
+  "open-location.missing-longitude": [
+    false,
+    [
+      "fail",
+      "complete"
+    ],
+    true,
+    true
+  ]
 };

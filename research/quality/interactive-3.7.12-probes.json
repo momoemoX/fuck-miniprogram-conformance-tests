@@ -1,0 +1,31 @@
+{
+  "sdk": "3.7.12",
+  "environment": "official DevTools simulator",
+  "recordedAt": "2026-11-22T14:47:30.675Z",
+  "command": "node tools/devtools/run.cjs --appid <private-AppID> --chunk-size 1 --ids web.preview-media.current-out-of-range,web.save-image.empty-path,web.save-image.missing-file",
+  "isolation": "fresh simulator session for every contract",
+  "observationWindowMs": 3000,
+  "results": [
+    {
+      "id": "web.preview-media.current-out-of-range",
+      "status": "FAIL",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[\"success\",\"complete\"],false,false]",
+      "baselineConfirmed": false
+    },
+    {
+      "id": "web.save-image.empty-path",
+      "status": "FAIL",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[],false,false]",
+      "baselineConfirmed": false
+    },
+    {
+      "id": "web.save-image.missing-file",
+      "status": "FAIL",
+      "expected": "[false,[\"fail\",\"complete\"],true,true]",
+      "actual": "[false,[],false,false]",
+      "baselineConfirmed": false
+    }
+  ]
+}

@@ -214,5 +214,8 @@
     "modules": 2,
     "src": 2,
     "files": 8
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 20
   }
 }

@@ -12,7 +12,8 @@
     "pages/meta-page/index",
     "pages/gallery/index",
     "pages/route-done/index",
-    "pages/lazy-host/index"
+    "pages/lazy-host/index",
+    "pages/interactive/index"
   ],
   "window": {
     "navigationBarTitleText": "Conformance tests"

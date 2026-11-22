@@ -1,0 +1,236 @@
+[
+  {
+    "id": "interactive.chooseLocation.cancel",
+    "group": "B",
+    "title": "User cancels a clickable location picker",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cancels a clickable location picker",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseLocation"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseLocation",
+      "options": {}
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "cancel"
+      },
+      {
+        "action": "callback",
+        "method": "chooseLocation",
+        "event": "fail",
+        "cancel": true
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.chooseLocation.confirm",
+    "group": "B",
+    "title": "User confirms a clickable location picker",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User confirms a clickable location picker",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "chooseLocation"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "chooseLocation",
+      "options": {}
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "place"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "callback",
+        "method": "chooseLocation",
+        "event": "success",
+        "cancel": false
+      },
+      {
+        "action": "closed"
+      },
+      {
+        "action": "location-result",
+        "method": "chooseLocation"
+      }
+    ]
+  },
+  {
+    "id": "interactive.choosePoi.cancel",
+    "group": "B",
+    "title": "User cancels a clickable location picker",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cancels a clickable location picker",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "choosePoi"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "choosePoi",
+      "options": {}
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "cancel"
+      },
+      {
+        "action": "callback",
+        "method": "choosePoi",
+        "event": "fail",
+        "cancel": true
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.choosePoi.confirm",
+    "group": "B",
+    "title": "User confirms a clickable location picker",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User confirms a clickable location picker",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "choosePoi"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "choosePoi",
+      "options": {}
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "place"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "callback",
+        "method": "choosePoi",
+        "event": "success",
+        "cancel": false
+      },
+      {
+        "action": "closed"
+      },
+      {
+        "action": "location-result",
+        "method": "choosePoi"
+      }
+    ]
+  },
+  {
+    "id": "interactive.open-location.close",
+    "group": "B",
+    "title": "User reads the supplied location and closes the map",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User reads the supplied location and closes the map",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "openLocation"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "openLocation",
+      "options": {
+        "latitude": 31.2304,
+        "longitude": 121.4737,
+        "name": "Conformance place",
+        "address": "Conformance address"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "text",
+        "text": "Conformance place"
+      },
+      {
+        "action": "click",
+        "target": "close"
+      },
+      {
+        "action": "closed"
+      },
+      {
+        "action": "callback",
+        "method": "openLocation",
+        "event": "success"
+      }
+    ]
+  }
+]

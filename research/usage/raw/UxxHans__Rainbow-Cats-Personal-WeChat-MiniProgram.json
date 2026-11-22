@@ -106,5 +106,8 @@
     "modules": 8,
     "src": 8,
     "files": 1
+  },
+  "wxssFeatures": {
+    "wxss.position.fixed": 5
   }
 }

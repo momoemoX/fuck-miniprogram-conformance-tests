@@ -1,0 +1,630 @@
+[
+  {
+    "id": "interactive.modal.confirm",
+    "group": "C",
+    "title": "User confirms a modal and receives the matching result",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User confirms a modal and receives the matching result",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showModal"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showModal",
+      "options": {
+        "title": "Conformance modal",
+        "content": "Choose an action",
+        "confirmText": "确定",
+        "cancelText": "取消"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "callback",
+        "method": "showModal",
+        "event": "success"
+      },
+      {
+        "action": "modal-result",
+        "confirm": true
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.modal.cancel",
+    "group": "C",
+    "title": "User cancels a modal and receives the matching result",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cancels a modal and receives the matching result",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showModal"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showModal",
+      "options": {
+        "title": "Conformance modal",
+        "content": "Choose an action",
+        "confirmText": "确定",
+        "cancelText": "取消"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "cancel"
+      },
+      {
+        "action": "callback",
+        "method": "showModal",
+        "event": "success"
+      },
+      {
+        "action": "modal-result",
+        "confirm": false
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.modal.editable",
+    "group": "C",
+    "title": "User edits modal content before confirming",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User edits modal content before confirming",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showModal"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showModal",
+      "options": {
+        "title": "Conformance edit",
+        "editable": true,
+        "placeholderText": "Type here"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "fill",
+        "target": "textbox",
+        "value": "edited by host"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "callback",
+        "method": "showModal",
+        "event": "success"
+      },
+      {
+        "action": "modal-result",
+        "confirm": true,
+        "content": "edited by host"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.action-sheet.select",
+    "group": "C",
+    "title": "User selects an action sheet",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User selects an action sheet",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showActionSheet"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showActionSheet",
+      "options": {
+        "itemList": [
+          "First action",
+          "Second action"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "second-action"
+      },
+      {
+        "action": "callback",
+        "method": "showActionSheet",
+        "event": "success",
+        "cancel": false
+      },
+      {
+        "action": "action-result",
+        "index": 1
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.action-sheet.cancel",
+    "group": "C",
+    "title": "User cancels an action sheet",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cancels an action sheet",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showActionSheet"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showActionSheet",
+      "options": {
+        "itemList": [
+          "First action",
+          "Second action"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "cancel"
+      },
+      {
+        "action": "callback",
+        "method": "showActionSheet",
+        "event": "fail",
+        "cancel": true
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.action-sheet.mask",
+    "group": "C",
+    "title": "User dismisses an action sheet by clicking the real backdrop",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User dismisses an action sheet by clicking the real backdrop",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showActionSheet"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showActionSheet",
+      "options": {
+        "itemList": [
+          "First action",
+          "Second action"
+        ]
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "dismiss-backdrop"
+      },
+      {
+        "action": "callback",
+        "method": "showActionSheet",
+        "event": "fail",
+        "cancel": true
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.showToast.mask",
+    "group": "C",
+    "title": "User cannot tap through a masked feedback layer",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cannot tap through a masked feedback layer",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showToast"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showToast",
+      "options": {
+        "title": "Conformance feedback",
+        "mask": true,
+        "duration": 60000,
+        "icon": "none"
+      }
+    },
+    "steps": [
+      {
+        "action": "probe-underlay"
+      },
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "text",
+        "text": "Conformance feedback"
+      },
+      {
+        "action": "blocked-underlay"
+      },
+      {
+        "action": "callback",
+        "method": "showToast",
+        "event": "success"
+      },
+      {
+        "action": "click",
+        "target": "hide-feedback"
+      },
+      {
+        "action": "text-gone",
+        "text": "Conformance feedback"
+      },
+      {
+        "action": "probe-underlay"
+      }
+    ]
+  },
+  {
+    "id": "interactive.showLoading.mask",
+    "group": "C",
+    "title": "User cannot tap through a masked feedback layer",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User cannot tap through a masked feedback layer",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "showLoading"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showLoading",
+      "options": {
+        "title": "Conformance feedback",
+        "mask": true,
+        "duration": 60000,
+        "icon": "none"
+      }
+    },
+    "steps": [
+      {
+        "action": "probe-underlay"
+      },
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "text",
+        "text": "Conformance feedback"
+      },
+      {
+        "action": "blocked-underlay"
+      },
+      {
+        "action": "callback",
+        "method": "showLoading",
+        "event": "success"
+      },
+      {
+        "action": "click",
+        "target": "hide-feedback"
+      },
+      {
+        "action": "text-gone",
+        "text": "Conformance feedback"
+      },
+      {
+        "action": "probe-underlay"
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker.selector",
+    "group": "C",
+    "title": "User changes a selector picker using visible controls",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User changes a selector picker using visible controls",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker",
+      "mode": "selector"
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "picker"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "pick",
+        "mode": "selector"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "picker-result",
+        "mode": "selector"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker.multiSelector",
+    "group": "C",
+    "title": "User changes a multiSelector picker using visible controls",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User changes a multiSelector picker using visible controls",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker",
+      "mode": "multiSelector"
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "picker"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "pick",
+        "mode": "multiSelector"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "picker-result",
+        "mode": "multiSelector"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker.time",
+    "group": "C",
+    "title": "User changes a time picker using visible controls",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User changes a time picker using visible controls",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker",
+      "mode": "time"
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "picker"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "pick",
+        "mode": "time"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "picker-result",
+        "mode": "time"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker.date",
+    "group": "C",
+    "title": "User changes a date picker using visible controls",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User changes a date picker using visible controls",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker",
+      "mode": "date"
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "picker"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "pick",
+        "mode": "date"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "picker-result",
+        "mode": "date"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker.region",
+    "group": "C",
+    "title": "User changes a region picker using visible controls",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User changes a region picker using visible controls",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker",
+      "mode": "region"
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "picker"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "pick",
+        "mode": "region"
+      },
+      {
+        "action": "click",
+        "target": "confirm"
+      },
+      {
+        "action": "picker-result",
+        "mode": "region"
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  }
+]
