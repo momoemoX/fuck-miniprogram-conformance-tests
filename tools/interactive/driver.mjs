@@ -32,6 +32,7 @@ export const actions = new Set([
   "overlay",
   "closed",
   "callback",
+  "call",
   "image",
   "image-changed",
   "hit-media",
@@ -45,6 +46,7 @@ export const actions = new Set([
   "document",
   "text",
   "text-gone",
+  "text-exclusive",
   "location-result",
   "fill",
   "modal-result",
@@ -365,6 +367,11 @@ export async function runScenario(
           observation.events = events;
           break;
         }
+        case "call": {
+          const reply = await publicCall(step.method, step.options || {});
+          observation.result = reply ?? null;
+          break;
+        }
         case "image": {
           const info = await wait(
             () => loadedImage(step.asset),
@@ -489,6 +496,16 @@ export async function runScenario(
             .getByText(step.text, { exact: true })
             .waitFor({ state: "visible", timeout });
           break;
+        case "text-exclusive": {
+          const present = surface.getByText(step.text, { exact: true });
+          await present.first().waitFor({ state: "visible", timeout });
+          assert.equal(
+            await surface.getByText(step.absent, { exact: true }).count(),
+            0,
+            "Replaced feedback is still mounted: " + step.absent,
+          );
+          break;
+        }
         case "text-gone":
           await wait(
             async () =>

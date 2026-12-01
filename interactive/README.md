@@ -54,7 +54,7 @@ The scenarios cover:
 
 - **A — Media/files:** three distinguishable images; URL and numeric current selection; previous/next src changes; loaded video; image hit testing and dismissal/unmount; standalone local wxfile preview; image/media/video/message file selection; selected wxfile → getImageInfo → previewImage; exact image download bytes; readable document viewer and close.
 - **B — Location:** chooseLocation/choosePoi confirm and cancel, correct callback sequence and location fields, visible openLocation details and close. `openLocation` has no documented location result payload, so that API is not made to return picker fields.
-- **C — Feedback/pickers:** modal confirm/cancel/editable content, action selection/cancel/backdrop dismissal, masked toast/loading with a proven-working underlying button before/after, and all five picker modes with exact selected results. Dismissal must remove DOM; hiding it is insufficient.
+- **C — Feedback/pickers:** modal confirm/cancel/editable content, modal backdrop refusal, action selection/cancel/backdrop dismissal, masked toast/loading with a proven-working underlying button before/after, toast default-duration auto-hide, toast/loading replacement without stacking, and all five picker modes with exact selected results. Dismissal must remove DOM; hiding it is insufficient.
 - **D — Viewport/gestures:** real 300px page scrolling with exactly zero fixed-top delta; real scroll-view displacement; pageScrollTo geometry and callback; bottom visibility plus onReachBottom; pull-down Page callback; touch swiper change/animationfinish; movable-view geometry and touch-sourced change.
 
 ## Layer 1 errors and the 3.7.12 boundary

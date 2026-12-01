@@ -626,5 +626,161 @@
         "action": "closed"
       }
     ]
+  },
+  {
+    "id": "interactive.modal.backdrop",
+    "group": "C",
+    "title": "Clicking the modal backdrop keeps the dialog open",
+    "given": "An open showModal dialog",
+    "when": "User taps the mask outside the dialog",
+    "then": "The dialog stays mounted and only the cancel button resolves it",
+    "features": {
+      "api": [
+        "showModal"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showModal",
+      "options": {
+        "title": "Conformance modal",
+        "content": "Backdrop must not dismiss",
+        "confirmText": "确定",
+        "cancelText": "取消"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "dismiss-backdrop"
+      },
+      {
+        "action": "overlay"
+      },
+      {
+        "action": "click",
+        "target": "cancel"
+      },
+      {
+        "action": "callback",
+        "method": "showModal",
+        "event": "success"
+      },
+      {
+        "action": "modal-result",
+        "confirm": false
+      },
+      {
+        "action": "closed"
+      }
+    ]
+  },
+  {
+    "id": "interactive.showToast.auto-hide",
+    "group": "C",
+    "title": "A toast without duration hides itself after the default delay",
+    "given": "showToast called without duration",
+    "when": "The caller does not call hideToast",
+    "then": "The feedback is removed on its own and the page becomes interactive",
+    "features": {
+      "api": [
+        "showToast"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showToast",
+      "options": {
+        "title": "Conformance auto hide",
+        "icon": "none"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "text",
+        "text": "Conformance auto hide"
+      },
+      {
+        "action": "callback",
+        "method": "showToast",
+        "event": "success"
+      },
+      {
+        "action": "text-gone",
+        "text": "Conformance auto hide"
+      },
+      {
+        "action": "probe-underlay"
+      }
+    ]
+  },
+  {
+    "id": "interactive.feedback.exclusive",
+    "group": "C",
+    "title": "Toast and loading replace each other instead of stacking",
+    "given": "An open loading layer",
+    "when": "The app shows a toast while the loading layer is still visible",
+    "then": "Only the toast remains, and hideToast removes it",
+    "features": {
+      "api": [
+        "showLoading",
+        "showToast"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "showLoading",
+      "options": {
+        "title": "Conformance loading"
+      }
+    },
+    "steps": [
+      {
+        "action": "click",
+        "target": "run"
+      },
+      {
+        "action": "text",
+        "text": "Conformance loading"
+      },
+      {
+        "action": "call",
+        "method": "showToast",
+        "options": {
+          "title": "Conformance toast",
+          "icon": "none",
+          "duration": 60000
+        }
+      },
+      {
+        "action": "text-exclusive",
+        "text": "Conformance toast",
+        "absent": "Conformance loading"
+      },
+      {
+        "action": "call",
+        "method": "hideToast"
+      },
+      {
+        "action": "text-gone",
+        "text": "Conformance toast"
+      }
+    ]
   }
 ]
