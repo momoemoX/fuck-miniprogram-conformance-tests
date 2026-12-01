@@ -101,6 +101,16 @@ export async function runScenario(
     fileChooser,
     selectedPlaceText;
   let gestureEventStart = 0;
+  const callbackCursors = new Map();
+  const surfaceBounds = async () => {
+    if (surface && surface !== page.mainFrame()) {
+      const frameEl = await surface.frameElement();
+      const box = await frameEl.boundingBox();
+      if (box) return box;
+    }
+    const view = page.viewportSize() || { width: 375, height: 812 };
+    return { x: 0, y: 0, width: view.width, height: view.height };
+  };
   const assetPaths = {
     image1: "interactive/assets/one.png",
     image2: "interactive/assets/two.png",
@@ -148,8 +158,12 @@ export async function runScenario(
     await until(
       async () => {
         const box = await anchor.boundingBox();
-        const view = page.viewportSize();
-        return box && box.y >= 0 && box.y + box.height / 2 < view.height;
+        const frame = await surfaceBounds();
+        return (
+          box &&
+          box.y >= frame.y &&
+          box.y + box.height / 2 < frame.y + frame.height
+        );
       },
       "Overlay controls did not enter the visible viewport",
       timeout,
@@ -184,8 +198,9 @@ export async function runScenario(
   const wait = (probe, message) => until(probe, message, timeout);
   const result = async (method, event = "success") => {
     const current = await state();
-    return current.events.find((e) => e.method === method && e.event === event)
-      ?.res;
+    return current.events.findLast(
+      (e) => e.method === method && e.event === event,
+    )?.res;
   };
   const rect = async (target) => {
     const box = await locator(target).boundingBox();
@@ -320,23 +335,45 @@ export async function runScenario(
         }
         case "dismiss-backdrop": {
           const box = await overlay.boundingBox();
-          const view = page.viewportSize();
-          const point =
-            box.y > 30 ? { x: view.width / 2, y: box.y / 2 } : { x: 6, y: 6 };
+          const frame = await surfaceBounds();
           const underlying = await locator("underlay").boundingBox();
-          assert.ok(
-            !underlying ||
-              point.y < underlying.y ||
-              point.y > underlying.y + underlying.height,
-            "Backdrop point overlaps fixture controls",
+          const overlapsUnderlay = (p) =>
+            Boolean(
+              underlying &&
+                p.x >= underlying.x &&
+                p.x <= underlying.x + underlying.width &&
+                p.y >= underlying.y &&
+                p.y <= underlying.y + underlying.height,
+            );
+          const candidates = [];
+          const topGap = box.y - frame.y;
+          const bottomGap = frame.y + frame.height - (box.y + box.height);
+          if (topGap > 30)
+            candidates.push({
+              x: frame.x + frame.width / 2,
+              y: frame.y + topGap / 2,
+            });
+          if (bottomGap > 30)
+            candidates.push({
+              x: frame.x + frame.width / 2,
+              y: box.y + box.height + bottomGap / 2,
+            });
+          candidates.push(
+            { x: frame.x + 6, y: frame.y + 6 },
+            { x: frame.x + frame.width - 6, y: frame.y + 6 },
+            { x: frame.x + 6, y: frame.y + frame.height - 6 },
+            { x: frame.x + frame.width - 6, y: frame.y + frame.height - 6 },
           );
+          const point = candidates.find((p) => !overlapsUnderlay(p));
+          assert.ok(point, "Backdrop point overlaps fixture controls");
           await page.mouse.click(point.x, point.y);
           break;
         }
         case "bottom-visible": {
           const b = await surface.locator("#bottom-marker").boundingBox();
+          const frame = await surfaceBounds();
           assert.ok(
-            b && b.y >= 0 && b.y < page.viewportSize().height,
+            b && b.y >= frame.y && b.y < frame.y + frame.height,
             "onReachBottom fired without reaching the visible bottom",
           );
           break;
@@ -348,12 +385,15 @@ export async function runScenario(
           );
           break;
         case "callback": {
+          const start = callbackCursors.get(step.method) || 0;
           const events = await wait(async () => {
-            const all = (await state()).events.filter(
-              (e) => e.method === step.method,
-            );
-            return all.some((e) => e.event === "complete") ? all : null;
+            const all = (await state()).events
+              .filter((e) => e.method === step.method)
+              .slice(start);
+            const completeIndex = all.findIndex((e) => e.event === "complete");
+            return completeIndex >= 0 ? all.slice(0, completeIndex + 1) : null;
           }, step.method + " did not deliver complete");
+          callbackCursors.set(step.method, start + events.length);
           assert.deepEqual(
             events.map((e) => e.event),
             [step.event, "complete"],
@@ -506,14 +546,32 @@ export async function runScenario(
           );
           break;
         }
-        case "text-gone":
-          await wait(
+        case "text-gone": {
+          const startedAt = Date.now();
+          const limit = step.maxMs ? Math.min(timeout, step.maxMs) : timeout;
+          await until(
             async () =>
               (await surface.getByText(step.text, { exact: true }).count()) ===
               0,
-            "Feedback DOM was not removed",
+            step.maxMs
+              ? "Feedback DOM was not removed within " + step.maxMs + "ms"
+              : "Feedback DOM was not removed",
+            limit,
           );
+          const elapsed = Date.now() - startedAt;
+          if (step.minMs) {
+            assert.ok(
+              elapsed >= step.minMs,
+              "Feedback DOM disappeared too early (" +
+                elapsed +
+                "ms < " +
+                step.minMs +
+                "ms)",
+            );
+          }
+          observation.elapsedMs = elapsed;
           break;
+        }
         case "location-result": {
           const location = await result(step.method);
           assert.equal(typeof location.name, "string");
@@ -659,12 +717,16 @@ export async function runScenario(
                   .filter(
                     (el) =>
                       !el.children.length &&
-                      /^\d{1,4}$/.test(el.textContent.trim()),
+                      /^\d{1,4}(?:年|月|日|时|分)?$/.test(
+                        el.textContent.trim(),
+                      ),
                   )
                   .map((el) => {
                     const b = el.getBoundingClientRect();
                     return {
-                      value: Number(el.textContent.trim()),
+                      value: Number(
+                        el.textContent.trim().replace(/[^\d]/g, ""),
+                      ),
                       x: b.x + b.width / 2,
                       y: b.y + b.height / 2,
                     };
@@ -714,9 +776,14 @@ export async function runScenario(
                 );
                 await page.mouse.wheel(0, delta * rowHeight);
               }
-              const labels = overlay.getByText(selection.textFallback, {
-                exact: true,
-              });
+              const labelPattern = new RegExp(
+                "^(?:" +
+                  selection.textFallback +
+                  "|" +
+                  Number(selection.textFallback) +
+                  ")(?:年|月|日|时|分)?$",
+              );
+              const labels = overlay.getByText(labelPattern);
               await wait(
                 async () => (await labels.count()) > 0,
                 "Picker wheel did not reveal " + selection.textFallback,
@@ -780,7 +847,7 @@ export async function runScenario(
         case "wheel": {
           const box = step.target
             ? await rect(step.target)
-            : { x: 0, y: 0, width: 375, height: 812 };
+            : await surfaceBounds();
           await page.mouse.move(
             box.x + box.width / 2,
             box.y + box.height * 0.7,
@@ -822,14 +889,20 @@ export async function runScenario(
         case "drag": {
           await locator(step.target).scrollIntoViewIfNeeded({ timeout });
           const box = await rect(step.target);
-          const view = page.viewportSize();
+          const frame = await surfaceBounds();
           const start = {
             x: box.x + box.width * (step.dx < 0 ? 0.85 : 0.3),
             y: box.y + Math.min(box.height * 0.3, 70),
           };
           const end = {
-            x: Math.max(1, Math.min(view.width - 1, start.x + step.dx)),
-            y: Math.max(1, Math.min(view.height - 1, start.y + step.dy)),
+            x: Math.max(
+              frame.x + 1,
+              Math.min(frame.x + frame.width - 1, start.x + step.dx),
+            ),
+            y: Math.max(
+              frame.y + 1,
+              Math.min(frame.y + frame.height - 1, start.y + step.dy),
+            ),
           };
           assert.ok(
             await hit(locator(step.target)),

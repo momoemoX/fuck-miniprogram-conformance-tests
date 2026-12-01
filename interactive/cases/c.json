@@ -721,7 +721,8 @@
       },
       {
         "action": "text-gone",
-        "text": "Conformance auto hide"
+        "text": "Conformance auto hide",
+        "maxMs": 4000
       },
       {
         "action": "probe-underlay"

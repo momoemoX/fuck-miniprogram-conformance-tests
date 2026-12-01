@@ -1,4 +1,4 @@
-// Usage: node tools/usage-coverage.cjs [--json out.json] [--semantic-report core.json]
+// Usage: node tools/usage-coverage.cjs [--write] [--json out.json] [--semantic-report core.json]
 //        [--visual-report visual.json] [--interactive-report interactive.json]
 const fs = require("node:fs");
 const path = require("node:path");
@@ -59,7 +59,7 @@ if (out) {
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(summary, null, 2) + "\n");
 }
-if (!Object.values(evidence).some(Boolean)) {
+if (process.argv.includes("--write") && !Object.values(evidence).some(Boolean)) {
   const reportPath = path.join(root, "research/usage/REPORT.md");
   const report = fs.readFileSync(reportPath, "utf8");
   const start = report.indexOf("## Weighted coverage");

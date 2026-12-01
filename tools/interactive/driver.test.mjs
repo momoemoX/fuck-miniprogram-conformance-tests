@@ -122,3 +122,112 @@ test("Text and geometry identify a usable action sheet without engine classes or
     },
   );
 });
+
+test("Wheel scrolling targets an offset iframe surface rather than hardcoded origin", async () => {
+  const inner = `<div style="height:2400px"><div id="fixed-probe" style="position:fixed;top:8px">Fixed</div>${state}<div style="height:2200px"></div><div id="bottom-marker">Bottom</div></div>
+    <script>addEventListener('scroll',()=>{document.querySelector('#interactive-state').textContent=JSON.stringify({events:[],underlay:0,scrollTop:scrollY})})</script>`;
+  await withPage(
+    `<div style="height:200px">Host chrome</div><iframe id="host-frame" style="margin-left:40px;width:300px;height:500px;border:0" srcdoc="${inner.replace(/"/g, "&quot;")}"></iframe>`,
+    async (page) => {
+      const frame = page.frames().find((f) => f !== page.mainFrame());
+      assert.ok(frame, "Expected child iframe surface");
+      await frame.locator("#interactive-state").waitFor({ state: "attached" });
+      await runScenario(
+        page,
+        frame,
+        {
+          id: "driver-iframe-scroll",
+          fixture: {},
+          steps: [
+            { action: "fixed-before" },
+            { action: "wheel", delta: 300 },
+            { action: "scrolled", minimum: 250 },
+            { action: "fixed-after" },
+          ],
+        },
+        { timeout: 1000 },
+      );
+    },
+  );
+});
+
+test("Numeric wheel picker handles Chinese date/time unit suffixes", async () => {
+  await withPage(
+    `${state}<button id="underlay">Underlying button</button>
+    <div style="position:fixed;inset:0;background:#0006"></div>
+    <div role="dialog" style="position:fixed;bottom:0;left:0;width:375px;height:240px;background:#fff;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;padding:8px"><button>取消</button><button id="ok">确定</button></div>
+      <div style="display:flex;flex:1">
+        <div style="flex:1;text-align:center"><div style="height:40px">2025年</div><div style="height:40px">2026年</div></div>
+        <div style="flex:1;text-align:center"><div style="height:40px">01月</div><div style="height:40px">02月</div></div>
+        <div style="flex:1;text-align:center"><div style="height:40px">01日</div><div style="height:40px">02日</div><div style="height:40px">03日</div></div>
+      </div>
+    </div>`,
+    async (page) => {
+      await runScenario(
+        page,
+        page.mainFrame(),
+        {
+          id: "driver-cn-wheel",
+          fixture: { kind: "picker", mode: "date" },
+          steps: [{ action: "overlay" }, { action: "pick", mode: "date" }],
+        },
+        { timeout: 1000 },
+      );
+    },
+  );
+});
+
+test("Backdrop dismissal avoids overlapping underlay and callback cursor supports repeated calls", async () => {
+  await withPage(
+    `${state}<button id="underlay" style="position:fixed;top:80px;left:0;width:375px;height:80px">Underlying button</button>
+    <div id="mask" style="position:fixed;inset:0;background:#0006;z-index:10"></div>
+    <div role="dialog" style="position:fixed;top:240px;left:40px;width:295px;height:200px;background:#fff;z-index:20">Conformance modal</div>
+    <script>
+      const st = { events: [
+        { method: "showModal", event: "success", res: { errMsg: "showModal:ok", confirm: true, cancel: false } },
+        { method: "showModal", event: "complete", res: { errMsg: "showModal:ok" } },
+        { method: "showModal", event: "success", res: { errMsg: "showModal:ok", confirm: false, cancel: true } },
+        { method: "showModal", event: "complete", res: { errMsg: "showModal:ok" } },
+      ], underlay: 0, scrollTop: 0 };
+      document.querySelector('#interactive-state').textContent = JSON.stringify(st);
+      document.querySelector('#mask').onclick = () => { st.backdropClicked = true; document.querySelector('#interactive-state').textContent = JSON.stringify(st); };
+    </script>`,
+    async (page) => {
+      await runScenario(
+        page,
+        page.mainFrame(),
+        {
+          id: "driver-backdrop-and-cursor",
+          fixture: { method: "showModal", options: { title: "Conformance modal" } },
+          steps: [
+            { action: "overlay" },
+            { action: "dismiss-backdrop" },
+            { action: "callback", method: "showModal", event: "success" },
+            { action: "callback", method: "showModal", event: "success" },
+            { action: "modal-result", confirm: false },
+          ],
+        },
+        { timeout: 1000 },
+      );
+      const finalState = JSON.parse(
+        await page.locator("#interactive-state").textContent(),
+      );
+      assert.equal(finalState.backdropClicked, true);
+    },
+  );
+});
+
+test("text-gone enforces maxMs when feedback does not auto-hide in time", async () => {
+  await withPage(
+    `${state}<div style="position:fixed;top:100px;left:100px">Persistent toast</div>`,
+    async (page) => {
+      await assert.rejects(
+        exercise(page, [
+          { action: "text-gone", text: "Persistent toast", maxMs: 120 },
+        ]),
+        /within 120ms/,
+      );
+    },
+  );
+});

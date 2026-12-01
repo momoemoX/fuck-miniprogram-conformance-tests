@@ -68,6 +68,9 @@ const defaultPublicCall = (page, method, options) =>
     },
     { method, options },
   );
+const timeout = Number(option("timeout", "8000"));
+if (!Number.isFinite(timeout) || timeout < 1)
+  throw new Error("Invalid --timeout");
 const transportCall = adapter.publicCall || defaultPublicCall;
 const publicCall = async (page, method, options) => {
   let timer;
@@ -85,9 +88,6 @@ const publicCall = async (page, method, options) => {
     clearTimeout(timer);
   }
 };
-const timeout = Number(option("timeout", "8000"));
-if (!Number.isFinite(timeout) || timeout < 1)
-  throw new Error("Invalid --timeout");
 const results = [];
 const report = {
   sdk: "3.7.12",

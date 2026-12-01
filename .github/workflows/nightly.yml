@@ -19,8 +19,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install DevTools runner dependencies
-        run: npm ci --prefix tools/devtools
+      - name: Install DevTools and socket fixture dependencies
+        run: |
+          npm ci --prefix tools/devtools
+          npm ci --prefix tools/socket
 
       - name: Run full 3.7.12 conformance suite (with network fixtures)
         env:

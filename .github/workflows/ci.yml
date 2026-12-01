@@ -19,3 +19,19 @@ jobs:
         run: npm ci --prefix tools/visual
       - name: Run offline suite checks
         run: npm run check
+
+  interactive-driver:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: tools/interactive/package-lock.json
+      - name: Install interactive driver dependencies
+        run: |
+          npm ci --prefix tools/interactive
+          npx --prefix tools/interactive playwright install --with-deps chromium
+      - name: Run interactive driver self-tests
+        run: npm run test:interactive-driver
