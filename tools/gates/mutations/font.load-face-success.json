@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/font-face.js",
+  "find": "base64,AAEAAA",
+  "replace": "base64,//////",
+  "why": "Corrupting the base64 TTF header (00010000 magic bytes -> FFFFFF) makes the Data URL font invalid, so wx.loadFontFace resolves fail+complete with status \"error\" instead of success+complete with status \"loaded\", flipping font.load-face-success to FAIL while the sentinel stays green. Confirmed against the official 3.7.12 simulator."
+}

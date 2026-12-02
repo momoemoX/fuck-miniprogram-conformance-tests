@@ -6,7 +6,7 @@ A black-box test suite for independent implementations of the Mini Program base 
 
 ## Run
 
-The suite holds **746 observed cases** across **78 in-scope clauses**, plus **38 host-driven interactive scenarios** (three-dimensional usage coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
+The suite holds **747 observed cases** across **112 in-scope clauses** (one clause per built-in component for its defaults, bound values and host box), plus **38 host-driven interactive scenarios** (three-dimensional usage coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
 
 1. Open the repository root as a Mini Program project. Select base library **3.7.12** and launch `pages/suite/index` with a fresh page stack.
 2. Tap **Run suite**. The navigation cases open another page and return automatically.

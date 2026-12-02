@@ -54,6 +54,15 @@ console.log(
     pct(summary.overall.weightedCoverage) +
     "% (each feature counted once; every required layer must pass)",
 );
+const totalWeight = summary.overall.totalWeight;
+console.log(
+  "usage-coverage: single cases costing the most weight (a case is only listed when it is the sole blocker of a feature):",
+);
+for (const loss of summary.overall.singleCaseLoss.slice(0, 5)) {
+  console.log(
+    `usage-coverage:   ${loss.case} (${loss.layer}) ${Math.round(loss.weight * 10) / 10} weight = ${pct(loss.weight / totalWeight)}% of the suite, blocks ${loss.features.length} feature(s): ${loss.features.slice(0, 6).join(", ")}${loss.features.length > 6 ? ", ..." : ""}`,
+  );
+}
 const out = option("json");
 if (out) {
   fs.mkdirSync(path.dirname(out), { recursive: true });

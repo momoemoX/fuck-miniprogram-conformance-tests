@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-22T07:37:59.362Z",
+  "generatedAt": "2026-12-02T10:56:20.153Z",
   "windowHours": 0,
   "method": "Mutation verdicts collected from .scratch/verify-*.json. caught = the case FAILed with its own mutation applied while the sentinel passed; weak = it still passed, so the injection missed the assertion; weak-known = the same, for a case registered in research/quality/weak-cases.json as a negative assertion that no fixture change can flip; inconclusive = the batch could not apply it, the run was interrupted, or the sentinel failed; gate-pass = an isolated full gate (stability + order + mutation) passed for that case.",
-  "scanned": 99,
+  "scanned": 101,
   "summary": {
     "caught": 691,
     "weak-known": 3,
-    "gate-pass": 14
+    "gate-pass": 15
   },
   "cases": [
     {
@@ -4256,6 +4256,12 @@
       "verdict": "gate-pass",
       "run": "2026-11-22T01:48:49.142Z",
       "report": "verify-2026-11-22T01-47-05-076Z.json"
+    },
+    {
+      "id": "font.load-face-success",
+      "verdict": "gate-pass",
+      "run": "2026-12-02T10:54:53.069Z",
+      "report": "verify-2026-12-02T10-53-27-565Z.json"
     }
   ]
 }

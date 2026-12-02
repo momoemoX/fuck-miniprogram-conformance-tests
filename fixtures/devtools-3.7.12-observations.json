@@ -4493,6 +4493,12 @@
       "status": "PASS",
       "expected": "[false,[\"fail\",\"complete\"],true,true]",
       "actual": "[false,[\"fail\",\"complete\"],true,true]"
+    },
+    {
+      "id": "font.load-face-success",
+      "status": "PASS",
+      "expected": "{\"status\":\"loaded\",\"errMsg\":\"loadFontFace:ok\",\"order\":[\"success\",\"complete\"],\"failFired\":false}",
+      "actual": "{\"status\":\"loaded\",\"errMsg\":\"loadFontFace:ok\",\"order\":[\"success\",\"complete\"],\"failFired\":false}"
     }
   ]
 }

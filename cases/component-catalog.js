@@ -47,12 +47,26 @@ function round(value) {
   return typeof value === "number" ? Math.round(value * 100) / 100 : value;
 }
 
-// Keeps only the fields the recorded expectation asserts. Render fields that changed
-// with the font family in the baseline are not asserted.
+// Keeps only the fields the recorded expectation asserts. Box sizes compare within one
+// layout unit, because the host quantises layout to 1/64 px: 22.4px measures 22.390625 at
+// zoom 1 and 22.4 at the 1.4 zoom the baseline tool renders at.
+const LAYOUT_UNIT = 1 / 64;
+const BOX_FIELDS = new Set(["width", "height"]);
+
 function pick(actual, expected) {
   if (!expected || typeof expected !== "object") return actual;
   const out = {};
-  for (const key of Object.keys(expected)) out[key] = Object.prototype.hasOwnProperty.call(actual, key) ? actual[key] : null;
+  for (const key of Object.keys(expected)) {
+    const value = Object.prototype.hasOwnProperty.call(actual, key) ? actual[key] : null;
+    const recorded = expected[key];
+    out[key] =
+      BOX_FIELDS.has(key) &&
+      typeof value === "number" &&
+      typeof recorded === "number" &&
+      Math.abs(value - recorded) <= LAYOUT_UNIT
+        ? recorded
+        : value;
+  }
   return out;
 }
 

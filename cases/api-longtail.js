@@ -1,6 +1,7 @@
 const { call, update, waitUntil, delay } = require("./support");
 const { isolatedNavigation } = require("./route-harness");
 const fixtures = require("../fixtures/api-longtail-fixtures");
+const fontFace = require("../fixtures/font-face");
 
 // Behavioral contracts for 21 high-value automatable wx.* APIs:
 //   - Batch Storage: batchSetStorageSync, batchGetStorageSync, batchSetStorage, batchGetStorage
@@ -221,6 +222,46 @@ async function apiLongtail(page, config, check) {
         wx.cancelIdleCallback(cancelId);
         wx.cancelIdleCallback(activeId);
       }
+    },
+  );
+
+  // ---- wx.loadFontFace success path (self-contained Data URL) ----------------
+  // Official 3.7.12 baseline: a valid font source resolves success then complete,
+  // both carrying status "loaded" / errMsg "loadFontFace:ok"; fail never fires.
+  // The Data URL (3.7.9+) keeps this in the core profile, independent of the
+  // network fixture server. No page.data or mounted node is touched, so the case
+  // needs no teardown; re-loading the same family is idempotent.
+  await check(
+    "font.load-face-success",
+    { status: "loaded", errMsg: "loadFontFace:ok", order: ["success", "complete"], failFired: false },
+    async () => {
+      const record = { complete: null, failFired: false, order: [] };
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("loadFontFace did not settle within 8s")), 8000);
+        wx.loadFontFace({
+          family: fontFace.family,
+          source: fontFace.source,
+          success() {
+            record.order.push("success");
+          },
+          fail() {
+            record.failFired = true;
+            record.order.push("fail");
+          },
+          complete(res) {
+            record.complete = res;
+            record.order.push("complete");
+            clearTimeout(timer);
+            resolve();
+          },
+        });
+      });
+      return {
+        status: record.complete && record.complete.status,
+        errMsg: record.complete && record.complete.errMsg,
+        order: record.order,
+        failFired: record.failFired,
+      };
     },
   );
 

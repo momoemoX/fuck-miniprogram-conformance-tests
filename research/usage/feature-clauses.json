@@ -390,117 +390,117 @@
   },
   "component": {
     "view": [
-      "RENDER-01"
+      "RENDER-01.view"
     ],
     "text": [
-      "RENDER-01"
+      "RENDER-01.text"
     ],
     "image": [
-      "RENDER-01"
+      "RENDER-01.image"
     ],
     "button": [
-      "RENDER-01"
+      "RENDER-01.button"
     ],
     "input": [
-      "RENDER-01",
+      "RENDER-01.input",
       "NET-04"
     ],
     "textarea": [
-      "RENDER-01",
+      "RENDER-01.textarea",
       "NET-04"
     ],
     "form": [
-      "RENDER-01",
+      "RENDER-01.form",
       "NET-04"
     ],
     "scroll-view": [
-      "RENDER-01",
+      "RENDER-01.scroll-view",
       "RENDER-03"
     ],
     "swiper": [
-      "RENDER-01"
+      "RENDER-01.swiper"
     ],
     "swiper-item": [
-      "RENDER-01"
+      "RENDER-01.swiper-item"
     ],
     "movable-area": [
-      "RENDER-01"
+      "RENDER-01.movable-area"
     ],
     "movable-view": [
-      "RENDER-01"
+      "RENDER-01.movable-view"
     ],
     "cover-view": [
-      "RENDER-01"
+      "RENDER-01.cover-view"
     ],
     "cover-image": [
-      "RENDER-01"
+      "RENDER-01.cover-image"
     ],
     "picker": [
       "NET-13"
     ],
     "picker-view": [
-      "RENDER-01"
+      "RENDER-01.picker-view"
     ],
     "picker-view-column": [
-      "RENDER-01"
+      "RENDER-01.picker-view-column"
     ],
     "checkbox": [
-      "RENDER-01",
+      "RENDER-01.checkbox",
       "NET-04"
     ],
     "checkbox-group": [
-      "RENDER-01",
+      "RENDER-01.checkbox-group",
       "NET-04"
     ],
     "radio": [
-      "RENDER-01",
+      "RENDER-01.radio",
       "NET-04"
     ],
     "radio-group": [
-      "RENDER-01",
+      "RENDER-01.radio-group",
       "NET-04"
     ],
     "slider": [
-      "RENDER-01",
+      "RENDER-01.slider",
       "NET-04"
     ],
     "switch": [
-      "RENDER-01",
+      "RENDER-01.switch",
       "NET-04"
     ],
     "label": [
-      "RENDER-01"
+      "RENDER-01.label"
     ],
     "navigator": [
-      "RENDER-01",
+      "RENDER-01.navigator",
       "ROUTE-01"
     ],
     "progress": [
-      "RENDER-01"
+      "RENDER-01.progress"
     ],
     "icon": [
-      "RENDER-01"
+      "RENDER-01.icon"
     ],
     "rich-text": [
-      "RENDER-01"
+      "RENDER-01.rich-text"
     ],
     "editor": [
-      "RENDER-01",
+      "RENDER-01.editor",
       "NET-04"
     ],
     "map": [
       "NET-05"
     ],
     "canvas": [
-      "RENDER-01",
+      "RENDER-01.canvas",
       "RENDER-05"
     ],
     "video": [
-      "RENDER-01",
+      "RENDER-01.video",
       "NET-03"
     ],
     "audio": [
-      "RENDER-01",
+      "RENDER-01.audio",
       "NET-03"
     ],
     "camera": [
@@ -599,11 +599,12 @@
       "EVT-04"
     ],
     "bindchange": [
-      "RENDER-01"
+      "EVT-01",
+      "NET-04"
     ],
     "bindinput": [
-      "NET-04",
-      "RENDER-01"
+      "EVT-01",
+      "NET-04"
     ],
     "bindconfirm": [
       "NET-04"

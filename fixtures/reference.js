@@ -5542,5 +5542,14 @@ module.exports = {
     ],
     true,
     true
-  ]
+  ],
+  "font.load-face-success": {
+    "status": "loaded",
+    "errMsg": "loadFontFace:ok",
+    "order": [
+      "success",
+      "complete"
+    ],
+    "failFired": false
+  }
 };

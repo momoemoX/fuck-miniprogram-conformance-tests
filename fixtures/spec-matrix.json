@@ -1253,44 +1253,699 @@
       "name": "Built-in Components, SelectorQuery, Animations & Canvas 2D",
       "clauses": [
         {
-          "id": "RENDER-01",
-          "title": "Built-in component attribute defaults, bindings & host boxes (34-tag catalog)",
+          "id": "RENDER-01.audio",
+          "title": "`audio` documented defaults, bound values, host box and attribute states",
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "All 34 cataloged built-in components report documented attribute defaults, reflect bound sample values, match v2 computed host styles and pass visual reference checks (61 committed visual refs verified via tools/visual/verify.cjs). Gesture-driven interactions (swiper drag switching, scroll-view drag scrolling, refresher pull, autoplay switching) are not automatable with automator synthetic touches; only the data-driven current contract is covered here. movable-view honours programmatic x/y offsets in px (control.movable-view-offset); dragging it is part of the same non-automatable gesture family.",
+          "contract": "`audio` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/component/"
           ],
           "cases": [
+            "component.defaults.audio",
+            "component.bound.audio",
+            "render.audio"
+          ],
+          "casePrefixes": [
+            "render.state.audio."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.button",
+          "title": "`button` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`button` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.button-disabled, control.disabled-button-blocks-tap).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.button",
+            "component.bound.button",
+            "render.button",
             "native.button-disabled",
-            "native.switch-checked",
-            "native.slider-value",
-            "native.progress-percent",
-            "native.checkbox-checked",
-            "native.radio-checked",
-            "native.input-maxlength",
-            "native.textarea-maxlength",
-            "native.picker-value",
-            "native.text-selectable",
-            "native.image-mode",
-            "native.swiper-duration",
-            "control.switch-tap-change",
-            "control.checkbox-group-change",
-            "control.radio-group-exclusive",
-            "control.disabled-button-blocks-tap",
-            "control.form-submit-reset",
-            "control.label-for-toggles-checkbox",
-            "swiper.current-controlled",
-            "richtext.nodes-array-and-entities",
-            "icon.size-scales-box",
-            "progress.activeend-fires",
+            "control.disabled-button-blocks-tap"
+          ],
+          "casePrefixes": [
+            "render.state.button."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.canvas",
+          "title": "`canvas` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`canvas` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.canvas",
+            "component.bound.canvas",
+            "render.canvas"
+          ],
+          "casePrefixes": [
+            "render.state.canvas."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.checkbox",
+          "title": "`checkbox` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`checkbox` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.checkbox-checked).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.checkbox",
+            "component.bound.checkbox",
+            "render.checkbox",
+            "native.checkbox-checked"
+          ],
+          "casePrefixes": [
+            "render.state.checkbox."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.checkbox-group",
+          "title": "`checkbox-group` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`checkbox-group` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "render.checkbox-group",
+            "control.checkbox-group-change"
+          ],
+          "casePrefixes": [
+            "render.state.checkbox-group."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.cover-image",
+          "title": "`cover-image` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`cover-image` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.cover-image",
+            "component.bound.cover-image",
+            "render.cover-image"
+          ],
+          "casePrefixes": [
+            "render.state.cover-image."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.cover-view",
+          "title": "`cover-view` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`cover-view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.cover-view",
+            "component.bound.cover-view",
+            "render.cover-view"
+          ],
+          "casePrefixes": [
+            "render.state.cover-view."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.editor",
+          "title": "`editor` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`editor` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.editor",
+            "component.bound.editor",
+            "render.editor"
+          ],
+          "casePrefixes": [
+            "render.state.editor."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.form",
+          "title": "`form` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`form` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (control.form-submit-reset).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.form",
+            "component.bound.form",
+            "render.form",
+            "control.form-submit-reset"
+          ],
+          "casePrefixes": [
+            "render.state.form."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.icon",
+          "title": "`icon` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`icon` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (icon.size-scales-box).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.icon",
+            "component.bound.icon",
+            "render.icon",
+            "icon.size-scales-box"
+          ],
+          "casePrefixes": [
+            "render.state.icon."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.image",
+          "title": "`image` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`image` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.image-mode).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.image",
+            "component.bound.image",
+            "render.image",
+            "native.image-mode"
+          ],
+          "casePrefixes": [
+            "render.state.image."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.input",
+          "title": "`input` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`input` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.input-maxlength).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.input",
+            "component.bound.input",
+            "render.input",
+            "native.input-maxlength"
+          ],
+          "casePrefixes": [
+            "render.state.input."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.label",
+          "title": "`label` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`label` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (control.label-for-toggles-checkbox).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.label",
+            "component.bound.label",
+            "render.label",
+            "control.label-for-toggles-checkbox"
+          ],
+          "casePrefixes": [
+            "render.state.label."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.map",
+          "title": "`map` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`map` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.map",
+            "component.bound.map",
+            "render.map"
+          ],
+          "casePrefixes": [
+            "render.state.map."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.match-media",
+          "title": "`match-media` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`match-media` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.match-media",
+            "component.bound.match-media",
+            "render.match-media"
+          ],
+          "casePrefixes": [
+            "render.state.match-media."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.movable-area",
+          "title": "`movable-area` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`movable-area` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.movable-area",
+            "component.bound.movable-area",
+            "render.movable-area"
+          ],
+          "casePrefixes": [
+            "render.state.movable-area."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.movable-view",
+          "title": "`movable-view` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`movable-view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (control.movable-view-offset). Programmatic x/y offsets are covered by control.movable-view-offset; dragging belongs to the same non-automatable gesture family.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.movable-view",
+            "component.bound.movable-view",
+            "render.movable-view",
             "control.movable-view-offset"
           ],
           "casePrefixes": [
-            "component.defaults.",
-            "component.bound.",
-            "render."
+            "render.state.movable-view."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.navigator",
+          "title": "`navigator` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`navigator` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.navigator",
+            "component.bound.navigator",
+            "render.navigator"
+          ],
+          "casePrefixes": [
+            "render.state.navigator."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.picker",
+          "title": "`picker` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`picker` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.picker-value).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.picker",
+            "component.bound.picker",
+            "render.picker",
+            "native.picker-value"
+          ],
+          "casePrefixes": [
+            "render.state.picker."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.picker-view",
+          "title": "`picker-view` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`picker-view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.picker-view",
+            "component.bound.picker-view",
+            "render.picker-view"
+          ],
+          "casePrefixes": [
+            "render.state.picker-view."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.picker-view-column",
+          "title": "`picker-view-column` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`picker-view-column` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "render.picker-view-column"
+          ],
+          "casePrefixes": [
+            "render.state.picker-view-column."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.progress",
+          "title": "`progress` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`progress` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.progress-percent, progress.activeend-fires).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.progress",
+            "component.bound.progress",
+            "render.progress",
+            "native.progress-percent",
+            "progress.activeend-fires"
+          ],
+          "casePrefixes": [
+            "render.state.progress."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.radio",
+          "title": "`radio` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`radio` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.radio-checked).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.radio",
+            "component.bound.radio",
+            "render.radio",
+            "native.radio-checked"
+          ],
+          "casePrefixes": [
+            "render.state.radio."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.radio-group",
+          "title": "`radio-group` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`radio-group` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "render.radio-group",
+            "control.radio-group-exclusive"
+          ],
+          "casePrefixes": [
+            "render.state.radio-group."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.rich-text",
+          "title": "`rich-text` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`rich-text` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (richtext.nodes-array-and-entities).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.rich-text",
+            "component.bound.rich-text",
+            "render.rich-text",
+            "richtext.nodes-array-and-entities"
+          ],
+          "casePrefixes": [
+            "render.state.rich-text."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.scroll-view",
+          "title": "`scroll-view` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`scroll-view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box. Drag scrolling and the refresher pull are gesture-driven and are not automatable with synthetic touches; the data-driven bindings are what this clause covers.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.scroll-view",
+            "component.bound.scroll-view",
+            "render.scroll-view"
+          ],
+          "casePrefixes": [
+            "render.state.scroll-view."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.slider",
+          "title": "`slider` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`slider` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.slider-value).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.slider",
+            "component.bound.slider",
+            "render.slider",
+            "native.slider-value"
+          ],
+          "casePrefixes": [
+            "render.state.slider."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.swiper",
+          "title": "`swiper` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`swiper` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.swiper-duration, swiper.current-controlled). Drag switching and autoplay transitions need real touches, so only the data-driven `current` contract is covered here.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.swiper",
+            "component.bound.swiper",
+            "render.swiper",
+            "native.swiper-duration",
+            "swiper.current-controlled"
+          ],
+          "casePrefixes": [
+            "render.state.swiper."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.swiper-item",
+          "title": "`swiper-item` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`swiper-item` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.swiper-item",
+            "component.bound.swiper-item",
+            "render.swiper-item"
+          ],
+          "casePrefixes": [
+            "render.state.swiper-item."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.switch",
+          "title": "`switch` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`switch` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.switch-checked, control.switch-tap-change).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.switch",
+            "component.bound.switch",
+            "render.switch",
+            "native.switch-checked",
+            "control.switch-tap-change"
+          ],
+          "casePrefixes": [
+            "render.state.switch."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.text",
+          "title": "`text` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`text` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.text-selectable).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.text",
+            "component.bound.text",
+            "render.text",
+            "native.text-selectable"
+          ],
+          "casePrefixes": [
+            "render.state.text."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.textarea",
+          "title": "`textarea` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`textarea` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.textarea-maxlength).",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.textarea",
+            "component.bound.textarea",
+            "render.textarea",
+            "native.textarea-maxlength"
+          ],
+          "casePrefixes": [
+            "render.state.textarea."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.video",
+          "title": "`video` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`video` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.video",
+            "component.bound.video",
+            "render.video"
+          ],
+          "casePrefixes": [
+            "render.state.video."
+          ],
+          "gaps": []
+        },
+        {
+          "id": "RENDER-01.view",
+          "title": "`view` documented defaults, bound values, host box and attribute states",
+          "priority": "P0",
+          "automatable": true,
+          "status": "covered",
+          "contract": "`view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/"
+          ],
+          "cases": [
+            "component.defaults.view",
+            "component.bound.view",
+            "render.view"
+          ],
+          "casePrefixes": [
+            "render.state.view."
           ],
           "gaps": []
         },
@@ -1471,7 +2126,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "Run all interactive/cases/d.json scenarios against the Web host; callbacks without visible displacement or synthetic dispatchEvent calls do not prove real gesture support."
+            "All seven interactive/cases/d.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group D 7/7, engine f3a6d0b + uncommitted working tree; suiteDigest in the report). Real gestures still cannot be confirmed in the official 3.7.12 simulator, where synthetic touches do not drive native swiper/scroll-view, so official-simulator confirmation remains a platform boundary."
           ]
         }
       ]
@@ -1669,6 +2324,24 @@
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.requestIdleCallback.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/performance/wx.cancelIdleCallback.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/storage/cachemanager/wx.createCacheManager.html"
+          ]
+        },
+        {
+          "id": "API-07",
+          "title": "Font face loading (wx.loadFontFace success path)",
+          "priority": "P2",
+          "automatable": true,
+          "status": "partial",
+          "contract": "wx.loadFontFace with a valid font source resolves the success callback then complete, both carrying status \"loaded\" and errMsg \"loadFontFace:ok\", and the fail callback never fires. Verified with a self-contained Data URL source (supported since 3.7.9) in the core profile against the official 3.7.12 simulator. The failure path (invalid/corrupt source resolving fail+complete with status \"error\") and the global (2.10.0) / desc.scopes (3.7.9) option variants are observed in the baseline but not yet covered by committed cases.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadFontFace.html"
+          ],
+          "cases": [
+            "font.load-face-success"
+          ],
+          "gaps": [
+            "Failure path: an invalid or corrupt font source resolves fail+complete with status \"error\" (official 3.7.12 baseline observed); no committed case yet.",
+            "The network-URL source variant and the global (2.10.0) / desc.scopes (3.7.9) options are documented but not covered by committed cases."
           ]
         }
       ]
@@ -2017,7 +2690,7 @@
             "web.save-image.missing-file"
           ],
           "gaps": [
-            "Run all mapped interactive/cases/a.json scenarios against the Web host; a static wx API mention is not evidence of a rendered or clickable UI.",
+            "All ten interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 10/10, engine f3a6d0b + uncommitted working tree; suiteDigest in the report); a static wx API mention is not evidence of a rendered or clickable UI.",
             "The 3.7.12 probe resolves previewMedia current=3 with one source successfully. Numeric previewImage.current is a requested Web compatibility extension (official current is a URL string). Neither is claimed as a confirmed 3.7.12 failure contract.",
             "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed."
           ]
@@ -2048,7 +2721,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "Run all mapped interactive/cases/b.json scenarios, using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
+            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, engine f3a6d0b + uncommitted working tree; suiteDigest in the report), using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
           ]
         },
         {
@@ -2086,7 +2759,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "Host-driven scenarios are specified in interactive/cases/c.json; run and retain candidate JSON reports. Layer 1 callback shape checks do not close these interaction gaps."
+            "All sixteen interactive/cases/c.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group C 16/16, engine f3a6d0b + uncommitted working tree; suiteDigest in the report). Layer 1 callback shape checks do not close these interaction gaps, and the native dialogs/pickers sit outside the official simulator WebView, so official-simulator confirmation remains manual."
           ]
         }
       ]

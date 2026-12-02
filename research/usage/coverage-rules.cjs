@@ -64,8 +64,7 @@ function directiveClause(name) {
   )
     return ["WXML-01"];
   if (name.startsWith("wx:for") || name === "wx:key") return ["WXML-02"];
-  if (name.startsWith("bind") || name.startsWith("catch"))
-    return ["EVT-01", "RENDER-01"];
+  if (name.startsWith("bind") || name.startsWith("catch")) return ["EVT-01"];
   return null;
 }
 
@@ -195,6 +194,7 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
     evidence.interactiveReport?.layer === "interactive-e2e" &&
     evidence.interactiveReport?.suiteDigest === suiteDigest();
   const visual = resultMap(evidence.visualReport);
+  const visualReportPresent = Boolean(evidence.visualReport);
   const semantic = evidence.semanticReport
     ? resultMap(evidence.semanticReport)
     : null;
@@ -228,6 +228,7 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       featuresInteractive = 0,
       staleAnnotations = 0;
     const uncovered = [];
+    const records = [];
     for (const entry of list || []) {
       const weight = entry[weightKey] || 0;
       const usesNow = usesFn ? usesFn(entry) : Boolean(entry.suiteUses);
@@ -240,6 +241,7 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       }
       total += weight;
       const checks = {};
+      const failing = { semantic: [], visual: [], interactive: [] };
       if (outcome === "interactive-e2e") {
         featuresInteractive++;
         const required = interactiveCases.filter((c) =>
@@ -247,18 +249,23 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
             entry.name,
           ),
         );
+        const failed = interactiveValid
+          ? required.filter((c) => interactive.get(c.id)?.status !== "PASS")
+          : [];
         checks.interactive =
-          interactiveValid &&
-          required.length > 0 &&
-          required.every((c) => interactive.get(c.id)?.status === "PASS");
+          interactiveValid && required.length > 0 && failed.length === 0;
+        failing.interactive.push(...failed.map((c) => c.id));
         const parameters =
           kind === "api" ? policy.parameterCases[entry.name] : null;
-        if (parameters)
-          checks.semantic = parameters.every((id) =>
+        if (parameters) {
+          const missing = parameters.filter((id) =>
             semantic
-              ? semantic.get(id)?.status === "PASS"
-              : Object.hasOwn(require("../../fixtures/reference"), id),
+              ? semantic.get(id)?.status !== "PASS"
+              : !Object.hasOwn(require("../../fixtures/reference"), id),
           );
+          checks.semantic = missing.length === 0;
+          failing.semantic.push(...missing);
+        }
       } else {
         const ids = [
           ...new Set(
@@ -277,28 +284,39 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
             }),
           ),
         ];
+        const missing = semantic
+          ? ids.filter((id) => semantic.get(id)?.status !== "PASS")
+          : [];
         checks.semantic =
           outcome === "covered" &&
           usesNow &&
-          (!semantic ||
-            (ids.length > 0 &&
-              ids.every((id) => semantic.get(id)?.status === "PASS")));
+          (!semantic || (ids.length > 0 && missing.length === 0));
+        if (outcome === "covered" && usesNow) failing.semantic.push(...missing);
       }
       if (kind === "component") {
         const refs = Object.keys(manifest).filter(
           (key) =>
             key === entry.name || key.startsWith("state." + entry.name + "."),
         );
-        if (refs.length)
-          checks.visual = refs.every(
-            (key) => visual.get("visual." + key)?.status === "PASS",
-          );
+        if (refs.length) {
+          const failed = visualReportPresent
+            ? refs.filter((key) => visual.get("visual." + key)?.status !== "PASS")
+            : [];
+          checks.visual = visualReportPresent && failed.length === 0;
+          failing.visual.push(...failed.map((key) => "visual." + key));
+        }
       }
+      const blockers = [];
       for (const [layer, passed] of Object.entries(checks)) {
         dimensions[layer].totalWeight += weight;
         if (passed) dimensions[layer].coveredWeight += weight;
+        else {
+          const ids = [...new Set(failing[layer])];
+          if (ids.length) for (const id of ids) blockers.push(layer + ":" + id);
+          else blockers.push("scope");
+        }
       }
-      if (Object.values(checks).every(Boolean)) {
+      if (blockers.length === 0) {
         covered += weight;
         featuresCovered++;
       } else
@@ -307,6 +325,23 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
           state: outcome === "interactive-e2e" ? outcome : "uncovered",
           missingLayers: Object.keys(checks).filter((key) => !checks[key]),
         });
+      records.push({ name: entry.name, weight, blockers });
+    }
+    const singleCaseLoss = new Map();
+    for (const record of records) {
+      if (record.blockers.length !== 1) continue;
+      const [blocker] = record.blockers;
+      if (blocker === "scope") continue;
+      const cut = blocker.indexOf(":");
+      const current = singleCaseLoss.get(blocker) || {
+        case: blocker.slice(cut + 1),
+        layer: blocker.slice(0, cut),
+        weight: 0,
+        features: [],
+      };
+      current.weight += record.weight;
+      current.features.push(record.name);
+      singleCaseLoss.set(blocker, current);
     }
     return {
       totalWeight: total,
@@ -321,6 +356,9 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
         .sort((a, b) => (b[weightKey] || 0) - (a[weightKey] || 0))
         .slice(0, 25),
       staleAnnotations,
+      singleCaseLoss: [...singleCaseLoss.values()].sort(
+        (a, b) => b.weight - a.weight,
+      ),
     };
   }
   const usesApi = self ? suiteApiKeys(self) : null;
@@ -355,6 +393,22 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
     api.totalWeight + components.totalWeight + framework.totalWeight;
   const coveredWeight =
     api.coveredWeight + components.coveredWeight + framework.coveredWeight;
+  const lossByCase = new Map();
+  for (const category of [api, components, framework]) {
+    for (const entry of category.singleCaseLoss) {
+      const key = entry.layer + ":" + entry.case;
+      const current = lossByCase.get(key) || {
+        case: entry.case,
+        layer: entry.layer,
+        weight: 0,
+        features: [],
+      };
+      current.weight += entry.weight;
+      for (const name of entry.features)
+        if (!current.features.includes(name)) current.features.push(name);
+      lossByCase.set(key, current);
+    }
+  }
   return {
     api,
     components,
@@ -364,6 +418,9 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       totalWeight,
       coveredWeight,
       weightedCoverage: totalWeight ? coveredWeight / totalWeight : 0,
+      singleCaseLoss: [...lossByCase.values()]
+        .sort((a, b) => b.weight - a.weight)
+        .slice(0, 10),
     },
   };
 }

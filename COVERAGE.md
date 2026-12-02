@@ -1,5 +1,17 @@
 # Coverage for base library 3.7.12
 
+## How a box is compared (2026-12-01)
+
+`render.*` cases assert the host box of a built-in component by reading `getBoundingClientRect`. A browser lays out in LayoutUnits of 1/64 px, so a recorded size is only reproducible within one unit. `wx-input` is 22.4 px tall in the reference; the same rule measures 22.390625 at zoom 1, while the baseline tool renders the page at 1.4 zoom and reads 22.3996, which the recording rounds to 22.4. Changing the height cannot close that gap: every value in `[22.395, 22.40625)` floors to the same unit.
+
+`cases/component-catalog.js` therefore snaps a measured `width`/`height` to the recorded value when the difference is at most one LayoutUnit, and only for those two fields. Style strings are still compared exactly. The tolerance does not hide a real difference: with the height mutated to 22.3 px the case fails with `expected 22.4, actual 22.3`, which is the same verdict `research/quality/mutation-census.json` records for this case.
+
+## Why each component has its own clause
+
+One clause covering the whole catalog meant that a single failing box zeroed the usage weight of every built-in component. `RENDER-01` is now `RENDER-01.<tag>`, one clause per catalog tag holding that tag's defaults, bound values, host box, recorded attribute states and its attribute behaviour cases; the bound-value cases stay reachable from the framework side through `EVT-01`. A failure now costs the weight of the component it belongs to.
+
+`tools/usage-coverage.cjs` prints the cases that cost the most weight on their own — a case is listed only when it is the sole blocker of a feature, so a feature blocked by two cases is attributed to neither. This keeps one sub-pixel measurement from being mistaken for a broad gap.
+
 ## Three-layer acceptance update (2026-11-22)
 
 The current reference contains **746 confirmed expectations**. Six new default cases pin previewImage empty/missing urls, previewMedia empty sources and openLocation missing both/either coordinate to fail+complete without success or a synchronous throw. All six passed the official 3.7.12 baseline and the stability/order gate; native parameter validation has no allowed single-file fixture mutation, as recorded in `research/quality/unmutable.json`.
@@ -7,6 +19,10 @@ The current reference contains **746 confirmed expectations**. Six new default c
 [Interactive acceptance](interactive/README.md) adds **38 host-driven scenarios** across media/files, location, feedback/pickers and real scrolling/gestures. The feedback group now also pins three documented contracts that a DOM overlay can silently get wrong: the modal backdrop must not dismiss (the docs say so explicitly from Android 6.7.2), a toast without `duration` must remove itself at the 1500 ms default, and `showToast`/`showLoading` replace each other rather than stacking — asserted at the same instant, not after a poll, because a cross-fade would still show two layers. They are separate requirements with official sources in NET-11/12/13 and RENDER-07, not additional confirmed simulator expectations. Usage coverage now has semantic, static-visual and interactive dimensions; Web UI stays in the denominator and needs execution evidence. The former semantic-only coverage percentage is not comparable to the three-layer total.
 
 By explicit decision, three `web.*` error contracts remain separate from the official baseline: out-of-range previewMedia.current and empty/missing save-image paths. [Probe results](research/quality/interactive-3.7.12-probes.json) retain the discrepancies. chooseLocation coordinates are optional and no-coordinate picker flows are tested in Layer 3. The tables below retain the earlier profile history; the generated spec matrix and reference file are the current totals.
+
+## Web-host interactive candidate run (2026-12-02)
+
+All 38 host-driven scenarios were executed against a Web Mini Program host built from engine `f3a6d0b` (with uncommitted working-tree changes) and served through the host's `scripts/run-conformance.mjs --interactive-only`. Result: **38/38 PASS** (A 10/10, B 5/5, C 16/16, D 7/7), `suiteDigest f374ee7a20989262587284374702b0d12e0354f1def9a73689152fa6b6def592`. The candidate report is retained at [interactive-web-host-candidate.json](research/quality/interactive-web-host-candidate.json); `baselineConfirmed` stays `false` because Chromium is not the official simulator. `tools/usage-coverage.cjs --interactive-report` earns the interactive dimension at **100% (5071/5071 usage weight)**. The NET-11/12/13 and RENDER-07 gaps now record this run; their matrix status is unchanged because purely interactive clauses map no Layer 1 cases and E2E evidence is never baseline-confirmed. Real gestures, native dialogs/pickers and the six manual input checks still require a device or the official simulator and remain platform boundaries.
 
 ## Executable suite
 

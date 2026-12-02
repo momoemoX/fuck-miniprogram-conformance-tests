@@ -1,4 +1,4 @@
-# 进度与待办（2026-12-01）
+# 进度与待办（2026-12-02）
 
 本文件记录当前真实数字、近期完成项、以及**尚未完成的事情**。数字均为仓库实测结果，可用文末命令复现。
 
@@ -18,19 +18,24 @@
 - 变异语料全量登记：`708` 份变异文件 + `38` 条结构上不可变异登记 = `0` 未归类（`npm run check:mutations`）；708/708 isolated 实测账本 0 未登记 `weak` / 0 `inconclusive`。
 - `tools/visual/frames.cjs` 补齐动画关键帧基准与 `COMP-09`（`groupSetData`）逐帧实测结论；`research/quality/flaky.json` 双跑稳定性已刷新；`tools/devtools/profile-run.cjs` 补齐 `NET-05` 真机/服务入口。
 
+### 3. loadFontFace 成功路径用例与交互候选证据留存（2026-12-02）
+
+- 新增 spec-derived 用例 `font.load-face-success`（条款 `API-07`，partial）：期望值仅取自官方 `wx.loadFontFace` 文档与官方 3.7.12 模拟器黑盒基线（success→complete、`status:"loaded"` / `errMsg:"loadFontFace:ok"`、fail 不触发），用自包含 Data URL 字体（`fixtures/font-face.js`，MIT Ionicons）在 core profile 运行，不依赖网络 fixture；变异破坏 base64 TTF 魔数经门禁验证 caught（用例 FAIL、sentinel 绿）。failure 路径与 global/desc.scopes 变体如实留 gap。观测 746→747、条款 111→112、变异 708→709。
+- 留存 Web 宿主交互候选报告（`research/quality/interactive-web-host-candidate.json`，38/38 PASS），更新 `RENDER-07`/`NET-11`/`NET-12`/`NET-13` 缺口文本与 `COVERAGE.md`；条款状态不变（纯交互条款的覆盖由 usage-coverage 交互维度计入，Layer 1 严格 Web 契约与 Layer 2 视觉候选报告仍待补）。
+
 ---
 
 ## 二、当前真实数字
 
 | 维度 | 数值 | 复现方式 |
 |---|---|---|
-| 观测用例（Layer 1） | **746**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
+| 观测用例（Layer 1） | **747**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
 | 交互式 E2E 场景（Layer 3） | **38**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
-| 在范围条款 | 78（**72 covered / 4 partial / 2 missing**，另 4 条 out-of-scope） | `npm run check:matrix` |
-| 映射 | 746/746 基线用例 + 38/38 交互场景，0 orphan | 同上 |
-| 变异语料 | **708 份 + 38 条登记 = 0 未归类** | `npm run check:mutations` |
-| 变异判定记录（全量 isolated） | **708/708**（691 caught + 14 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
-| 文档出处 | 151/151 HTTP 200（最近一次核验 2026-11-21） | `node tools/gates/check-sources.cjs` |
+| 在范围条款 | 112（**105 covered / 5 partial / 2 missing**，另 4 条 out-of-scope） | `npm run check:matrix` |
+| 映射 | 747/747 基线用例 + 38/38 交互场景，0 orphan | 同上 |
+| 变异语料 | **709 份 + 38 条登记 = 0 未归类** | `npm run check:mutations` |
+| 变异判定记录（全量 isolated） | **709/709**（691 caught + 15 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
+| 文档出处 | 169/169 HTTP 200（最近一次核验 2026-12-02） | `node tools/gates/check-sources.cjs` |
 | 视觉基准（Layer 2） | 61 张静态参考图 + 2 项动画关键帧基准 | `npm run check:visual` |
 | 三层使用加权覆盖率（无候选报告） | 语义 **91.8%**、视觉 **0%**、交互 **0%**、整体 **73%**（API 62.5%、组件 69.5%、框架 79.3%） | `node tools/usage-coverage.cjs` |
 | 离线校验 + 驱动自测 | 全绿 | `npm run check && npm run test:interactive-driver` |
