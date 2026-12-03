@@ -8,6 +8,8 @@ const defaults = {
   previous: { role: "button", name: "上一张|上一项|Previous|‹|←" },
   confirm: { role: "button", name: "确定|确认|完成|Confirm|Done|OK" },
   cancel: { role: "button", name: "取消|Cancel" },
+  allow: { role: "button", name: "允许|Allow" },
+  deny: { role: "button", name: "拒绝|Deny" },
   close: { role: "button", name: "关闭|返回|Close|Back" },
   place: { text: "Conformance place" },
   "second-action": { text: "Second action" },
@@ -28,6 +30,9 @@ const fixtureIds = new Set([
   "inner-marker",
   "touch-canvas",
   "key-input",
+  "confirm-input",
+  "zero-input",
+  "range-input",
   "line-textarea",
   "fixture-picker-view",
 ]);
@@ -54,6 +59,8 @@ export const actions = new Set([
   "location-result",
   "fill",
   "type",
+  "keys",
+  "input-value",
   "modal-result",
   "action-result",
   "probe-underlay",
@@ -409,6 +416,7 @@ export async function runScenario(
             ),
           );
           if (step.cancel) assert.match(events[0].res.errMsg, /cancel/i);
+          if (step.authDeny) assert.match(events[0].res.errMsg, /auth deny/i);
           observation.events = events;
           break;
         }
@@ -515,8 +523,33 @@ export async function runScenario(
           break;
         }
         case "download": {
+          if (step.authorize === "deny") {
+            let downloaded = false;
+            const mark = () => { downloaded = true; };
+            page.on("download", mark);
+            try {
+              await locator("run").click({ timeout });
+              const decision = locator("deny");
+              await decision.waitFor({ state: "visible", timeout });
+              await decision.click({ timeout });
+              // Negative window: a denied authorization must never emit a download.
+              await new Promise((resolve) => setTimeout(resolve, 300));
+              assert.equal(downloaded, false, "Denied album authorization still downloaded");
+            } finally {
+              page.off("download", mark);
+            }
+            observation.denied = true;
+            break;
+          }
           const downloadPromise = page.waitForEvent("download", { timeout });
+          downloadPromise.catch(() => {});
           await locator("run").click({ timeout });
+          if (step.authorize) {
+            assert.equal(step.authorize, "allow", "download needs an approved authorization");
+            const decision = locator("allow");
+            await decision.waitFor({ state: "visible", timeout });
+            await decision.click({ timeout });
+          }
           const download = await downloadPromise;
           assert.equal(await download.failure(), null);
           const data = fs.readFileSync(await download.path());
@@ -603,10 +636,26 @@ export async function runScenario(
           break;
         case "type": {
           const target = locator(step.target);
-          await target.scrollIntoViewIfNeeded({ timeout });
-          await target.click({ timeout });
+          if (step.click !== false) {
+            await target.scrollIntoViewIfNeeded({ timeout });
+            await target.click({ timeout });
+          }
           gestureEventStart = (await state()).events.length;
           await page.keyboard.type(step.text);
+          break;
+        }
+        case "keys": {
+          gestureEventStart = (await state()).events.length;
+          for (const key of step.keys) await page.keyboard.press(key);
+          break;
+        }
+        case "input-value": {
+          const target = locator(step.target);
+          const field = target.locator("input, textarea").first();
+          const value = (await field.count())
+            ? await field.inputValue()
+            : await target.inputValue();
+          assert.equal(value, step.value);
           break;
         }
         case "modal-result": {

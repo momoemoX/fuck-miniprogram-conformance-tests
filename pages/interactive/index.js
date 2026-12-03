@@ -149,6 +149,16 @@ Page({
   inputKey(event) {
     this.record("input", "input", event.detail);
   },
+  inputConfirm(event) {
+    this.record("input", "confirm", event.detail);
+  },
+  inputRange(event) {
+    this.record("input", "input", event.detail);
+    wx.getSelectedTextRange({
+      success: (res) =>
+        this.record("input", "range", { start: res.start, end: res.end }),
+    });
+  },
   textareaLineChange(event) {
     this.record("textarea", "linechange", event.detail);
   },

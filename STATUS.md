@@ -34,6 +34,20 @@
 
 - 新增 `font.load-face-failure`（条款 `API-07`，仍 partial）：损坏 TTF 魔数的自包含 Data URL（`fixtures/font-face.js` 的 `corruptSource`，独立 family）在 core profile 走 fail→complete、`status:"error"`、success 不触发；errMsg 为官方实测双前缀 quirk `loadFontFace:fail loadFontFace:fail A network error occurred.`。3 轮稳定＋乱序门禁全绿；isolated 变异（恢复魔数使失败路径变成功）caught。观测 750→751、变异 711→712；network-URL 与 global/desc.scopes 变体仍留 gap。
 
+### 6. 宿主授权回归修复与候选证据可复现性（2026-12-03）
+
+- 实测发现 `interactive.save-image.download` 在新增相册授权弹窗的 Web 宿主上 FAIL：场景缺「允许」步骤，留存的 43/43 候选报告成为过期证据。修复：`download` 步骤支持 `"authorize": "allow"`，驱动用公共标签（允许/Allow，role=button）点击授权框后再验收下载字节；场景补步骤并更新 when/then；新增驱动自测锁定该分支（缺允许步骤必须超时 FAIL），`npm run test:interactive-driver` 10/10。
+- 第二个发现：留存候选报告依赖 `--controls` 公共标签适配（`place`→宿主确定性可见位置标签），但适配文件未留存，报告无法复现（裸跑 41/43，两条位置场景 FAIL）。现将适配文件留存为 `interactive/web-host-controls.json` 并在 README 写明复现命令；NET-11/NET-12 缺口文本记录授权步骤、官方原生授权框平台边界与 controls 适配。
+- 带 controls 全量重跑 43/43 PASS（A 10/10、B 5/5、C 16/16、D 12/12），替换候选报告（suiteDigest `a223fcaf…`），交互维度恢复 100%（5071/5071）；`baselineConfirmed` 保持 false。
+
+### 7. NET-04 真实键盘四项 + NET-11 相册拒绝补齐（2026-12-03）
+
+- **NET-11 相册拒绝**：新增 `interactive.save-image.deny` 场景。驱动 `download` 步骤支持 `"authorize": "deny"`——用公共标签（拒绝/Deny，role=button）点击授权框，并在 300ms 负向窗口内断言宿主未发出任何下载；`callback` 步骤新增 `"authDeny": true`，断言 `errMsg` 命中 `/auth deny/i`（扁平 `'<api>:fail auth deny'`）。A 组由 10 条增至 11 条。
+- **NET-04 真实键盘四项**：驱动新增 `keys`（在已聚焦控件上按真实按键序列且不点击，保住光标/选区）、`type` 的 `click:false`（在当前光标处插入而非重新点击）、`input-value`（读宿主 wrapper 内的原生控件值）三个动作；fixture 增 `confirm-input`（bindconfirm）、`zero-input`（maxlength=0）、`range-input`（bindinput 内调 `wx.getSelectedTextRange`）与 `inputConfirm`/`inputRange` 处理器。四条候选期望对齐官方 input 页：`cursor-insert`（typed lime→Home→→→插 X ⇒ `{value:"lXime",cursor:2}`）、`selected-range`（光标置 2 读 `getSelectedTextRange` ⇒ `{start:2,end:2}`）、`confirm-key`（Enter ⇒ `{value:"go"}`）、`maxlength-zero`（真实按键不改值、无 input 事件）。连同既有 `interactive.modal.confirm`、`interactive.action-sheet.select` 覆盖官方自动化无法产出的六项手动 check；NET-04 挂 6 条 interactiveCases，缺口文本改记 Web 候选与设备/官方模拟器平台边界。D 组由 12 条增至 16 条。
+- 驱动自测增两条：拒绝分支仍下载必须 FAIL；`keys` 移动光标后无点击插入落在光标处且 `input-value` 读到实时值，自测 12/12。另修一处健壮性缺陷：allow 分支的 `downloadPromise` 在前置步骤抛错时会变成未处理 rejection 直接 crash runner，现加 `.catch` 兜底，改为正常记 FAIL。
+- 带 controls 全量重跑 **48/48 PASS（A 11/11、B 5/5、C 16/16、D 16/16）**，替换候选报告（suiteDigest `17b79eee…`），交互维度维持 100%（5071/5071）。全量跑在系统高负载（用户桌面 Chrome 满载 + 并发测试）下曾出现渲染饥饿型 flake（每次随机挂不同场景、隔离与分组均 PASS），最终在无并发争抢的窗口一次跑绿；此为环境型 flake 而非回归。
+- **范围 reconciliation（引擎 batch 2/3）**：`getUserProfile`、`scanCode`、`openSetting`、`chooseAddress`、`chooseInvoiceTitle`、`chooseInvoice` 在 `research/usage/coverage-policy.json` 中属 `excluded-platform`，无任何在范围 spec-matrix 条款，按 batch 1 的惯例以**引擎单元测试**（`tests/unit/engineOpenFlows.test.ts` 19 条，覆盖每项成功/取消/拒绝、扁平原生 `errMsg`、scope 不落盘、track 停止）而非 conformance 条款锁定，避免人为扩大分母；toast error 图标改为 weui 圆圈警告属视觉对齐官方、不影响 48 条交互场景（对团队改动后的引擎全量重跑仍 48/48 PASS）。这些调整不改本仓库的条款状态。
+
 ---
 
 ## 二、当前真实数字
@@ -41,9 +55,9 @@
 | 维度 | 数值 | 复现方式 |
 |---|---|---|
 | 观测用例（Layer 1） | **751**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
-| 交互式 E2E 场景（Layer 3） | **43**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
+| 交互式 E2E 场景（Layer 3） | **48**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
 | 在范围条款 | 112（**105 covered / 5 partial / 2 missing**，另 4 条 out-of-scope） | `npm run check:matrix` |
-| 映射 | 751/751 基线用例 + 43/43 交互场景，0 orphan | 同上 |
+| 映射 | 751/751 基线用例 + 48/48 交互场景，0 orphan | 同上 |
 | 变异语料 | **712 份 + 39 条登记 = 0 未归类** | `npm run check:mutations` |
 | 变异判定记录（全量 isolated） | **712/712**（691 caught + 18 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
 | 文档出处 | 169/169 HTTP 200（最近一次核验 2026-12-03） | `node tools/gates/check-sources.cjs` |

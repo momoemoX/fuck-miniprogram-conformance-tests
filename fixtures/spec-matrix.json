@@ -2543,8 +2543,16 @@
             "input.keyboard-selection-range"
           ],
           "gaps": [
-            "Six of the seventeen interactive checks in pages/input/index remain manual because the automation layer cannot produce them: caret placement and text selection (input.cursor-insert, input.selected-range), the keyboard confirm key (input.confirm), maxlength=0 (element.input() bypasses the native guard), and the two native dialogs (ui.modal-confirm, ui.actionsheet-select). The other eleven were re-observed on 3.7.12 by tools/devtools/input-profile.cjs and match; fixtures/input-profile-3.7.12.json is the evidence and tools/input-profile-check.cjs keeps it in sync in CI.",
+            "The six interactive checks in pages/input/index that the official automator cannot produce are now exercised by retained Web-host Tier B candidates (baselineConfirmed:false): real keyboard caret placement and collapsed selection (interactive.input.cursor-insert, interactive.input.selected-range), the keyboard confirm key (interactive.input.confirm-key), maxlength=0 under real keystrokes (interactive.input.maxlength-zero), and the two native dialogs (interactive.modal.confirm, interactive.action-sheet.select). The driver presses real key sequences (keys action) and types without re-clicking to preserve the caret, and reads getSelectedTextRange inside bindinput while the field is focused. The official 3.7.12 simulator cannot drive caret/keyboard/native host dialogs, so official-simulator confirmation of these six remains a platform boundary. The other eleven were re-observed on 3.7.12 by tools/devtools/input-profile.cjs and match; fixtures/input-profile-3.7.12.json is the evidence and tools/input-profile-check.cjs keeps it in sync in CI.",
             "Verify blur delivery and touch, tap and longpress ordering on a physical device; the simulator ordering is covered by event.tap-and-longpress-sequence (driver profile)."
+          ],
+          "interactiveCases": [
+            "interactive.input.cursor-insert",
+            "interactive.input.selected-range",
+            "interactive.input.confirm-key",
+            "interactive.input.maxlength-zero",
+            "interactive.modal.confirm",
+            "interactive.action-sheet.select"
           ]
         },
         {
@@ -2685,6 +2693,7 @@
             "interactive.chooseVideo.file-loop",
             "interactive.chooseMessageFile.file-loop",
             "interactive.save-image.download",
+            "interactive.save-image.deny",
             "interactive.open-document.close"
           ],
           "contractCases": [
@@ -2693,7 +2702,7 @@
             "web.save-image.missing-file"
           ],
           "gaps": [
-            "All ten interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 10/10, suiteDigest in the report); a static wx API mention is not evidence of a rendered or clickable UI.",
+            "All eleven interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 11/11, suiteDigest in the report); the save-image download scenario approves the host's album authorization dialog through the public allow label before asserting download bytes, and interactive.save-image.deny refuses it through the public deny label and asserts that no download is emitted and the callback is '<api>:fail auth deny'. The official 3.7.12 native authorization dialog sits outside the simulator WebView and cannot be driven by the automator, so official-simulator confirmation of the permission prompt remains a platform boundary. A static wx API mention is not evidence of a rendered or clickable UI.",
             "The 3.7.12 probe resolves previewMedia current=3 with one source successfully. Numeric previewImage.current is a requested Web compatibility extension (official current is a URL string). Neither is claimed as a confirmed 3.7.12 failure contract.",
             "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed."
           ]
@@ -2724,7 +2733,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, suiteDigest in the report), using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
+            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, suiteDigest in the report), using deterministic visible place labels mapped through the retained interactive/web-host-controls.json; map tile fidelity and physical geolocation permissions remain outside this UI contract."
           ]
         },
         {

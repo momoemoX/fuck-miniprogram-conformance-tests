@@ -18,6 +18,9 @@
   </movable-area>
   <canvas wx:if="{{kind === 'canvas'}}" id="touch-canvas" canvas-id="touch-canvas" bindtouchstart="canvasTouch" style="width:200px;height:200px;background:#f0e8ff"></canvas>
   <input wx:if="{{kind === 'input'}}" id="key-input" bindinput="inputKey" style="width:200px;border:1px solid #ccc"/>
+  <input wx:if="{{kind === 'input'}}" id="confirm-input" bindconfirm="inputConfirm" style="width:200px;border:1px solid #ccc"/>
+  <input wx:if="{{kind === 'input'}}" id="zero-input" maxlength="0" bindinput="inputKey" style="width:200px;border:1px solid #ccc"/>
+  <input wx:if="{{kind === 'input'}}" id="range-input" bindinput="inputRange" style="width:200px;border:1px solid #ccc"/>
   <textarea wx:if="{{kind === 'textarea'}}" id="line-textarea" auto-height bindlinechange="textareaLineChange" style="width:200px;border:1px solid #ccc"/>
   <picker-view wx:if="{{kind === 'picker-view'}}" id="fixture-picker-view" value="{{pickerViewValue}}" indicator-style="height:34px" bindchange="pickerViewChange" style="height:102px;width:200px">
     <picker-view-column>

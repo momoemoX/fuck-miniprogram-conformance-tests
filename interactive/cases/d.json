@@ -376,6 +376,177 @@
     ]
   },
   {
+    "id": "interactive.input.cursor-insert",
+    "group": "D",
+    "title": "Real caret keys insert a character at the cursor position",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Real caret keys insert a character at the cursor position",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "input"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "input"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "key-input",
+        "text": "lime"
+      },
+      {
+        "action": "keys",
+        "keys": [
+          "Home",
+          "ArrowRight"
+        ]
+      },
+      {
+        "action": "type",
+        "target": "key-input",
+        "text": "X",
+        "click": false
+      },
+      {
+        "action": "event",
+        "event": "input",
+        "detail": {
+          "value": "lXime",
+          "cursor": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.input.selected-range",
+    "group": "D",
+    "title": "Real caret keys place a collapsed selection read by getSelectedTextRange",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Real caret keys place a collapsed selection read by getSelectedTextRange",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "input"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "input"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "range-input",
+        "text": "lime"
+      },
+      {
+        "action": "keys",
+        "keys": [
+          "Home",
+          "ArrowRight",
+          "ArrowRight"
+        ]
+      },
+      {
+        "action": "type",
+        "target": "range-input",
+        "text": "X",
+        "click": false
+      },
+      {
+        "action": "keys",
+        "keys": [
+          "Backspace"
+        ]
+      },
+      {
+        "action": "event",
+        "event": "range",
+        "detail": {
+          "start": 2,
+          "end": 2
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.input.confirm-key",
+    "group": "D",
+    "title": "The keyboard confirm key delivers bindconfirm with the typed value",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "The keyboard confirm key delivers bindconfirm with the typed value",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "input"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "input"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "confirm-input",
+        "text": "go"
+      },
+      {
+        "action": "keys",
+        "keys": [
+          "Enter"
+        ]
+      },
+      {
+        "action": "event",
+        "event": "confirm",
+        "detail": {
+          "value": "go"
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.input.maxlength-zero",
+    "group": "D",
+    "title": "Real keystrokes cannot change a maxlength=0 input",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Real keystrokes cannot change a maxlength=0 input",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "input"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "input"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "zero-input",
+        "text": "x"
+      },
+      {
+        "action": "input-value",
+        "target": "zero-input",
+        "value": ""
+      },
+      {
+        "action": "no-event",
+        "event": "input"
+      }
+    ]
+  },
+  {
     "id": "interactive.picker-view.wheel",
     "group": "D",
     "title": "User wheels a picker-view column and change reports the settled value",

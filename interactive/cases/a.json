@@ -508,9 +508,9 @@
   {
     "id": "interactive.save-image.download",
     "group": "A",
-    "title": "User saves a local image and receives actual downloadable bytes",
+    "title": "User grants album permission and saves a local image as downloadable bytes",
     "given": "A fresh pages/interactive/index fixture",
-    "when": "User saves a local image and receives actual downloadable bytes",
+    "when": "User taps save, approves the album authorization dialog, and the host emits a download",
     "then": "Every listed observable assertion holds after real host input",
     "features": {
       "api": [
@@ -528,12 +528,47 @@
     },
     "steps": [
       {
-        "action": "download"
+        "action": "download",
+        "authorize": "allow"
       },
       {
         "action": "callback",
         "method": "saveImageToPhotosAlbum",
         "event": "success"
+      }
+    ]
+  },
+  {
+    "id": "interactive.save-image.deny",
+    "group": "A",
+    "title": "User denies album permission and no image is downloaded",
+    "given": "A fresh pages/interactive/index fixture with no prior album authorization",
+    "when": "User taps save and refuses the album authorization dialog",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [
+        "saveImageToPhotosAlbum"
+      ],
+      "components": [],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "api",
+      "method": "saveImageToPhotosAlbum",
+      "options": {
+        "filePath": "$localImage"
+      }
+    },
+    "steps": [
+      {
+        "action": "download",
+        "authorize": "deny"
+      },
+      {
+        "action": "callback",
+        "method": "saveImageToPhotosAlbum",
+        "event": "fail",
+        "authDeny": true
       }
     ]
   },

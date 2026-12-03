@@ -231,3 +231,65 @@ test("text-gone enforces maxMs when feedback does not auto-hide in time", async 
     },
   );
 });
+
+test("download waits for an authorization decision before accepting bytes", async () => {
+  const html = `${state}<button id="run">run</button>
+    <div role="dialog" hidden><button>允许</button></div>
+    <a download="one.png" href="data:image/png;base64,${png}" hidden></a>
+    <script>
+      document.querySelector('#run').onclick = () => { document.querySelector('[role=dialog]').hidden = false; };
+      document.querySelector('[role=dialog] button').onclick = () => { document.querySelector('a[download]').click(); };
+    </script>`;
+  await withPage(html, async (page) => {
+    await exercise(page, [{ action: "download", authorize: "allow" }]);
+  });
+  await withPage(html, async (page) => {
+    await assert.rejects(
+      exercise(page, [{ action: "download" }]),
+      /Timeout|download/,
+    );
+  });
+});
+
+test("download deny branch rejects a host that still downloads after refusal", async () => {
+  const html = `${state}<button id="run">run</button>
+    <div role="dialog" hidden><button>拒绝</button></div>
+    <a download="one.png" href="data:image/png;base64,${png}" hidden></a>
+    <script>
+      document.querySelector('#run').onclick = () => { document.querySelector('[role=dialog]').hidden = false; };
+    </script>`;
+  await withPage(html, async (page) => {
+    await exercise(page, [{ action: "download", authorize: "deny" }]);
+  });
+  const leaky = html.replace(
+    "document.querySelector('[role=dialog]').hidden = false; };",
+    "document.querySelector('[role=dialog]').hidden = false; };\n      document.querySelector('[role=dialog] button').onclick = () => { document.querySelector('a[download]').click(); };",
+  );
+  await withPage(leaky, async (page) => {
+    await assert.rejects(
+      exercise(page, [{ action: "download", authorize: "deny" }]),
+      /Denied album authorization still downloaded/,
+    );
+  });
+});
+
+test("keys move the caret and input-value reads the field without re-clicking", async () => {
+  const html = `${state}<input id="key-input"/>
+    <script>
+      const el = document.querySelector('#key-input');
+      el.addEventListener('input', () => {
+        const s = JSON.parse(document.querySelector('#interactive-state').textContent);
+        s.events.push({ method: 'input', event: 'input', res: { value: el.value, cursor: el.selectionStart } });
+        document.querySelector('#interactive-state').textContent = JSON.stringify(s);
+      });
+    </script>`;
+  await withPage(html, async (page) => {
+    await exercise(page, [
+      { action: "type", target: "key-input", text: "lime" },
+      { action: "keys", keys: ["Home", "ArrowRight"] },
+      { action: "type", target: "key-input", text: "X", click: false },
+      { action: "event", event: "input", detail: { value: "lXime", cursor: 2 } },
+      { action: "input-value", target: "key-input", value: "lXime" },
+    ]);
+  });
+});
