@@ -14,8 +14,16 @@
     <swiper-item><view class="slide second">Second slide</view></swiper-item>
   </swiper>
   <movable-area wx:if="{{kind === 'movable'}}" id="movable-area">
-    <movable-view id="movable" direction="all" inertia="{{false}}" bindchange="movableChange">Drag me</movable-view>
+    <movable-view id="movable" direction="all" inertia="{{inertia}}" bindchange="movableChange">Drag me</movable-view>
   </movable-area>
+  <canvas wx:if="{{kind === 'canvas'}}" id="touch-canvas" canvas-id="touch-canvas" bindtouchstart="canvasTouch" style="width:200px;height:200px;background:#f0e8ff"></canvas>
+  <input wx:if="{{kind === 'input'}}" id="key-input" bindinput="inputKey" style="width:200px;border:1px solid #ccc"/>
+  <textarea wx:if="{{kind === 'textarea'}}" id="line-textarea" auto-height bindlinechange="textareaLineChange" style="width:200px;border:1px solid #ccc"/>
+  <picker-view wx:if="{{kind === 'picker-view'}}" id="fixture-picker-view" value="{{pickerViewValue}}" indicator-style="height:34px" bindchange="pickerViewChange" style="height:102px;width:200px">
+    <picker-view-column>
+      <view wx:for="{{range}}" wx:key="*this" style="height:34px;line-height:34px">{{item}}</view>
+    </picker-view-column>
+  </picker-view>
   <scroll-view wx:if="{{kind === 'scroll-view'}}" id="inner-scroll" scroll-y bindscroll="scrollViewScroll">
     <view id="inner-marker">Scroll-view content marker</view>
     <view style="height: 1600px">Inner scroll content</view>

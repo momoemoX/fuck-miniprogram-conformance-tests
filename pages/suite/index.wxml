@@ -177,6 +177,11 @@
     <view style="height:200px;width:60px" id="scroll-inner"/>
     <view id="scroll-target" style="height:20px"/>
   </scroll-view>
+  <scroll-view wx:if="{{scrollOffsetMounted}}" id="scroll-offset-fixture" scroll-y scroll-into-view="{{scrollOffsetTarget}}" bindscroll="onScrollOffsetFixture" style="height:100px;width:120px">
+    <view style="height:300px;width:60px"/>
+    <view id="scroll-offset-target" style="height:20px;width:60px"/>
+    <view style="height:400px;width:60px"/>
+  </scroll-view>
   <view id="watched" style="position:absolute;top:{{watchedTop}};left:0;width:60px;height:20px"/>
   <block wx:if="{{ioMounted}}">
     <view id="io-root" style="position:fixed;top:0;left:200px;width:100px;height:100px"/>

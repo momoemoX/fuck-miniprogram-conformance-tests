@@ -101,5 +101,33 @@ async function rendering(page, check) {
         );
       }),
   );
+  // pixel-roundtrip samples (2,2), which stays red even when a legacy canvas loses its
+  // device-pixel-ratio scale and fillRect only covers the top-left 1/dpr of the box.
+  // Sampling the far corner (7,7) of the 8x8 swatch asserts the fill spans the whole
+  // logical canvas, so a wiped dpr scale (draw extent shrunk) is caught at dpr > 1.
+  await check(
+    "canvas.legacy-fill-extent",
+    [255, 0, 0, 255],
+    () =>
+      new Promise((resolve, reject) => {
+        const ctx = wx.createCanvasContext("swatch", page);
+        ctx.setFillStyle("#ff0000");
+        ctx.fillRect(0, 0, 8, 8);
+        ctx.draw(false, () =>
+          wx.canvasGetImageData(
+            {
+              canvasId: "swatch",
+              x: 7,
+              y: 7,
+              width: 1,
+              height: 1,
+              success: (result) => resolve(Array.from(result.data)),
+              fail: (error) => reject(new Error(error.errMsg)),
+            },
+            page,
+          ),
+        );
+      }),
+  );
 }
 module.exports = { rendering };

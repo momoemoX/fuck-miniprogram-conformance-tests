@@ -261,5 +261,185 @@
         "minimum": 250
       }
     ]
+  },
+  {
+    "id": "interactive.movable.inertia",
+    "group": "D",
+    "title": "User flings movable-view with inertia enabled and it coasts with friction source",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User flings movable-view with inertia enabled and it coasts with friction source",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "movable-view",
+        "movable-area"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "movable",
+      "inertia": true
+    },
+    "steps": [
+      {
+        "action": "rect-before",
+        "target": "movable"
+      },
+      {
+        "action": "drag",
+        "target": "movable",
+        "dx": 100,
+        "dy": 80
+      },
+      {
+        "action": "moved",
+        "target": "movable",
+        "minimum": 40
+      },
+      {
+        "action": "event",
+        "event": "movableChange",
+        "detail": {
+          "source": "friction"
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.canvas.touch-xy",
+    "group": "D",
+    "title": "Canvas touchstart carries canvas-relative x/y on the touch point",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Canvas touchstart carries canvas-relative x/y on the touch point",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "canvas"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "canvas"
+    },
+    "steps": [
+      {
+        "action": "drag",
+        "target": "touch-canvas",
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "action": "event",
+        "event": "touchstart",
+        "detail": {
+          "hasX": true,
+          "hasY": true,
+          "x": 60,
+          "y": 60
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.input.keyboard-keycode",
+    "group": "D",
+    "title": "Real keyboard typing delivers bindinput with the matching keyCode",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Real keyboard typing delivers bindinput with the matching keyCode",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "input"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "input"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "key-input",
+        "text": "a"
+      },
+      {
+        "action": "event",
+        "event": "input",
+        "detail": {
+          "value": "a",
+          "keyCode": 65
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.picker-view.wheel",
+    "group": "D",
+    "title": "User wheels a picker-view column and change reports the settled value",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "User wheels a picker-view column and change reports the settled value",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "picker-view",
+        "picker-view-column"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "picker-view"
+    },
+    "steps": [
+      {
+        "action": "wheel",
+        "target": "fixture-picker-view",
+        "delta": 68
+      },
+      {
+        "action": "event",
+        "event": "change",
+        "detail": {
+          "value": [
+            2
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "interactive.textarea.linechange",
+    "group": "D",
+    "title": "Auto-height textarea fires linechange with the new line count after a real newline",
+    "given": "A fresh pages/interactive/index fixture",
+    "when": "Auto-height textarea fires linechange with the new line count after a real newline",
+    "then": "Every listed observable assertion holds after real host input",
+    "features": {
+      "api": [],
+      "components": [
+        "textarea"
+      ],
+      "framework": []
+    },
+    "fixture": {
+      "kind": "textarea"
+    },
+    "steps": [
+      {
+        "action": "type",
+        "target": "line-textarea",
+        "text": "aaaa\nbbbb"
+      },
+      {
+        "action": "event",
+        "event": "linechange",
+        "detail": {
+          "lineCount": 2
+        }
+      }
+    ]
   }
 ]

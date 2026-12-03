@@ -19,9 +19,9 @@
   <progress id="active-progress" percent="{{activePercent}}" active="{{activeOn}}" bindactiveend="onProgressActiveEnd" style="width:120px"/>
   <icon id="native-icon" type="success" size="{{iconSize}}"/>
   <swiper id="driver-swiper" current="{{driverSwiperCurrent}}" circular="{{driverSwiperCircular}}" autoplay="{{driverSwiperAutoplay}}" interval="{{driverSwiperInterval}}" bindchange="onDriverSwiperChange" bindanimationfinish="onDriverSwiperAnimationFinish" style="height:220px;width:640px">
-    <swiper-item><view id="driver-swiper-face-a" class="driver-swiper-face" data-face="a" style="height:100%;background:#e8f0fe">A</view></swiper-item>
-    <swiper-item><view class="driver-swiper-face" data-face="b" style="height:100%;background:#fde8e8">B</view></swiper-item>
-    <swiper-item><view class="driver-swiper-face" data-face="c" style="height:100%;background:#e8fde8">C</view></swiper-item>
+    <swiper-item item-id="a"><view id="driver-swiper-face-a" class="driver-swiper-face" data-face="a" style="height:100%;background:#e8f0fe">A</view></swiper-item>
+    <swiper-item item-id="b"><view class="driver-swiper-face" data-face="b" style="height:100%;background:#fde8e8">B</view></swiper-item>
+    <swiper-item item-id="c"><view class="driver-swiper-face" data-face="c" style="height:100%;background:#e8fde8">C</view></swiper-item>
   </swiper>
   <scroll-view id="driver-scroll" scroll-y refresher-enabled="{{driverRefresherEnabled}}" refresher-triggered="{{driverRefresherTriggered}}" bindscroll="onDriverScroll" bindrefresherrefresh="onDriverRefresherRefresh" bindscrolltolower="onDriverScrollToLower" style="height:200px;width:640px">
     <view style="height:800px;background:linear-gradient(#eef,#fee)"/>
@@ -50,5 +50,10 @@
       <movable-view id="movable-view-probe" x="{{movableX}}" y="{{movableY}}" direction="all" style="width:20px;height:20px"/>
     </movable-area>
   </view>
+  <picker-view wx:if="{{pickerViewMounted}}" id="picker-view-probe" value="{{pickerViewValue}}" indicator-style="height:34px" bindchange="onPickerViewChange" style="height:102px;width:200px">
+    <picker-view-column>
+      <view wx:for="{{pickerViewItems}}" wx:key="*this" style="height:34px;line-height:34px">{{item}}</view>
+    </picker-view-column>
+  </picker-view>
   <view wx:if="{{branch}}" id="branch"/>
 </view>

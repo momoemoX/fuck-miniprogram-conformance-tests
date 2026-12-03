@@ -14,6 +14,11 @@
       "summary": "725/725 passed",
       "baselineScore": "725/725 baseline-confirmed expectations passed",
       "recordedAt": "2026-11-21"
+    },
+    {
+      "profiles": "core+driver (targeted blind-spot supplement)",
+      "summary": "4/4 passed",
+      "recordedAt": "2026-12-03"
     }
   ],
   "results": [
@@ -4058,8 +4063,8 @@
     {
       "id": "swiper.current-controlled",
       "status": "PASS",
-      "expected": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\"}]",
-      "actual": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\"}]"
+      "expected": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\",\"currentItemId\":\"c\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\",\"currentItemId\":\"c\"}]",
+      "actual": "[{\"kind\":\"change\",\"current\":2,\"source\":\"\",\"currentItemId\":\"c\"},{\"kind\":\"animationfinish\",\"current\":2,\"source\":\"\",\"currentItemId\":\"c\"}]"
     },
     {
       "id": "idiom.flat-letter-bindings",
@@ -4499,6 +4504,24 @@
       "status": "PASS",
       "expected": "{\"status\":\"loaded\",\"errMsg\":\"loadFontFace:ok\",\"order\":[\"success\",\"complete\"],\"failFired\":false}",
       "actual": "{\"status\":\"loaded\",\"errMsg\":\"loadFontFace:ok\",\"order\":[\"success\",\"complete\"],\"failFired\":false}"
+    },
+    {
+      "id": "scroll.into-view-offset-aligned",
+      "status": "PASS",
+      "expected": "[300]",
+      "actual": "[300]"
+    },
+    {
+      "id": "canvas.legacy-fill-extent",
+      "status": "PASS",
+      "expected": "[255,0,0,255]",
+      "actual": "[255,0,0,255]"
+    },
+    {
+      "id": "picker-view.mount-no-change",
+      "status": "PASS",
+      "expected": "[0]",
+      "actual": "[0]"
     }
   ]
 }

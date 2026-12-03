@@ -10,6 +10,8 @@ Page({
       ["One", "Two"],
     ],
     pickerValue: 0,
+    pickerViewValue: [0],
+    inertia: false,
   },
   onLoad(query) {
     this.fixture = JSON.parse(decodeURIComponent(query.fixture || "%7B%7D"));
@@ -29,6 +31,7 @@ Page({
       kind: this.fixture.kind,
       mode,
       pickerValue: values[mode],
+      inertia: Boolean(this.fixture.inertia),
     });
     this.publish();
   },
@@ -119,6 +122,9 @@ Page({
   pickerColumnChange(event) {
     this.record("picker", "columnchange", event.detail);
   },
+  pickerViewChange(event) {
+    this.record("picker-view", "change", event.detail);
+  },
   scrollViewScroll(event) {
     this.record("scroll-view", "scrollViewScroll", event.detail);
   },
@@ -130,6 +136,21 @@ Page({
   },
   movableChange(event) {
     this.record("movable-view", "movableChange", event.detail);
+  },
+  canvasTouch(event) {
+    const touch = event.touches[0] || {};
+    this.record("canvas", "touchstart", {
+      hasX: "x" in touch,
+      hasY: "y" in touch,
+      x: touch.x,
+      y: touch.y,
+    });
+  },
+  inputKey(event) {
+    this.record("input", "input", event.detail);
+  },
+  textareaLineChange(event) {
+    this.record("textarea", "linechange", event.detail);
   },
   onPageScroll(event) {
     this.state.scrollTop = event.scrollTop;

@@ -1311,8 +1311,7 @@
           ],
           "casePrefixes": [
             "render.state.canvas."
-          ],
-          "gaps": []
+          ]
         },
         {
           "id": "RENDER-01.checkbox",
@@ -1495,8 +1494,7 @@
           ],
           "casePrefixes": [
             "render.state.input."
-          ],
-          "gaps": []
+          ]
         },
         {
           "id": "RENDER-01.label",
@@ -1597,8 +1595,7 @@
           ],
           "casePrefixes": [
             "render.state.movable-view."
-          ],
-          "gaps": []
+          ]
         },
         {
           "id": "RENDER-01.navigator",
@@ -1647,19 +1644,19 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "`picker-view` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box.",
+          "contract": "`picker-view` reports its documented attribute defaults, reflects bound sample values, matches the recorded v2 computed host box, and stays silent (no bindchange) while mounting.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/component/"
           ],
           "cases": [
             "component.defaults.picker-view",
             "component.bound.picker-view",
-            "render.picker-view"
+            "render.picker-view",
+            "picker-view.mount-no-change"
           ],
           "casePrefixes": [
             "render.state.picker-view."
-          ],
-          "gaps": []
+          ]
         },
         {
           "id": "RENDER-01.picker-view-column",
@@ -1809,7 +1806,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "`swiper` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.swiper-duration, swiper.current-controlled). Drag switching and autoplay transitions need real touches, so only the data-driven `current` contract is covered here.",
+          "contract": "`swiper` reports its documented attribute defaults, reflects bound sample values and matches the recorded v2 computed host box, plus the recorded attribute behaviour cases (native.swiper-duration, swiper.current-controlled, whose change/animationfinish detail includes currentItemId). Drag switching and autoplay transitions need real touches, so only the data-driven `current` contract is covered here.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/component/"
           ],
@@ -1906,8 +1903,7 @@
           ],
           "casePrefixes": [
             "render.state.textarea."
-          ],
-          "gaps": []
+          ]
         },
         {
           "id": "RENDER-01.video",
@@ -2012,7 +2008,8 @@
             "observer.custom-thresholds",
             "observer.initial-ratio",
             "observer.observe-all",
-            "observer.wx-create-intersection"
+            "observer.wx-create-intersection",
+            "scroll.into-view-offset-aligned"
           ],
           "gaps": []
         },
@@ -2078,7 +2075,8 @@
             "canvas2d.path2d-support",
             "canvas2d.draw-offscreen-canvas",
             "canvas2d.image-onerror",
-            "canvas.pattern-shadow-dash"
+            "canvas.pattern-shadow-dash",
+            "canvas.legacy-fill-extent"
           ],
           "gaps": []
         },
@@ -2122,11 +2120,16 @@
             "interactive.pull-down",
             "interactive.swiper.drag",
             "interactive.movable.drag",
-            "interactive.scroll-view.wheel"
+            "interactive.scroll-view.wheel",
+            "interactive.movable.inertia",
+            "interactive.canvas.touch-xy",
+            "interactive.input.keyboard-keycode",
+            "interactive.picker-view.wheel",
+            "interactive.textarea.linechange"
           ],
           "contractCases": [],
           "gaps": [
-            "All seven interactive/cases/d.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group D 7/7, engine f3a6d0b + uncommitted working tree; suiteDigest in the report). Real gestures still cannot be confirmed in the official 3.7.12 simulator, where synthetic touches do not drive native swiper/scroll-view, so official-simulator confirmation remains a platform boundary."
+            "All twelve interactive/cases/d.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group D 12/12, suiteDigest in the report), including movable-view inertia coasting (friction-sourced change), canvas-relative touch x/y, real-keyboard bindinput keyCode, picker-view wheel change and auto-height textarea linechange. Real gestures and real keyboard input still cannot be confirmed in the official 3.7.12 simulator, where synthetic touches do not drive native swiper/scroll-view/picker-view and Element.input() injects values without key events, so official-simulator confirmation remains a platform boundary."
           ]
         }
       ]

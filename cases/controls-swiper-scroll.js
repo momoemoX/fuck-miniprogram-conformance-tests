@@ -7,11 +7,12 @@ const { driverEnabled } = require("./driver");
 //
 // Documented (official WeChat component docs; fixtures/spec-matrix.json RENDER-01):
 //   - swiper fires change when the displayed item changes and animationfinish when the
-//     transition completes; detail carries current and source ("" for programmatic updates).
+//     transition completes; detail carries current, source ("" for programmatic updates)
+//     and currentItemId (the item-id of the now-current swiper-item).
 async function controlsSwiperScroll(page, check) {
   if (!driverEnabled()) return;
 
-  await check("swiper.current-controlled", [{ kind: "change", current: 2, source: "" }, { kind: "animationfinish", current: 2, source: "" }], async () => {
+  await check("swiper.current-controlled", [{ kind: "change", current: 2, source: "", currentItemId: "c" }, { kind: "animationfinish", current: 2, source: "", currentItemId: "c" }], async () => {
     page.swiperTrace = [];
     try {
       await update(page, { driverSwiperCurrent: 0, driverSwiperCircular: false, driverSwiperAutoplay: false });

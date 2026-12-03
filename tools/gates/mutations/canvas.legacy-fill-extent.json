@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<canvas canvas-id=\"swatch\" style=\"width:8px;height:8px\"/>",
+  "replace": "<canvas canvas-id=\"swatch\" style=\"width:4px;height:4px\"/>",
+  "why": "Shrinks the square swatch to 4x4 so the far-corner (7,7) sample falls outside the canvas and the full-extent fill assertion fails; the square shape keeps image.info-from-canvas and the (2,2) pixel-roundtrip green"
+}

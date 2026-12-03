@@ -153,6 +153,10 @@
     {
       "id": "open-location.missing-longitude",
       "reason": "Supplies inline invalid arguments directly to the host API and observes fail/complete and synchronous throws. No mutable fixture or app configuration supplies the arguments or implements the native parameter validator; changing cases/ or tools/ is forbidden by the mutation gate."
+    },
+    {
+      "id": "picker-view.mount-no-change",
+      "reason": "Asserts the absence of a user-interaction event: picker-view must emit no bindchange while passively mounting with an in-range value. The fixture is passive markup only, and no single-file edit under components/, fixtures/, pages/ can make the official runtime emit change without user scrolling (an indicator-height mismatch was tried at the gate and left the case green). Flipping the assertion would require fabricating events in the observation handler, which the mutation format forbids."
     }
   ],
   "contractCases": [

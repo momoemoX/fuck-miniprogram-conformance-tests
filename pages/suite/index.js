@@ -128,6 +128,9 @@ Page({
     movableMounted: false,
     movableX: 0,
     movableY: 0,
+    pickerViewMounted: false,
+    pickerViewValue: [0],
+    pickerViewItems: ["a", "b", "c"],
     galleryFont: "",
     target: TARGET,
     reuseMounted: false,
@@ -145,6 +148,8 @@ Page({
     multiSlotItems: [],
     scrollTopValue: 0,
     scrollIntoTarget: "",
+    scrollOffsetMounted: false,
+    scrollOffsetTarget: "",
     watchedTop: "1500px",
     ioMounted: false,
     ioTargetLeft: 20,
@@ -515,6 +520,10 @@ Page({
       height: Math.round(event.detail.scrollHeight),
     });
   },
+  onScrollOffsetFixture(event) {
+    if (!this.scrollOffsetEvents) this.scrollOffsetEvents = [];
+    this.scrollOffsetEvents.push(Math.round(event.detail.scrollTop));
+  },
   onNodeScrollUpper() {
     if (this.nodeScrollEdges) this.nodeScrollEdges.push("upper");
   },
@@ -594,6 +603,9 @@ Page({
     const value = event.detail.value;
     if (this.controlGroupTrace) this.controlGroupTrace.push(Array.isArray(value) ? value.slice() : value);
   },
+  onPickerViewChange(event) {
+    if (this.pickerViewTrace) this.pickerViewTrace.push(event.detail.value);
+  },
   onNativeFormSubmit(event) {
     if (this.formTrace) this.formTrace.push({ value: event.detail.value });
   },
@@ -601,10 +613,10 @@ Page({
     if (this.formTrace) this.formTrace.push({ type: "reset" });
   },
   onDriverSwiperChange(event) {
-    if (this.swiperTrace) this.swiperTrace.push({ kind: "change", current: event.detail.current, source: event.detail.source });
+    if (this.swiperTrace) this.swiperTrace.push({ kind: "change", current: event.detail.current, source: event.detail.source, currentItemId: event.detail.currentItemId });
   },
   onDriverSwiperAnimationFinish(event) {
-    if (this.swiperTrace) this.swiperTrace.push({ kind: "animationfinish", current: event.detail.current, source: event.detail.source });
+    if (this.swiperTrace) this.swiperTrace.push({ kind: "animationfinish", current: event.detail.current, source: event.detail.source, currentItemId: event.detail.currentItemId });
   },
   onDriverScroll(event) {
     if (this.driverScrollTrace) this.driverScrollTrace.push({ top: Math.round(event.detail.scrollTop), height: Math.round(event.detail.scrollHeight) });

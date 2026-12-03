@@ -5000,12 +5000,14 @@ module.exports = {
     {
       "kind": "change",
       "current": 2,
-      "source": ""
+      "source": "",
+      "currentItemId": "c"
     },
     {
       "kind": "animationfinish",
       "current": 2,
-      "source": ""
+      "source": "",
+      "currentItemId": "c"
     }
   ],
   "idiom.flat-letter-bindings": [
@@ -5551,5 +5553,17 @@ module.exports = {
       "complete"
     ],
     "failFired": false
-  }
+  },
+  "scroll.into-view-offset-aligned": [
+    300
+  ],
+  "canvas.legacy-fill-extent": [
+    255,
+    0,
+    0,
+    255
+  ],
+  "picker-view.mount-no-change": [
+    0
+  ]
 };

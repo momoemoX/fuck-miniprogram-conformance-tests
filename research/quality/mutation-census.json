@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-02T10:56:20.153Z",
+  "generatedAt": "2026-12-03T05:21:38.170Z",
   "windowHours": 0,
   "method": "Mutation verdicts collected from .scratch/verify-*.json. caught = the case FAILed with its own mutation applied while the sentinel passed; weak = it still passed, so the injection missed the assertion; weak-known = the same, for a case registered in research/quality/weak-cases.json as a negative assertion that no fixture change can flip; inconclusive = the batch could not apply it, the run was interrupted, or the sentinel failed; gate-pass = an isolated full gate (stability + order + mutation) passed for that case.",
-  "scanned": 101,
+  "scanned": 103,
   "summary": {
-    "caught": 691,
+    "caught": 690,
     "weak-known": 3,
-    "gate-pass": 15
+    "gate-pass": 18
   },
   "cases": [
     {
@@ -3857,9 +3857,9 @@
     },
     {
       "id": "swiper.current-controlled",
-      "verdict": "caught",
-      "run": "2026-11-20T22:55:21.135Z",
-      "report": "verify-2026-11-20T22-53-52-582Z.json"
+      "verdict": "gate-pass",
+      "run": "2026-12-03T05:04:09.034Z",
+      "report": "verify-2026-12-03T05-01-22-043Z.json"
     },
     {
       "id": "idiom.flat-letter-bindings",
@@ -4262,6 +4262,18 @@
       "verdict": "gate-pass",
       "run": "2026-12-02T10:54:53.069Z",
       "report": "verify-2026-12-02T10-53-27-565Z.json"
+    },
+    {
+      "id": "scroll.into-view-offset-aligned",
+      "verdict": "gate-pass",
+      "run": "2026-12-03T05:04:09.034Z",
+      "report": "verify-2026-12-03T05-01-22-043Z.json"
+    },
+    {
+      "id": "canvas.legacy-fill-extent",
+      "verdict": "gate-pass",
+      "run": "2026-12-03T05:04:09.034Z",
+      "report": "verify-2026-12-03T05-01-22-043Z.json"
     }
   ]
 }

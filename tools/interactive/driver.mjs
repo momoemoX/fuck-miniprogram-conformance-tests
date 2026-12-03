@@ -26,6 +26,10 @@ const fixtureIds = new Set([
   "fixed-probe",
   "inner-scroll",
   "inner-marker",
+  "touch-canvas",
+  "key-input",
+  "line-textarea",
+  "fixture-picker-view",
 ]);
 export const actions = new Set([
   "click",
@@ -49,6 +53,7 @@ export const actions = new Set([
   "text-exclusive",
   "location-result",
   "fill",
+  "type",
   "modal-result",
   "action-result",
   "probe-underlay",
@@ -596,6 +601,14 @@ export async function runScenario(
         case "fill":
           await locator(step.target).fill(step.value, { timeout });
           break;
+        case "type": {
+          const target = locator(step.target);
+          await target.scrollIntoViewIfNeeded({ timeout });
+          await target.click({ timeout });
+          gestureEventStart = (await state()).events.length;
+          await page.keyboard.type(step.text);
+          break;
+        }
         case "modal-result": {
           const modal = await result("showModal");
           assertSubset(modal, { confirm: step.confirm, cancel: !step.confirm });
@@ -948,7 +961,9 @@ export async function runScenario(
                     (!step.minScroll || e.res.scrollTop >= step.minScroll) &&
                     (!step.detail ||
                       Object.entries(step.detail).every(
-                        ([key, value]) => e.res[key] === value,
+                        ([key, value]) =>
+                          e.res[key] === value ||
+                          JSON.stringify(e.res[key]) === JSON.stringify(value),
                       )),
                 ),
             "Missing real-input event " + step.event,

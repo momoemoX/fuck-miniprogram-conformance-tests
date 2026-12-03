@@ -23,19 +23,26 @@
 - 新增 spec-derived 用例 `font.load-face-success`（条款 `API-07`，partial）：期望值仅取自官方 `wx.loadFontFace` 文档与官方 3.7.12 模拟器黑盒基线（success→complete、`status:"loaded"` / `errMsg:"loadFontFace:ok"`、fail 不触发），用自包含 Data URL 字体（`fixtures/font-face.js`，MIT Ionicons）在 core profile 运行，不依赖网络 fixture；变异破坏 base64 TTF 魔数经门禁验证 caught（用例 FAIL、sentinel 绿）。failure 路径与 global/desc.scopes 变体如实留 gap。观测 746→747、条款 111→112、变异 708→709。
 - 留存 Web 宿主交互候选报告（`research/quality/interactive-web-host-candidate.json`，38/38 PASS），更新 `RENDER-07`/`NET-11`/`NET-12`/`NET-13` 缺口文本与 `COVERAGE.md`；条款状态不变（纯交互条款的覆盖由 usage-coverage 交互维度计入，Layer 1 严格 Web 契约与 Layer 2 视觉候选报告仍待补）。
 
+### 4. 展示对比盲区补测：Tier A 官方基线 + Tier B 交互候选（2026-12-03）
+
+- 起因：与官方 wxa-runner 逐页 1:1 展示对比发现 8 个本套件未覆盖的行为盲区。按 `AGENTS.md` 工作流补测。
+- **Tier A（官方 3.7.12 模拟器可自动验证，4 条）**：`scroll.into-view-offset-aligned`（RENDER-03，中段目标不被 clamp 掩蔽）、`canvas.legacy-fill-extent`（RENDER-05，远角像素抓 dpr 缩放丢失）、`picker-view.mount-no-change`（RENDER-01.picker-view，挂载静默）、并扩充 `swiper.current-controlled` 断言 `currentItemId`。四条经官方 DevTools 3.7.12 实测 4/4 PASS 后记录观测（747→750）、重生成 `reference.js`；稳定性/乱序门禁全绿，3 份变异 caught，`picker-view.mount-no-change` 为负向断言、结构上不可变异，登记入 `unmutable.json`（38→39）。
+- **Tier B（手势/真实键盘，官方模拟器不可驱动，5 条交互候选）**：`interactive.movable.inertia`、`interactive.canvas.touch-xy`、`interactive.input.keyboard-keycode`、`interactive.picker-view.wheel`、`interactive.textarea.linechange`，挂到 `RENDER-07.interactiveCases`（7→12）。新增 fixture kind 与 `type` 真实按键动作；对 Web 宿主全量 43/43 PASS，留存新候选报告（suiteDigest `b64bfe19…`）。官方模拟器合成触摸/`Element.input()` 无法驱动这些路径，仍为平台边界，`baselineConfirmed` 保持 false。
+- 修复一处 fixture 接线错误：interactive 页缺 `pickerViewChange` 处理器导致 bindchange 静默无回调。
+
 ---
 
 ## 二、当前真实数字
 
 | 维度 | 数值 | 复现方式 |
 |---|---|---|
-| 观测用例（Layer 1） | **747**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
-| 交互式 E2E 场景（Layer 3） | **38**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
+| 观测用例（Layer 1） | **750**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
+| 交互式 E2E 场景（Layer 3） | **43**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
 | 在范围条款 | 112（**105 covered / 5 partial / 2 missing**，另 4 条 out-of-scope） | `npm run check:matrix` |
-| 映射 | 747/747 基线用例 + 38/38 交互场景，0 orphan | 同上 |
-| 变异语料 | **709 份 + 38 条登记 = 0 未归类** | `npm run check:mutations` |
-| 变异判定记录（全量 isolated） | **709/709**（691 caught + 15 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
-| 文档出处 | 169/169 HTTP 200（最近一次核验 2026-12-02） | `node tools/gates/check-sources.cjs` |
+| 映射 | 750/750 基线用例 + 43/43 交互场景，0 orphan | 同上 |
+| 变异语料 | **711 份 + 39 条登记 = 0 未归类** | `npm run check:mutations` |
+| 变异判定记录（全量 isolated） | **711/711**（690 caught + 18 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
+| 文档出处 | 169/169 HTTP 200（最近一次核验 2026-12-03） | `node tools/gates/check-sources.cjs` |
 | 视觉基准（Layer 2） | 61 张静态参考图 + 2 项动画关键帧基准 | `npm run check:visual` |
 | 三层使用加权覆盖率（无候选报告） | 语义 **91.8%**、视觉 **0%**、交互 **0%**、整体 **73%**（API 62.5%、组件 69.5%、框架 79.3%） | `node tools/usage-coverage.cjs` |
 | 离线校验 + 驱动自测 | 全绿 | `npm run check && npm run test:interactive-driver` |

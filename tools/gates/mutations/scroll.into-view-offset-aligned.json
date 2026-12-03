@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "scroll-into-view=\"{{scrollOffsetTarget}}\"",
+  "replace": "scroll-into-view=\"{{''}}\"",
+  "why": "Pins the offset scroll-view's scroll-into-view binding so the mid-content target is never aligned; the documented 300px scrollTop no longer occurs"
+}

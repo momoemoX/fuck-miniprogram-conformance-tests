@@ -33,5 +33,24 @@ async function scrollContract(page, check) {
       await reset();
     }
   });
+
+  // The shared scroll-fixture puts its target at the content bottom, so the scroll
+  // clamps to maxScroll and masks any wrong target offset. This fixture parks the
+  // target mid-content behind a 300px header with 400px of trailing content, so the
+  // aligned scrollTop (300) is below maxScroll (620) and is NOT clamped: a scroll-view
+  // that measures the target against the wrong offsetParent (e.g. offsetTop including
+  // the page offset instead of the scroll content origin) lands on a different value.
+  await check("scroll.into-view-offset-aligned", [300], async () => {
+    try {
+      await update(page, { scrollOffsetMounted: true, scrollOffsetTarget: "" });
+      page.scrollOffsetEvents = [];
+      await update(page, { scrollOffsetTarget: "scroll-offset-target" });
+      const events = await settled(() => page.scrollOffsetEvents || [], { timeout: 3000 });
+      return [events.length ? events[events.length - 1] : null];
+    } finally {
+      await update(page, { scrollOffsetTarget: "", scrollOffsetMounted: false });
+      delete page.scrollOffsetEvents;
+    }
+  });
 }
 module.exports = { scrollContract };

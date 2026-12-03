@@ -1,4 +1,4 @@
-const { update, query, waitUntil } = require("./support");
+const { update, query, waitUntil, delay } = require("./support");
 
 async function controls(page, check) {
   // Each native node receives a bound public property. Read it after two distinct updates.
@@ -87,6 +87,20 @@ async function controls(page, check) {
       return settledAt || (await measure());
     } finally {
       await update(page, { movableMounted: false, movableX: 0, movableY: 0 });
+    }
+  });
+  // Documented (picker-view bindchange): change fires when the selected value changes,
+  // not when the component mounts. A picker-view that emits a spurious change while
+  // settling its initial scroll position breaks this; assert the mount window is quiet.
+  await check("picker-view.mount-no-change", [0], async () => {
+    page.pickerViewTrace = [];
+    try {
+      await update(page, { pickerViewMounted: true, pickerViewValue: [0] });
+      await delay(500);
+      return [page.pickerViewTrace.length];
+    } finally {
+      await update(page, { pickerViewMounted: false, pickerViewValue: [0] });
+      delete page.pickerViewTrace;
     }
   });
 }
