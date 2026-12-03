@@ -265,6 +265,44 @@ async function apiLongtail(page, config, check) {
     },
   );
 
+  // ---- wx.loadFontFace failure path (corrupt Data URL) -----------------------
+  // Official 3.7.12 baseline: an invalid TTF magic resolves fail then complete,
+  // both carrying status "error"; success never fires. A separate family keeps
+  // the success-path registration from masking the failure. No teardown needed.
+  await check(
+    "font.load-face-failure",
+    { status: "error", errMsg: "loadFontFace:fail loadFontFace:fail A network error occurred.", order: ["fail", "complete"], successFired: false },
+    async () => {
+      const record = { complete: null, successFired: false, order: [] };
+      await new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error("loadFontFace did not settle within 8s")), 8000);
+        wx.loadFontFace({
+          family: fontFace.family + "Fail",
+          source: fontFace.corruptSource,
+          success() {
+            record.successFired = true;
+            record.order.push("success");
+          },
+          fail() {
+            record.order.push("fail");
+          },
+          complete(res) {
+            record.complete = res;
+            record.order.push("complete");
+            clearTimeout(timer);
+            resolve();
+          },
+        });
+      });
+      return {
+        status: record.complete && record.complete.status,
+        errMsg: record.complete && record.complete.errMsg,
+        order: record.order,
+        successFired: record.successFired,
+      };
+    },
+  );
+
   // ---- onAfterPageUnload / offAfterPageUnload --------------------------------
   await isolatedNavigation(
     check,

@@ -1,4 +1,4 @@
-# 进度与待办（2026-12-02）
+# 进度与待办（2026-12-03）
 
 本文件记录当前真实数字、近期完成项、以及**尚未完成的事情**。数字均为仓库实测结果，可用文末命令复现。
 
@@ -30,18 +30,22 @@
 - **Tier B（手势/真实键盘，官方模拟器不可驱动，5 条交互候选）**：`interactive.movable.inertia`、`interactive.canvas.touch-xy`、`interactive.input.keyboard-keycode`、`interactive.picker-view.wheel`、`interactive.textarea.linechange`，挂到 `RENDER-07.interactiveCases`（7→12）。新增 fixture kind 与 `type` 真实按键动作；对 Web 宿主全量 43/43 PASS，留存新候选报告（suiteDigest `b64bfe19…`）。官方模拟器合成触摸/`Element.input()` 无法驱动这些路径，仍为平台边界，`baselineConfirmed` 保持 false。
 - 修复一处 fixture 接线错误：interactive 页缺 `pickerViewChange` 处理器导致 bindchange 静默无回调。
 
+### 5. loadFontFace 失败路径用例（2026-12-03）
+
+- 新增 `font.load-face-failure`（条款 `API-07`，仍 partial）：损坏 TTF 魔数的自包含 Data URL（`fixtures/font-face.js` 的 `corruptSource`，独立 family）在 core profile 走 fail→complete、`status:"error"`、success 不触发；errMsg 为官方实测双前缀 quirk `loadFontFace:fail loadFontFace:fail A network error occurred.`。3 轮稳定＋乱序门禁全绿；isolated 变异（恢复魔数使失败路径变成功）caught。观测 750→751、变异 711→712；network-URL 与 global/desc.scopes 变体仍留 gap。
+
 ---
 
 ## 二、当前真实数字
 
 | 维度 | 数值 | 复现方式 |
 |---|---|---|
-| 观测用例（Layer 1） | **750**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
+| 观测用例（Layer 1） | **751**（另含 3 条可选 `web.*` 严格契约） | `fixtures/reference.js` |
 | 交互式 E2E 场景（Layer 3） | **43**（全部映射至 `SPEC_MATRIX.md`） | `node tools/interactive/run.mjs --validate` |
 | 在范围条款 | 112（**105 covered / 5 partial / 2 missing**，另 4 条 out-of-scope） | `npm run check:matrix` |
-| 映射 | 750/750 基线用例 + 43/43 交互场景，0 orphan | 同上 |
-| 变异语料 | **711 份 + 39 条登记 = 0 未归类** | `npm run check:mutations` |
-| 变异判定记录（全量 isolated） | **711/711**（690 caught + 18 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
+| 映射 | 751/751 基线用例 + 43/43 交互场景，0 orphan | 同上 |
+| 变异语料 | **712 份 + 39 条登记 = 0 未归类** | `npm run check:mutations` |
+| 变异判定记录（全量 isolated） | **712/712**（691 caught + 18 gate-pass + 3 weak-known，0 weak / 0 inconclusive / 0 no-verdict） | `npm run census` |
 | 文档出处 | 169/169 HTTP 200（最近一次核验 2026-12-03） | `node tools/gates/check-sources.cjs` |
 | 视觉基准（Layer 2） | 61 张静态参考图 + 2 项动画关键帧基准 | `npm run check:visual` |
 | 三层使用加权覆盖率（无候选报告） | 语义 **91.8%**、视觉 **0%**、交互 **0%**、整体 **73%**（API 62.5%、组件 69.5%、框架 79.3%） | `node tools/usage-coverage.cjs` |

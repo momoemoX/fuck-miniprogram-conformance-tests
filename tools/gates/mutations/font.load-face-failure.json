@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/font-face.js",
+  "find": "Zm9vYmFy",
+  "replace": "AAEAAA",
+  "why": "Restoring the valid base64 TTF magic (00010000) in corruptSource makes the failure-path source loadable, so wx.loadFontFace resolves success+complete with status \"loaded\" instead of fail+complete with status \"error\", flipping font.load-face-failure to FAIL while the sentinel stays green."
+}

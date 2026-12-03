@@ -2331,19 +2331,19 @@
         },
         {
           "id": "API-07",
-          "title": "Font face loading (wx.loadFontFace success path)",
+          "title": "Font face loading (wx.loadFontFace success and failure paths)",
           "priority": "P2",
           "automatable": true,
           "status": "partial",
-          "contract": "wx.loadFontFace with a valid font source resolves the success callback then complete, both carrying status \"loaded\" and errMsg \"loadFontFace:ok\", and the fail callback never fires. Verified with a self-contained Data URL source (supported since 3.7.9) in the core profile against the official 3.7.12 simulator. The failure path (invalid/corrupt source resolving fail+complete with status \"error\") and the global (2.10.0) / desc.scopes (3.7.9) option variants are observed in the baseline but not yet covered by committed cases.",
+          "contract": "wx.loadFontFace with a valid font source resolves the success callback then complete, both carrying status \"loaded\" and errMsg \"loadFontFace:ok\", and the fail callback never fires; an invalid/corrupt source resolves fail then complete, both carrying status \"error\" and errMsg \"loadFontFace:fail loadFontFace:fail A network error occurred.\" (official doubled-prefix quirk), and success never fires. Verified with self-contained Data URL sources (supported since 3.7.9) in the core profile against the official 3.7.12 simulator. The network-URL source variant and the global (2.10.0) / desc.scopes (3.7.9) option variants are documented but not yet covered by committed cases.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadFontFace.html"
           ],
           "cases": [
-            "font.load-face-success"
+            "font.load-face-success",
+            "font.load-face-failure"
           ],
           "gaps": [
-            "Failure path: an invalid or corrupt font source resolves fail+complete with status \"error\" (official 3.7.12 baseline observed); no committed case yet.",
             "The network-URL source variant and the global (2.10.0) / desc.scopes (3.7.9) options are documented but not covered by committed cases."
           ]
         }

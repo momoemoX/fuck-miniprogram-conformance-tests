@@ -5565,5 +5565,14 @@ module.exports = {
   ],
   "picker-view.mount-no-change": [
     0
-  ]
+  ],
+  "font.load-face-failure": {
+    "status": "error",
+    "errMsg": "loadFontFace:fail loadFontFace:fail A network error occurred.",
+    "order": [
+      "fail",
+      "complete"
+    ],
+    "successFired": false
+  }
 };

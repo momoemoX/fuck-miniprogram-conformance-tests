@@ -4522,6 +4522,12 @@
       "status": "PASS",
       "expected": "[0]",
       "actual": "[0]"
+    },
+    {
+      "id": "font.load-face-failure",
+      "status": "PASS",
+      "expected": "{\"status\":\"error\",\"errMsg\":\"loadFontFace:fail loadFontFace:fail A network error occurred.\",\"order\":[\"fail\",\"complete\"],\"successFired\":false}",
+      "actual": "{\"status\":\"error\",\"errMsg\":\"loadFontFace:fail loadFontFace:fail A network error occurred.\",\"order\":[\"fail\",\"complete\"],\"successFired\":false}"
     }
   ]
 }
