@@ -2693,7 +2693,7 @@
             "web.save-image.missing-file"
           ],
           "gaps": [
-            "All ten interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 10/10, engine f3a6d0b + uncommitted working tree; suiteDigest in the report); a static wx API mention is not evidence of a rendered or clickable UI.",
+            "All ten interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 10/10, suiteDigest in the report); a static wx API mention is not evidence of a rendered or clickable UI.",
             "The 3.7.12 probe resolves previewMedia current=3 with one source successfully. Numeric previewImage.current is a requested Web compatibility extension (official current is a URL string). Neither is claimed as a confirmed 3.7.12 failure contract.",
             "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed."
           ]
@@ -2724,7 +2724,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, engine f3a6d0b + uncommitted working tree; suiteDigest in the report), using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
+            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, suiteDigest in the report), using deterministic visible place labels; map tile fidelity and physical geolocation permissions remain outside this UI contract."
           ]
         },
         {
@@ -2762,7 +2762,7 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All sixteen interactive/cases/c.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group C 16/16, engine f3a6d0b + uncommitted working tree; suiteDigest in the report). Layer 1 callback shape checks do not close these interaction gaps, and the native dialogs/pickers sit outside the official simulator WebView, so official-simulator confirmation remains manual."
+            "All sixteen interactive/cases/c.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group C 16/16, suiteDigest in the report). Layer 1 callback shape checks do not close these interaction gaps, and the native dialogs/pickers sit outside the official simulator WebView, so official-simulator confirmation remains manual."
           ]
         }
       ]
