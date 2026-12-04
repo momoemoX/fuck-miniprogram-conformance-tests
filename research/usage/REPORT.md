@@ -256,11 +256,11 @@ Interactive features require Layer 3 and their mapped Layer 1 parameter contract
 | --- | ---: | ---: | ---: | ---: |
 | api | 62.5% | 66/159 | 16 | 11 |
 | components | 69.5% | 3/32 | 5 | 1 |
-| framework | 79.3% | 74/2005 | 4 | 12 |
+| framework | 79.3% | 75/2005 | 4 | 12 |
 
 | Dimension | Covered / required usage weight | Coverage | Evidence |
 | --- | ---: | ---: | --- |
-| semantic | 99171/108010 | 91.8% | suite-baseline |
+| semantic | 99181/108010 | 91.8% | suite-baseline |
 | visual | 0/17593 | 0% | missing-report |
 | interactive | 0/5071 | 0% | missing-or-stale-report |
 
