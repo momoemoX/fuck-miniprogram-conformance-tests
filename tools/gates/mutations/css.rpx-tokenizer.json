@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/rpx-tokenizer.wxss",
+  "find": "background-image: url('/fixtures/b-20rpx.png');",
+  "replace": "background-image: url('/fixtures/b-20.png');",
+  "why": "Removing the rpx-looking filename from the WXSS url() payload makes the css.rpx-tokenizer wxss branch report false while the width still converts, so the case fails and the sentinel stays green."
+}

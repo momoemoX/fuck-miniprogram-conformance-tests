@@ -25,9 +25,13 @@ if (!candidate) {
 const diffDir = option("out", null);
 const jsonOut = option("json", null);
 const references = path.resolve(__dirname, "../../fixtures/visual");
-const { references: manifest } = JSON.parse(fs.readFileSync(path.join(references, "manifest.json"), "utf8"));
+const manifestFile = JSON.parse(fs.readFileSync(path.join(references, "manifest.json"), "utf8"));
+const { references: manifest } = manifestFile;
+const manifestInfo = { stageWidth: manifestFile.stageWidth, scale: Number(manifestFile.scale) || 1 };
 if (diffDir) fs.mkdirSync(diffDir, { recursive: true });
 
+const drift = lib.loadDrift();
+const tolerance = lib.loadTolerance();
 const results = [];
 for (const [key, entry] of Object.entries(manifest)) {
   const shot = path.join(candidate, key + ".png");
@@ -37,9 +41,9 @@ for (const [key, entry] of Object.entries(manifest)) {
     continue;
   }
   try {
-    const reference = lib.readPlain(path.join(references, key + ".png"));
+    const reference = lib.readReference(path.join(references, key + ".png"), manifestInfo);
     const actual = lib.normalize(shot, entry.height);
-    const { passed, ratio, blocks, missing, problems, diff } = lib.evaluate(reference, actual, entry);
+    const { passed, ratio, blocks, missing, problems, diff } = lib.evaluate(reference, actual, entry, drift.get(key), tolerance.get(key));
     results.push({
       ...result,
       status: passed ? "PASS" : "FAIL",

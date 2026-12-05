@@ -1,0 +1,6 @@
+{
+  "file": "components/option-keys-probe/index.js",
+  "find": ".select(\"#option-keys-box\")",
+  "replace": ".select(\"#option-keys-absent\")",
+  "why": "ready 时的节点查询拿不到元素，「ready 时已布局」断言失效。"
+}

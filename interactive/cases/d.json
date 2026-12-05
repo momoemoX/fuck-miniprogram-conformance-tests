@@ -486,7 +486,9 @@
       "components": [
         "input"
       ],
-      "framework": []
+      "framework": [
+        "bindconfirm"
+      ]
     },
     "fixture": {
       "kind": "input"

@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "option-keys-probe": "/components/option-keys-probe/index"
+  }
+}

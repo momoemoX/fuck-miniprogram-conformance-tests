@@ -6,3 +6,6 @@ project.private.config.json
 research/contracts/
 fixtures/corpus/*/*.png
 fixtures/corpus/*/trace.json
+
+# Local-only internal notes (not distributed)
+.workbuddy/

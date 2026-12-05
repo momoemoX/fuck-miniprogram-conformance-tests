@@ -2,11 +2,13 @@
 
 The suite separates semantic JS checks, static visual references, and [host-driven interactive E2E](interactive/README.md). Web media, file, map, feedback, picker and scrolling UI stays in the usage-coverage denominator; only `excluded-platform` capabilities are removed. Use the three candidate reports with `tools/usage-coverage.cjs` to measure all required layers.
 
+The claim definition, layer pass criteria, host bridge contract, runner protocol, profile set and out-of-scope ledger are specified in [STANDARD.md](STANDARD.md). Current measured state (2026-12-05): Layer 1 **798/798**, visual **60/60**, interactive **48/48**, and usage-weighted overall **95.6%** (API 96.8%, components 100%, framework 89.9%).
+
 A black-box test suite for independent implementations of the Mini Program base library. The target is base library **3.7.12**, as run by the official WeChat developer-tool simulator. A case supplies an input, observes what an application can see, and compares it with a fixed expected value.
 
 ## Run
 
-The suite holds **747 observed cases** across **112 in-scope clauses** (one clause per built-in component for its defaults, bound values and host box), plus **38 host-driven interactive scenarios** (three-dimensional usage coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
+The suite holds **798 observed cases** across **115 in-scope clauses** (one clause per built-in component for its defaults, bound values and host box), plus **48 host-driven interactive scenarios** (three-dimensional usage coverage against the 55-repo real-world usage corpus in [research/usage/](research/usage/), tracked by [tools/usage-coverage.cjs](tools/usage-coverage.cjs)), backed by acceptance & mutation gates in [tools/gates/](tools/gates/) (`verify.cjs`, `record.cjs`, `check-sources.cjs`), and real-app trajectory scripts in [fixtures/corpus/](fixtures/corpus/) with local recorder/comparator tooling in [tools/corpus/](tools/corpus/). See [COVERAGE.md](COVERAGE.md) for details.
 
 1. Open the repository root as a Mini Program project. Select base library **3.7.12** and launch `pages/suite/index` with a fresh page stack.
 2. Tap **Run suite**. The navigation cases open another page and return automatically.
@@ -39,7 +41,7 @@ The component cases are generated from the attribute catalog that the developer 
 
 ## Visual references
 
-The in-app cases measure component boxes and computed styles, but they can't see what a component draws inside its box. `fixtures/visual/` holds 61 reference screenshots of component renderings from the 3.7.12 simulator. Examples are a switch's track, a checked checkbox, image modes, audio controls, rich-text spacing and button types. Capture `pages/gallery/index?cell=<cell>` for each reference in your implementation, then compare:
+The in-app cases measure component boxes and computed styles, but they can't see what a component draws inside its box. `fixtures/visual/` holds 60 reference screenshots of component renderings from the official base library host; see [fixtures/visual/NOTICE.md](fixtures/visual/NOTICE.md) for provenance. Examples are a switch's track, a checked checkbox, image modes, audio controls, rich-text spacing and button types. Capture `pages/gallery/index?cell=<cell>` for each reference in your implementation, then compare:
 
 ```sh
 npm ci --prefix tools/visual
@@ -87,6 +89,7 @@ Set `fixtureUrl` and `socketUrl` in `suite-config.js` to addresses reachable fro
 
 ## Coverage, Spec Matrix and contributions
 
+- [`STANDARD.md`](STANDARD.md) — Claim definition, three-layer pass criteria, host bridge contract, runner protocol, profiles and out-of-scope ledger.
 - [`SPEC_MATRIX.md`](SPEC_MATRIX.md) & [`fixtures/spec-matrix.json`](fixtures/spec-matrix.json) — Authoritative clause-level spec coverage matrix, stopping criterion, and `MISSING` / `PARTIAL` backlog (validated in CI via `npm run check:matrix`).
 - [`AGENTS.md`](AGENTS.md) — Entry guide and workflow rules for AI coding agents working on this repository.
 - [`COVERAGE.md`](COVERAGE.md) — Historical notes, baseline changes when retargeting to 3.7.12, earlier cross-checks and profile details.

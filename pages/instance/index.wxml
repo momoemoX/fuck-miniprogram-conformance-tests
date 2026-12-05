@@ -1,0 +1,1 @@
+<view id="instance-value" class="instance-value">{{nested.value}}</view>

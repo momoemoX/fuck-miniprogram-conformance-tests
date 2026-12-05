@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/style-matrix.wxml",
+  "find": "<button id=\"m-button-plain\" plain=\"{{true}}\">M</button>",
+  "replace": "<button id=\"m-button-plain\">M</button>",
+  "why": "Dropping the plain attribute removes its 1px #353535 border, so the recorded render.style-matrix button-plain row no longer matches while the sentinel stays green."
+}

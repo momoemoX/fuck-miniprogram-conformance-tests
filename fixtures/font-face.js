@@ -13,4 +13,5 @@ module.exports = {
   dataUrl,
   source: 'url("' + dataUrl + '")',
   corruptSource: 'url("' + corruptDataUrl + '")',
+  networkPath: "/font.ttf",
 };

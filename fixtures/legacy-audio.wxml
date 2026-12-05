@@ -1,0 +1,12 @@
+<!-- Legacy <audio> fixture for cases/legacy-audio.js.
+
+     Included once by pages/suite/index.wxml; the audio element mounts through the page
+     data flag legacyAudioMounted so runSelected and arbitrary case order never leak
+     state. createAudioContext("legacy-audio", page) needs the element mounted; pause()
+     and setSrc() on it must not throw. The src only supplies an attribute - nothing is
+     played. Note: /interactive/assets/one.mp3 is not currently in the repository; add a
+     tiny audio asset there or point src at an existing asset when the recording needs
+     the element to finish loading. -->
+<view wx:if="{{legacyAudioMounted}}" id="legacy-audio-fixture">
+  <audio id="legacy-audio" src="/interactive/assets/one.mp3"/>
+</view>

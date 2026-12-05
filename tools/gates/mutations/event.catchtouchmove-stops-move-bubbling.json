@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "catchtouchmove=\"__sweepMoveInner\"",
+  "replace": "bindtouchmove=\"__sweepMoveInner\"",
+  "why": "catch 变 bind 后 touchmove 会冒泡到父节点。"
+}

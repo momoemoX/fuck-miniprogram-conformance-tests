@@ -79,6 +79,11 @@ http
     }
     if (url.pathname === "/plain")
       return response.writeHead(200, { "Content-Type": "text/plain" }).end("raw text");
+    if (url.pathname === "/font.ttf") {
+      const font = fs.readFileSync(path.join(__dirname, "..", "fixtures", "fonts", "ionicons.ttf"));
+      response.writeHead(200, { "Content-Type": "font/ttf", "Content-Length": String(font.length) });
+      return response.end(font);
+    }
     if (url.pathname === "/headers") {
       // Reflects every received request header (Node lowercases names) so the header
       // merge/case-insensitivity cases can assert what actually reached the wire.

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "bindtouchcancel=\"__sweepCancelOuter\"",
+  "replace": "bindtap=\"__sweepCancelOuter\"",
+  "why": "把组件自定义事件名换成 tap 后，冒泡轮次里外层不再收到 touchcancel 记录。"
+}

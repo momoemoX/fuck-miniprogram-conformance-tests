@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view id=\"callback-geometry\" style=\"width:{{callbackWidth}}px;height:2px\"/>",
+  "replace": "<view id=\"callback-geometry\" style=\"width:10px;height:2px\"/>",
+  "why": "Pinning the callback geometry to 10px means the width measured inside the setData callback after setting callbackWidth=120 is still 10, so setdata.callback-sees-rendered-geometry fails while the sentinel stays green."
+}

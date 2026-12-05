@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "capture-bind:tap=\"__aliasCaptureOuter\"",
+  "replace": "bind:tap=\"__aliasCaptureOuter\"",
+  "why": "捕获阶段绑定退化为冒泡阶段，阶段顺序断言失效。"
+}

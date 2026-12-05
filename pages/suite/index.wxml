@@ -126,8 +126,12 @@
     <isolated-style id="isolated" external-class="{{extClass}}"/>
     <sharing-style id="sharing"/>
     <include src="../../fixtures/controls.wxml"/>
+    <include src="../../fixtures/style-matrix.wxml"/>
+    <include src="../../fixtures/legacy-audio.wxml"/>
+    <include src="../../fixtures/map-context.wxml"/>
   <test-probe id="first" />
   <test-probe id="second" />
+  <timing-probe id="timing-probe" />
 
   <view bind:notice="outer">
     <view bind:notice="middle">
@@ -149,6 +153,7 @@
   <state-probe wx:if="{{mounted}}" id="state" class="state-instance" />
   <state-probe id="bound" class="state-instance" flavor="{{seasoning}}"><view id="projected" data-value="projected"/></state-probe>
   <view id="measure" style="width:64px;height:16px" data-amount="{{2}}" data-enabled="{{true}}" data-code="02"/>
+  <view id="callback-geometry" style="width:{{callbackWidth}}px;height:2px"/>
   <view class="fruit" wx:for="{{fruit}}" wx:key="*this" data-value="{{index + ':' + item}}"/>
   <view wx:if="{{hot}}" id="temperature" data-value="hot"/>
   <view wx:else id="temperature" data-value="cold"/>
@@ -186,6 +191,15 @@
   <block wx:if="{{ioMounted}}">
     <view id="io-root" style="position:fixed;top:0;left:200px;width:100px;height:100px"/>
     <view id="io-target" style="position:fixed;top:40px;left:{{ioTargetLeft}}px;width:20px;height:20px"/>
+  </block>
+  <block wx:if="{{gestureMounted}}">
+    <view id="fixed-viewport-probe" style="position:fixed;top:{{fixedTop}}px;left:0;width:20px;height:20px"/>
+    <view id="scroll-content-probe" style="position:absolute;top:{{contentTop}}px;left:0;width:20px;height:20px"/>
+    <swiper id="render-swiper" current="{{renderSwiperCurrent}}" style="width:200px;height:80px" bindchange="onRenderSwiperChange" bindanimationfinish="onRenderSwiperFinish">
+      <swiper-item item-id="a"><view>a</view></swiper-item>
+      <swiper-item item-id="b"><view>b</view></swiper-item>
+      <swiper-item item-id="c"><view>c</view></swiper-item>
+    </swiper>
   </block>
   <view id="animated" animation="{{animData}}" style="width:10px;height:10px"/>
   <canvas wx:if="{{canvas2dMounted}}" type="2d" id="canvas-2d" style="width:40px;height:40px"/>
@@ -277,4 +291,8 @@
     <view id="touch-box" data-role="touch" bindtouchstart="evtTouch" bindtouchmove="evtTouch" bindtouchend="evtTouch" bindtap="evtTouch" bindlongpress="evtTouch" style="width:80px;height:30px"/>
   </block>
   <include src="../../fixtures/idioms.wxml"/>
+  <include src="../../fixtures/event-binding-sweep.wxml"/>
+  <include src="../../fixtures/wxml-alias-directives.wxml"/>
+  <include src="../../fixtures/rpx-tokenizer.wxml"/>
+  <include src="../../fixtures/longpress-tap.wxml"/>
 </view>

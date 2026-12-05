@@ -1,0 +1,15 @@
+<!-- Tap/longpress arbitration fixture for cases/longpress-tap.js.
+
+     Included once by pages/suite/index.wxml; both boxes mount through the single page
+     data flag longpressTapMounted so runSelected and arbitrary case order never leak
+     state. The boxes stay in normal flow: the driver (cases/driver.js) performs
+     element.longpress() (touchstart, 350ms, touchend) on their centers.
+
+     Contract (official event-binding docs): a node binding both tap and longpress sees
+     longpress and no trailing tap; a node binding only tap has no longpress handler, so
+     the same press still completes as a tap. The handlers append event.type strings to
+     page.longpressTrace (see NEW-CASE-WIRING.md). -->
+<block wx:if="{{longpressTapMounted}}">
+  <view id="tap-only-box" bindtap="onTapOnlyTap" style="width:80px;height:30px"/>
+  <view id="longpress-bound-box" bindtap="onLongpressBoundTap" bindlongpress="onLongpressBound" style="width:80px;height:30px"/>
+</block>

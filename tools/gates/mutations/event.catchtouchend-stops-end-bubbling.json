@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "catchtouchend=\"__sweepEndInner\"",
+  "replace": "bindtouchend=\"__sweepEndInner\"",
+  "why": "catch 变 bind 后 touchend 会冒泡到父节点。"
+}

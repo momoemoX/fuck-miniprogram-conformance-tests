@@ -47,7 +47,7 @@
   <view id="tap-counter-view" data-count="{{tapCount}}">{{tapCount}}</view>
   <view wx:if="{{movableMounted}}" id="movable-area-probe">
     <movable-area id="movable-area-box" style="width:200px;height:200px">
-      <movable-view id="movable-view-probe" x="{{movableX}}" y="{{movableY}}" direction="all" style="width:20px;height:20px"/>
+      <movable-view id="movable-view-probe" x="{{movableX}}" y="{{movableY}}" direction="all" bindchange="onMovableViewChange" style="width:20px;height:20px"/>
     </movable-area>
   </view>
   <picker-view wx:if="{{pickerViewMounted}}" id="picker-view-probe" value="{{pickerViewValue}}" indicator-style="height:34px" bindchange="onPickerViewChange" style="height:102px;width:200px">

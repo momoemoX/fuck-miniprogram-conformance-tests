@@ -9,7 +9,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0441
+      "fontNoise": 0.003
     },
     "button": {
       "cell": "d-button",
@@ -19,7 +19,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0096
+      "fontNoise": 0.0015
     },
     "state.button.size=mini": {
       "cell": "v-button-size-1",
@@ -29,7 +29,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.054
+      "fontNoise": 0.0404
     },
     "state.button.type=primary": {
       "cell": "v-button-type-0",
@@ -39,7 +39,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0091
+      "fontNoise": 0.0015
     },
     "state.button.type=default": {
       "cell": "v-button-type-1",
@@ -49,7 +49,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0092
+      "fontNoise": 0.0015
     },
     "state.button.type=warn": {
       "cell": "v-button-type-2",
@@ -59,7 +59,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0093
+      "fontNoise": 0.0015
     },
     "state.button.plain=true": {
       "cell": "v-button-plain-0",
@@ -69,7 +69,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0489
+      "fontNoise": 0.0209
     },
     "checkbox-group": {
       "cell": "d-checkbox-group",
@@ -129,7 +129,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0,
+      "fontNoise": 0.1828,
       "glyphBox": 3
     },
     "editor": {
@@ -140,8 +140,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6278,
-      "glyphBox": 4
+      "fontNoise": 0.3875,
+      "glyphBox": 5
     },
     "icon": {
       "cell": "d-icon",
@@ -301,19 +301,18 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0,
-      "glyphBox": 3
+      "fontNoise": 0.4635,
+      "glyphBox": 6
     },
     "state.input.password=true": {
       "cell": "v-input-password-0",
       "height": 38,
-      "glyphs": true,
+      "glyphs": false,
       "tolerance": 0.03,
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0,
-      "glyphBox": 3
+      "fontNoise": 0.4189
     },
     "label": {
       "cell": "d-label",
@@ -323,8 +322,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.5408,
-      "glyphBox": 3
+      "fontNoise": 0.2604,
+      "glyphBox": 4
     },
     "movable-area": {
       "cell": "d-movable-area",
@@ -354,8 +353,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.5408,
-      "glyphBox": 3
+      "fontNoise": 0.2604,
+      "glyphBox": 4
     },
     "picker-view-column": {
       "cell": "d-picker-view-column",
@@ -365,7 +364,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.1634
+      "fontNoise": 0.2316
     },
     "picker-view": {
       "cell": "d-picker-view",
@@ -375,7 +374,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.1634
+      "fontNoise": 0.2316
     },
     "picker": {
       "cell": "d-picker",
@@ -385,8 +384,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.5408,
-      "glyphBox": 3
+      "fontNoise": 0.2604,
+      "glyphBox": 4
     },
     "progress": {
       "cell": "d-progress",
@@ -406,7 +405,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.1046
+      "fontNoise": 0.3082
     },
     "radio-group": {
       "cell": "d-radio-group",
@@ -456,8 +455,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6257,
-      "glyphBox": 8
+      "fontNoise": 0.4503,
+      "glyphBox": 5
     },
     "state.rich-text.space=ensp": {
       "cell": "v-rich-text-space-0",
@@ -467,8 +466,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6317,
-      "glyphBox": 7
+      "fontNoise": 0.4609,
+      "glyphBox": 6
     },
     "state.rich-text.space=emsp": {
       "cell": "v-rich-text-space-1",
@@ -478,21 +477,11 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6592,
-      "glyphBox": 7
+      "fontNoise": 0.4609,
+      "glyphBox": 6
     },
     "scroll-view": {
       "cell": "d-scroll-view",
-      "height": 56,
-      "glyphs": false,
-      "tolerance": 0.03,
-      "blocks": 0,
-      "palette": true,
-      "noise": 0,
-      "fontNoise": 0
-    },
-    "state.scroll-view.scroll-y=true": {
-      "cell": "v-scroll-view-scroll-y-0",
       "height": 56,
       "glyphs": false,
       "tolerance": 0.03,
@@ -519,7 +508,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.1625
+      "fontNoise": 0.5336
     },
     "swiper-item": {
       "cell": "d-swiper-item",
@@ -589,8 +578,8 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.5408,
-      "glyphBox": 3
+      "fontNoise": 0.2604,
+      "glyphBox": 4
     },
     "textarea": {
       "cell": "d-textarea",
@@ -600,7 +589,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6327,
+      "fontNoise": 0.2725,
       "glyphBox": 3
     },
     "state.textarea.auto-height=true": {
@@ -611,7 +600,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.6327,
+      "fontNoise": 0.2725,
       "glyphBox": 3
     },
     "video": {
@@ -622,7 +611,7 @@
       "blocks": 0,
       "palette": true,
       "noise": 0,
-      "fontNoise": 0.0103
+      "fontNoise": 0.0024
     }
   },
   "skipped": {
@@ -742,6 +731,8 @@
     "state.textarea.confirm-hold=true": "same as the default",
     "state.textarea.adjust-keyboard-to=true": "same as the default",
     "view": "draws nothing",
-    "state.view.hover-stop-propagation=true": "draws nothing"
-  }
+    "state.view.hover-stop-propagation=true": "draws nothing",
+    "state.scroll-view.scroll-y=true": "same as the default after masking"
+  },
+  "scale": 2
 }

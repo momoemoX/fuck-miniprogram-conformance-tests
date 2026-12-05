@@ -1,0 +1,3519 @@
+{
+  "generatedAt": "2026-12-04T15:26:05.604Z",
+  "devtoolsBaseline": "3.7.12 simulator",
+  "officialBaseline": "3.7.0 in Chromium (secondary host)",
+  "summary": {
+    "agree": 685,
+    "disagree": 48,
+    "not-run": 28,
+    "byClassification": {
+      "host-behaviour": 24,
+      "host-capability": 15,
+      "version-drift": 9
+    }
+  },
+  "cases": [
+    {
+      "id": "component.instance-data",
+      "status": "agree"
+    },
+    {
+      "id": "event.bubble",
+      "status": "agree"
+    },
+    {
+      "id": "event.catch",
+      "status": "agree"
+    },
+    {
+      "id": "channel.queued-order",
+      "status": "agree"
+    },
+    {
+      "id": "channel.once",
+      "status": "agree"
+    },
+    {
+      "id": "channel.off-listener",
+      "status": "agree"
+    },
+    {
+      "id": "channel.off-all-listeners",
+      "status": "agree"
+    },
+    {
+      "id": "channel.reverse-direction",
+      "status": "agree"
+    },
+    {
+      "id": "error.observer-recovers",
+      "status": "agree"
+    },
+    {
+      "id": "error.event-handler-continues",
+      "status": "agree"
+    },
+    {
+      "id": "error.detached-recovers",
+      "status": "agree"
+    },
+    {
+      "id": "error.api-callback-complete",
+      "status": "agree"
+    },
+    {
+      "id": "error.component-error-lifetime",
+      "status": "agree"
+    },
+    {
+      "id": "error.app-onerror-hook",
+      "status": "agree"
+    },
+    {
+      "id": "error.app-unhandledrejection-hook",
+      "status": "agree"
+    },
+    {
+      "id": "error.console-not-onerror",
+      "status": "agree"
+    },
+    {
+      "id": "error.unhandled-rejection",
+      "status": "agree"
+    },
+    {
+      "id": "app.launch-order",
+      "status": "agree"
+    },
+    {
+      "id": "app.launch-pages-empty",
+      "status": "agree"
+    },
+    {
+      "id": "app.launch-options-shape",
+      "status": "agree"
+    },
+    {
+      "id": "app.enter-options-path",
+      "status": "agree"
+    },
+    {
+      "id": "app.foreground-stable-during-navigation",
+      "status": "agree"
+    },
+    {
+      "id": "app.page-not-found-not-fired",
+      "status": "agree"
+    },
+    {
+      "id": "app.identity-across-pages",
+      "status": "agree"
+    },
+    {
+      "id": "module.cache-identity",
+      "status": "agree"
+    },
+    {
+      "id": "module.explicit-extension",
+      "status": "agree"
+    },
+    {
+      "id": "module.relative-parent",
+      "status": "agree"
+    },
+    {
+      "id": "module.shared-mutation",
+      "status": "agree"
+    },
+    {
+      "id": "module.reverse-shared-mutation",
+      "status": "agree"
+    },
+    {
+      "id": "module.replaced-exports",
+      "status": "agree"
+    },
+    {
+      "id": "module.function-export",
+      "status": "agree"
+    },
+    {
+      "id": "module.function-property",
+      "status": "agree"
+    },
+    {
+      "id": "module.constructor-identity",
+      "status": "agree"
+    },
+    {
+      "id": "module.constructor-instance-state",
+      "status": "agree"
+    },
+    {
+      "id": "module.explicit-directory-index",
+      "status": "agree"
+    },
+    {
+      "id": "module.directory-shorthand-rejected",
+      "status": "agree"
+    },
+    {
+      "id": "module.cycle-partial-exports",
+      "status": "agree"
+    },
+    {
+      "id": "module.cycle-reference",
+      "status": "agree"
+    },
+    {
+      "id": "module.failure-first",
+      "status": "agree"
+    },
+    {
+      "id": "module.failure-repeat",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.initial-order",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.push-order",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.back-order",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.hidden-page-retained",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.multi-back",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.redirect-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.query-encoded-values",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        "citrus%20peel",
+        "%2B",
+        "%252F"
+      ],
+      "official": "[\"citrus peel\",\"+\",\"%2F\"]"
+    },
+    {
+      "id": "lifecycle.same-route-new-instance",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.failed-navigation-preserves-page",
+      "status": "agree"
+    },
+    {
+      "id": "lifecycle.reopen-creates-fresh-page",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.same-template-shared",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.instance-isolated",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.persist-across-renders",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.remount-fresh",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.page-component-isolated",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.state.page-fresh-and-retained",
+      "status": "agree"
+    },
+    {
+      "id": "input.focus-events",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        [
+          "focus",
+          true,
+          true
+        ],
+        [
+          "focus",
+          true,
+          true
+        ]
+      ],
+      "official": "[[\"focus\",true,true]]"
+    },
+    {
+      "id": "input.value-binding-sync",
+      "status": "agree"
+    },
+    {
+      "id": "component.page-lifetimes",
+      "status": "agree"
+    },
+    {
+      "id": "component.instance-fields",
+      "status": "agree"
+    },
+    {
+      "id": "slot.multi-instance-order",
+      "status": "agree"
+    },
+    {
+      "id": "scroll.bindscroll-detail",
+      "status": "agree"
+    },
+    {
+      "id": "scroll.into-view-target",
+      "status": "agree"
+    },
+    {
+      "id": "observer.intersection-toggle",
+      "status": "agree"
+    },
+    {
+      "id": "observer.relative-to-selector",
+      "status": "agree"
+    },
+    {
+      "id": "observer.relative-to-margins",
+      "status": "agree"
+    },
+    {
+      "id": "observer.custom-thresholds",
+      "status": "agree"
+    },
+    {
+      "id": "observer.initial-ratio",
+      "status": "agree"
+    },
+    {
+      "id": "observer.observe-all",
+      "status": "agree"
+    },
+    {
+      "id": "page.scroll-events",
+      "status": "agree"
+    },
+    {
+      "id": "page.reach-bottom",
+      "status": "agree"
+    },
+    {
+      "id": "ui.pull-down-refresh",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        [
+          "refresh"
+        ],
+        "success"
+      ],
+      "official": "[[],\"success\"]"
+    },
+    {
+      "id": "app.instance",
+      "status": "agree"
+    },
+    {
+      "id": "page.initial-route",
+      "status": "agree"
+    },
+    {
+      "id": "page.data-path-update",
+      "status": "agree"
+    },
+    {
+      "id": "page.callback-after-render",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults",
+      "status": "agree"
+    },
+    {
+      "id": "component.lifetime-order",
+      "status": "agree"
+    },
+    {
+      "id": "behavior.inherited-method",
+      "status": "agree"
+    },
+    {
+      "id": "behavior.membership",
+      "status": "agree"
+    },
+    {
+      "id": "observer.multi-field",
+      "status": "agree"
+    },
+    {
+      "id": "observer.deep-path",
+      "status": "agree"
+    },
+    {
+      "id": "component.select-all",
+      "status": "agree"
+    },
+    {
+      "id": "component.scope-boundary",
+      "status": "agree"
+    },
+    {
+      "id": "component.scoped-query",
+      "status": "agree"
+    },
+    {
+      "id": "component.parent-property",
+      "status": "agree"
+    },
+    {
+      "id": "query.no-match",
+      "status": "agree"
+    },
+    {
+      "id": "query.rect",
+      "status": "agree"
+    },
+    {
+      "id": "query.typed-dataset",
+      "status": "agree"
+    },
+    {
+      "id": "query.batch-order",
+      "status": "agree"
+    },
+    {
+      "id": "wxml.list-index",
+      "status": "agree"
+    },
+    {
+      "id": "wxml.list-reorder",
+      "status": "agree"
+    },
+    {
+      "id": "wxml.conditional",
+      "status": "agree"
+    },
+    {
+      "id": "wxml.template-import",
+      "status": "agree"
+    },
+    {
+      "id": "wxml.include-scope",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.module-call",
+      "status": "agree"
+    },
+    {
+      "id": "component.detach",
+      "status": "agree"
+    },
+    {
+      "id": "slot.named-projection",
+      "status": "agree"
+    },
+    {
+      "id": "slot.dynamic-name",
+      "status": "agree"
+    },
+    {
+      "id": "module.shared-exports",
+      "status": "agree"
+    },
+    {
+      "id": "event.default-local",
+      "status": "agree"
+    },
+    {
+      "id": "event.detail-payload",
+      "status": "agree"
+    },
+    {
+      "id": "event.capture-order",
+      "status": "agree"
+    },
+    {
+      "id": "query.native-properties",
+      "status": "agree"
+    },
+    {
+      "id": "query.field-selection",
+      "status": "agree"
+    },
+    {
+      "id": "query.missing-component",
+      "status": "agree"
+    },
+    {
+      "id": "render.hidden-toggle",
+      "status": "agree"
+    },
+    {
+      "id": "observer.media-match",
+      "status": "agree"
+    },
+    {
+      "id": "relation.child-membership",
+      "status": "agree"
+    },
+    {
+      "id": "relation.parent-identity",
+      "status": "agree"
+    },
+    {
+      "id": "relation.linked-callbacks",
+      "status": "agree"
+    },
+    {
+      "id": "relation.unlink",
+      "status": "agree"
+    },
+    {
+      "id": "relation.reinsert",
+      "status": "agree"
+    },
+    {
+      "id": "generic.default",
+      "status": "agree"
+    },
+    {
+      "id": "generic.override",
+      "status": "agree"
+    },
+    {
+      "id": "generic.update",
+      "status": "agree"
+    },
+    {
+      "id": "generic.owner",
+      "status": "agree"
+    },
+    {
+      "id": "style.isolated",
+      "status": "agree"
+    },
+    {
+      "id": "style.apply-shared",
+      "status": "agree"
+    },
+    {
+      "id": "style.external-class",
+      "status": "agree"
+    },
+    {
+      "id": "contract.property-defaults",
+      "status": "agree"
+    },
+    {
+      "id": "contract.array-default-isolation",
+      "status": "agree"
+    },
+    {
+      "id": "contract.object-default-isolation",
+      "status": "agree"
+    },
+    {
+      "id": "contract.property-data-view",
+      "status": "agree"
+    },
+    {
+      "id": "contract.parent-bound-property",
+      "status": "agree"
+    },
+    {
+      "id": "contract.property-observer-values",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-batch",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-same-value",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-unrelated",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-nested-update",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-parent-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-array-index",
+      "status": "agree"
+    },
+    {
+      "id": "contract.observer-array-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "contract.setdata-before-return",
+      "status": "agree"
+    },
+    {
+      "id": "contract.setdata-render-callback",
+      "status": "agree"
+    },
+    {
+      "id": "contract.setdata-empty-callback",
+      "status": "agree"
+    },
+    {
+      "id": "contract.path-preserves-siblings",
+      "status": "agree"
+    },
+    {
+      "id": "contract.array-preserves-other-index",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-data-merge",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-method-priority",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-inherited-method",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-transitive-membership",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-lifetime-order",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-property-observer",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-observer-merge",
+      "status": "agree"
+    },
+    {
+      "id": "contract.behavior-data-isolation",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-default",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-bubbles",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-composed-only",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-crossing",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-direct-host",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-direct-bubble",
+      "status": "agree"
+    },
+    {
+      "id": "event.current-target",
+      "status": "agree"
+    },
+    {
+      "id": "event.boundary-dataset",
+      "status": "agree"
+    },
+    {
+      "id": "pure.logic-field-update",
+      "status": "agree"
+    },
+    {
+      "id": "pure.observer-fires",
+      "status": "agree"
+    },
+    {
+      "id": "pure.render-field-excluded",
+      "status": "agree"
+    },
+    {
+      "id": "pure.mixed-update",
+      "status": "agree"
+    },
+    {
+      "id": "template.branch-initial",
+      "status": "agree"
+    },
+    {
+      "id": "template.branch-elif",
+      "status": "agree"
+    },
+    {
+      "id": "template.branch-else",
+      "status": "agree"
+    },
+    {
+      "id": "template.branch-reentry",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-custom-names",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-item-path",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-keyed-reorder",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-empty",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-regrow",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-nested-scope",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-nested-path",
+      "status": "agree"
+    },
+    {
+      "id": "template.loop-object-keys",
+      "status": "agree"
+    },
+    {
+      "id": "template.argument-scope",
+      "status": "agree"
+    },
+    {
+      "id": "template.argument-update",
+      "status": "agree"
+    },
+    {
+      "id": "template.dynamic-selection",
+      "status": "agree"
+    },
+    {
+      "id": "template.include-data",
+      "status": "agree"
+    },
+    {
+      "id": "expression.arithmetic",
+      "status": "agree"
+    },
+    {
+      "id": "expression.ternary",
+      "status": "agree"
+    },
+    {
+      "id": "expression.logical-fallback",
+      "status": "agree"
+    },
+    {
+      "id": "expression.boolean-negation",
+      "status": "agree"
+    },
+    {
+      "id": "expression.comparisons",
+      "status": "agree"
+    },
+    {
+      "id": "expression.braces-in-string",
+      "status": "agree"
+    },
+    {
+      "id": "expression.absent-deep-path",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.required-module",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.input-copy",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.string-methods",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.date-epoch",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.regexp-match",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.object-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.object-argument-path-update",
+      "status": "agree"
+    },
+    {
+      "id": "definition.behavior-diamond-order",
+      "status": "agree"
+    },
+    {
+      "id": "definition.behavior-diamond-merge",
+      "status": "agree"
+    },
+    {
+      "id": "definition.behavior-array-override",
+      "status": "agree"
+    },
+    {
+      "id": "definition.filter-data",
+      "status": "agree"
+    },
+    {
+      "id": "definition.filter-method",
+      "status": "agree"
+    },
+    {
+      "id": "property.number-from-string",
+      "status": "agree"
+    },
+    {
+      "id": "property.string-from-number",
+      "status": "agree"
+    },
+    {
+      "id": "property.boolean-from-string",
+      "status": "agree"
+    },
+    {
+      "id": "property.boolean-from-zero",
+      "status": "agree"
+    },
+    {
+      "id": "property.optional-string",
+      "status": "agree"
+    },
+    {
+      "id": "property.optional-number",
+      "status": "agree"
+    },
+    {
+      "id": "property.any-object",
+      "status": "agree"
+    },
+    {
+      "id": "property.any-false",
+      "status": "agree"
+    },
+    {
+      "id": "property.any-array",
+      "status": "agree"
+    },
+    {
+      "id": "property.object-null",
+      "status": "agree"
+    },
+    {
+      "id": "property.array-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "property.observer-derived",
+      "status": "agree"
+    },
+    {
+      "id": "property.rendered-coercion",
+      "status": "agree"
+    },
+    {
+      "id": "export.public-object",
+      "status": "agree"
+    },
+    {
+      "id": "export.hidden-instance-data",
+      "status": "agree"
+    },
+    {
+      "id": "export.null-value",
+      "status": "agree"
+    },
+    {
+      "id": "export.undefined-falls-back",
+      "status": "agree"
+    },
+    {
+      "id": "export.live-instance-state",
+      "status": "agree"
+    },
+    {
+      "id": "export.select-all",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.initial-keyed-order",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-reorder-identity",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-state-follows-key",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-prepend",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-delete",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.key-change-replaces-instance",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.same-key-object-replacement",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-label-path",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-empty",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-regrow",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.unrelated-update",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.position-reorder-identity",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.position-state-stays-at-index",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.position-prepend",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.position-truncate",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-append",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.condition-recreates-state",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.hidden-preserves-state",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keyed-event-position",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.position-event-payload",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.owner-after-reorder",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.removed-selector",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.detach-once",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.reinsert-key-is-fresh",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.keys-scoped-to-loop",
+      "status": "agree"
+    },
+    {
+      "id": "reuse.move-between-loops",
+      "status": "agree"
+    },
+    {
+      "id": "native.button-disabled",
+      "status": "agree"
+    },
+    {
+      "id": "native.switch-checked",
+      "status": "agree"
+    },
+    {
+      "id": "native.slider-value",
+      "status": "agree"
+    },
+    {
+      "id": "native.progress-percent",
+      "status": "agree"
+    },
+    {
+      "id": "native.checkbox-checked",
+      "status": "agree"
+    },
+    {
+      "id": "native.radio-checked",
+      "status": "agree"
+    },
+    {
+      "id": "native.input-maxlength",
+      "status": "agree"
+    },
+    {
+      "id": "native.textarea-maxlength",
+      "status": "agree"
+    },
+    {
+      "id": "native.picker-value",
+      "status": "agree"
+    },
+    {
+      "id": "native.text-selectable",
+      "status": "agree"
+    },
+    {
+      "id": "native.image-mode",
+      "status": "agree"
+    },
+    {
+      "id": "native.swiper-duration",
+      "status": "agree"
+    },
+    {
+      "id": "css.rpx-viewport",
+      "status": "agree"
+    },
+    {
+      "id": "css.descendant-rule",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.render-snapshot",
+      "status": "agree"
+    },
+    {
+      "id": "render.conditional-remount",
+      "status": "agree"
+    },
+    {
+      "id": "render.object-iteration",
+      "status": "agree"
+    },
+    {
+      "id": "render.nested-scopes",
+      "status": "agree"
+    },
+    {
+      "id": "render.list-remove",
+      "status": "agree"
+    },
+    {
+      "id": "render.interpolation-types",
+      "status": "agree"
+    },
+    {
+      "id": "render.dynamic-template",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.sibling-paths",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.empty-array",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.inline-module",
+      "status": "agree"
+    },
+    {
+      "id": "slot.default-content",
+      "status": "agree"
+    },
+    {
+      "id": "css.class-rule",
+      "status": "agree"
+    },
+    {
+      "id": "css.dynamic-class",
+      "status": "agree"
+    },
+    {
+      "id": "canvas.pixel-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "route.subpackage-stack-and-lifetimes",
+      "status": "agree"
+    },
+    {
+      "id": "route.tab-rejects-navigate",
+      "status": "agree"
+    },
+    {
+      "id": "route.switch-tab-reuses-page",
+      "status": "agree"
+    },
+    {
+      "id": "route.redirect-replaces-top",
+      "status": "agree"
+    },
+    {
+      "id": "route.stack-limit-overflow",
+      "status": "agree"
+    },
+    {
+      "id": "route.switch-tab-rejects-non-tab",
+      "status": "agree"
+    },
+    {
+      "id": "route.switch-tab-query-stripped",
+      "status": "agree"
+    },
+    {
+      "id": "route.switch-tab-clears-non-tab-stack",
+      "status": "agree"
+    },
+    {
+      "id": "route.page-not-found-in-app-isolation",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-text",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-number",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-false",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-zero",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-array",
+      "status": "agree"
+    },
+    {
+      "id": "storage.roundtrip-nested",
+      "status": "agree"
+    },
+    {
+      "id": "storage.overwrite-remove",
+      "status": "agree"
+    },
+    {
+      "id": "storage.async-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "storage.missing-callback-order",
+      "status": "agree"
+    },
+    {
+      "id": "storage.clear-sync",
+      "status": "agree"
+    },
+    {
+      "id": "storage.clear-async",
+      "status": "agree"
+    },
+    {
+      "id": "storage.special-undefined",
+      "status": "agree"
+    },
+    {
+      "id": "storage.special-nan-infinity",
+      "status": "agree"
+    },
+    {
+      "id": "storage.special-date",
+      "status": "agree"
+    },
+    {
+      "id": "storage.special-arraybuffer",
+      "status": "agree"
+    },
+    {
+      "id": "storage.special-sparse-array",
+      "status": "agree"
+    },
+    {
+      "id": "storage.large-payload-limit",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.special-undefined",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.special-nan-infinity",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.special-date",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.special-arraybuffer",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.special-sparse-array",
+      "status": "agree"
+    },
+    {
+      "id": "setdata.large-payload",
+      "status": "agree"
+    },
+    {
+      "id": "base64.encode-single",
+      "status": "agree"
+    },
+    {
+      "id": "base64.decode-single",
+      "status": "agree"
+    },
+    {
+      "id": "base64.encode-double",
+      "status": "agree"
+    },
+    {
+      "id": "base64.decode-double",
+      "status": "agree"
+    },
+    {
+      "id": "base64.encode-triple",
+      "status": "agree"
+    },
+    {
+      "id": "base64.decode-triple",
+      "status": "agree"
+    },
+    {
+      "id": "base64.encode-padding",
+      "status": "agree"
+    },
+    {
+      "id": "base64.decode-padding",
+      "status": "agree"
+    },
+    {
+      "id": "fs.write-utf8",
+      "status": "agree"
+    },
+    {
+      "id": "fs.read-utf8",
+      "status": "agree"
+    },
+    {
+      "id": "fs.write-hex",
+      "status": "agree"
+    },
+    {
+      "id": "fs.read-hex",
+      "status": "agree"
+    },
+    {
+      "id": "fs.write-base64",
+      "status": "agree"
+    },
+    {
+      "id": "fs.read-base64",
+      "status": "agree"
+    },
+    {
+      "id": "fs.write-ascii",
+      "status": "agree"
+    },
+    {
+      "id": "fs.read-ascii",
+      "status": "agree"
+    },
+    {
+      "id": "fs.write-utf16le",
+      "status": "agree"
+    },
+    {
+      "id": "fs.read-utf16le",
+      "status": "agree"
+    },
+    {
+      "id": "fs.append",
+      "status": "agree"
+    },
+    {
+      "id": "fs.copy-overwrite",
+      "status": "agree"
+    },
+    {
+      "id": "fs.rename-tree",
+      "status": "agree"
+    },
+    {
+      "id": "fs.stat-types",
+      "status": "agree"
+    },
+    {
+      "id": "fs.unlink",
+      "status": "agree"
+    },
+    {
+      "id": "fs.missing-read",
+      "status": "agree"
+    },
+    {
+      "id": "fs.async-operations",
+      "status": "agree"
+    },
+    {
+      "id": "fs.async-missing",
+      "status": "agree"
+    },
+    {
+      "id": "fd.read-range",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        2,
+        0,
+        99,
+        100,
+        0
+      ],
+      "official": "Error: openSync did not return a file descriptor"
+    },
+    {
+      "id": "fd.write-position",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": "abXYef",
+      "official": "Error: openSync did not return a file descriptor"
+    },
+    {
+      "id": "fd.truncate",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        3,
+        "abc"
+      ],
+      "official": "Error: openSync did not return a file descriptor"
+    },
+    {
+      "id": "fd.closed-read",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": true,
+      "official": "Error: openSync did not return a file descriptor"
+    },
+    {
+      "id": "fs.truncate-path",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": "ab",
+      "official": "\"abcdef\""
+    },
+    {
+      "id": "fs.brotli-sync",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        0,
+        1,
+        2,
+        255
+      ],
+      "official": "[]"
+    },
+    {
+      "id": "fs.brotli-async",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        0,
+        1,
+        2,
+        255
+      ],
+      "official": "[]"
+    },
+    {
+      "id": "fs.zip-entry",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": "kumquat",
+      "official": "TypeError: Cannot read properties of undefined (reading 'fruit/name.txt')"
+    },
+    {
+      "id": "fs.unzip-tree",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": "kumquat",
+      "official": "Error: readFileSync:fail no such file or directory, open http://localhost:3397/__host__/usr/341e1185-c3f3-4ce8-a460-ebb834974185/suite-mx8zvue9-056r9kfyt23d/out/fruit/name.txt"
+    },
+    {
+      "id": "fs.digest-md5",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        3,
+        "900150983cd24fb0d6963f7d28e17f72"
+      ],
+      "official": "TypeError: Cannot read properties of undefined (reading 'toLowerCase')"
+    },
+    {
+      "id": "fs.digest-sha1",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        3,
+        "a9993e364706816aba3e25717850c26c9cd0d89d"
+      ],
+      "official": "TypeError: Cannot read properties of undefined (reading 'toLowerCase')"
+    },
+    {
+      "id": "fs.digest-sha256",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        3,
+        "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      ],
+      "official": "TypeError: Cannot read properties of undefined (reading 'toLowerCase')"
+    },
+    {
+      "id": "fs.async-tree",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        "ab",
+        true,
+        []
+      ],
+      "official": "[\"abc\",true,[]]"
+    },
+    {
+      "id": "fd.async-roundtrip",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        3,
+        2,
+        2,
+        65,
+        66
+      ],
+      "official": "Error: open did not return a file descriptor"
+    },
+    {
+      "id": "system.window-dimensions",
+      "status": "agree"
+    },
+    {
+      "id": "system.device-platform",
+      "status": "agree"
+    },
+    {
+      "id": "system.api-capability",
+      "status": "agree"
+    },
+    {
+      "id": "system.async-window",
+      "status": "agree"
+    },
+    {
+      "id": "network.type-result",
+      "status": "agree"
+    },
+    {
+      "id": "audio.recorder-singleton",
+      "status": "agree"
+    },
+    {
+      "id": "audio.background-singleton",
+      "status": "agree"
+    },
+    {
+      "id": "audio.independent-contexts",
+      "status": "agree"
+    },
+    {
+      "id": "animation.step-snapshot",
+      "status": "agree"
+    },
+    {
+      "id": "worker.message-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "worker.message-shapes",
+      "status": "agree"
+    },
+    {
+      "id": "worker.terminate-stops",
+      "status": "agree"
+    },
+    {
+      "id": "audio.play-pause-resume",
+      "status": "agree"
+    },
+    {
+      "id": "audio.seek-and-timeupdate",
+      "status": "agree"
+    },
+    {
+      "id": "audio.play-to-ended",
+      "status": "agree"
+    },
+    {
+      "id": "audio.stop-resets-state",
+      "status": "agree"
+    },
+    {
+      "id": "buffer-url.create-unique-and-revoke",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "official": "[false,false,false,true]"
+    },
+    {
+      "id": "buffer-url.image-load-and-revoke",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        [
+          "load",
+          1,
+          1
+        ],
+        "error"
+      ],
+      "official": "[[\"timeout\",0,0],\"timeout\"]"
+    },
+    {
+      "id": "storage.batch-order",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": [
+        "second",
+        "first",
+        "second"
+      ],
+      "official": "undefined"
+    },
+    {
+      "id": "storage.detached-copy",
+      "status": "agree"
+    },
+    {
+      "id": "storage.promise-form",
+      "status": "agree"
+    },
+    {
+      "id": "system.launch-path",
+      "status": "agree"
+    },
+    {
+      "id": "system.menu-geometry",
+      "status": "agree"
+    },
+    {
+      "id": "system.base-version",
+      "status": "agree"
+    },
+    {
+      "id": "clock.monotonic",
+      "status": "agree"
+    },
+    {
+      "id": "random.requested-lengths",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        2,
+        17
+      ],
+      "official": "TypeError: Cannot read properties of undefined (reading 'byteLength')"
+    },
+    {
+      "id": "query.viewport-offset",
+      "status": "agree"
+    },
+    {
+      "id": "canvas.png-export",
+      "status": "agree"
+    },
+    {
+      "id": "animation.export-clears-queue",
+      "status": "agree"
+    },
+    {
+      "id": "animation.applies-computed-style",
+      "status": "agree"
+    },
+    {
+      "id": "fs.save-remove-cycle",
+      "status": "agree"
+    },
+    {
+      "id": "clipboard.roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "page.scroll-to-selector",
+      "status": "agree"
+    },
+    {
+      "id": "image.info-from-canvas",
+      "status": "agree"
+    },
+    {
+      "id": "canvas.offscreen-pixels",
+      "status": "agree"
+    },
+    {
+      "id": "system.api-category",
+      "status": "agree"
+    },
+    {
+      "id": "storage.missing-sync",
+      "status": "agree"
+    },
+    {
+      "id": "storage.info-sync-shape",
+      "status": "agree"
+    },
+    {
+      "id": "system.sync-and-split",
+      "status": "agree"
+    },
+    {
+      "id": "system.async-callback",
+      "status": "agree"
+    },
+    {
+      "id": "system.device-info-shape",
+      "status": "agree"
+    },
+    {
+      "id": "system.account-info-shape",
+      "status": "agree"
+    },
+    {
+      "id": "system.enter-path",
+      "status": "agree"
+    },
+    {
+      "id": "system.app-language",
+      "status": "agree"
+    },
+    {
+      "id": "system.safe-area",
+      "status": "agree"
+    },
+    {
+      "id": "storage.async-info",
+      "status": "agree"
+    },
+    {
+      "id": "ui.navigation-title",
+      "status": "agree"
+    },
+    {
+      "id": "ui.navigation-loading",
+      "status": "agree"
+    },
+    {
+      "id": "ui.navigation-bar-color",
+      "status": "agree"
+    },
+    {
+      "id": "system.setting-shape",
+      "status": "agree"
+    },
+    {
+      "id": "system.authorize-setting-values",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        true
+      ],
+      "official": "[false,false]"
+    },
+    {
+      "id": "ui.loading-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "ui.toast-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "ui.tabbar-badge-fails-with-custom-tabbar",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        "setTabBarBadge:fail",
+        "removeTabBarBadge:fail"
+      ],
+      "official": "[\"setT\",\"remo\"]"
+    },
+    {
+      "id": "ui.background-style",
+      "status": "agree"
+    },
+    {
+      "id": "ui.scroll-top",
+      "status": "agree"
+    },
+    {
+      "id": "system.next-tick",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.audio",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.audio",
+      "status": "agree"
+    },
+    {
+      "id": "render.audio",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.button",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "size": "default",
+        "type": "default",
+        "plain": false,
+        "disabled": false,
+        "loading": false,
+        "formType": "",
+        "openType": "",
+        "hoverClass": "",
+        "hoverStopPropagation": false,
+        "hoverStartTime": 20,
+        "hoverStayTime": 70,
+        "lang": "en",
+        "sessionFrom": "wxapp",
+        "sendMessageTitle": "",
+        "sendMessagePath": "",
+        "sendMessageImg": "",
+        "appParameter": "",
+        "showMessageCard": false,
+        "phoneNumberNoQuotaToast": true,
+        "needShowEntrance": true,
+        "entrancePath": ""
+      },
+      "official": "{\"size\":\"default\",\"type\":\"default\",\"plain\":false,\"disabled\":false,\"loading\":false,\"formType\":\"\",\"openType\":\"\",\"hoverClass\":\"\",\"hoverStopPropagation\":false,\"hoverStartTime\":20,\"hoverStayTime\":70,\"lang\":\"en\",\"sessionFrom\":\"wxapp\",\"sendMessageTitle\":\"\",\"sendMessagePath\":\"\",\"sendMessageImg\":\"\",\"appParameter\":\"\",\"showMessageCard\":false,\"phoneNumberNoQuotaToast\":true,\"needShowEntrance\":null,\"entrancePath\":null}"
+    },
+    {
+      "id": "component.bound.button",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "size": "mini",
+        "type": "default",
+        "plain": true,
+        "disabled": true,
+        "loading": true,
+        "formType": "reset",
+        "openType": "liveActivity",
+        "hoverClass": "suite",
+        "hoverStopPropagation": true,
+        "hoverStartTime": 7,
+        "hoverStayTime": 7,
+        "lang": "zh_CN",
+        "sessionFrom": "suite",
+        "sendMessageTitle": "suite",
+        "sendMessagePath": "suite",
+        "sendMessageImg": "suite",
+        "appParameter": "suite",
+        "showMessageCard": true,
+        "phoneNumberNoQuotaToast": true,
+        "needShowEntrance": true,
+        "entrancePath": "suite"
+      },
+      "official": "{\"size\":\"mini\",\"type\":\"default\",\"plain\":true,\"disabled\":true,\"loading\":true,\"formType\":\"reset\",\"openType\":\"liveActivity\",\"hoverClass\":\"suite\",\"hoverStopPropagation\":true,\"hoverStartTime\":7,\"hoverStayTime\":7,\"lang\":\"zh_CN\",\"sessionFrom\":\"suite\",\"sendMessageTitle\":\"suite\",\"sendMessagePath\":\"suite\",\"sendMessageImg\":\"suite\",\"appParameter\":\"suite\",\"showMessageCard\":true,\"phoneNumberNoQuotaToast\":true,\"needShowEntrance\":null,\"entrancePath\":null}"
+    },
+    {
+      "id": "render.button",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.canvas",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.canvas",
+      "status": "agree"
+    },
+    {
+      "id": "render.canvas",
+      "status": "agree"
+    },
+    {
+      "id": "render.checkbox-group",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.checkbox",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.checkbox",
+      "status": "agree"
+    },
+    {
+      "id": "render.checkbox",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.cover-image",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.cover-image",
+      "status": "agree"
+    },
+    {
+      "id": "render.cover-image",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.cover-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.cover-view",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "scrollTop": "7"
+      },
+      "official": "{\"scrollTop\":7}"
+    },
+    {
+      "id": "render.cover-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.editor",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "readOnly": false,
+        "placeholder": "",
+        "showImgSize": false,
+        "showImgToolbar": false,
+        "showImgResize": false,
+        "enableFormats": [
+          "bold",
+          "italic",
+          "underline"
+        ],
+        "enterkeyhint": "enter",
+        "confirmHold": true
+      },
+      "official": "{\"readOnly\":false,\"placeholder\":\"\",\"showImgSize\":false,\"showImgToolbar\":false,\"showImgResize\":false,\"enableFormats\":[\"bold\",\"italic\",\"underline\"],\"enterkeyhint\":null,\"confirmHold\":null}"
+    },
+    {
+      "id": "component.bound.editor",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "readOnly": true,
+        "placeholder": "suite",
+        "showImgSize": true,
+        "showImgToolbar": true,
+        "showImgResize": true,
+        "enterkeyhint": "suite",
+        "confirmHold": true
+      },
+      "official": "{\"readOnly\":true,\"placeholder\":\"suite\",\"showImgSize\":true,\"showImgToolbar\":true,\"showImgResize\":true,\"enterkeyhint\":null,\"confirmHold\":null}"
+    },
+    {
+      "id": "render.editor",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.form",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.form",
+      "status": "agree"
+    },
+    {
+      "id": "render.form",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.icon",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.icon",
+      "status": "agree"
+    },
+    {
+      "id": "render.icon",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.image",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.image",
+      "status": "agree"
+    },
+    {
+      "id": "render.image",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.input",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.input",
+      "status": "agree"
+    },
+    {
+      "id": "render.input",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.label",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.label",
+      "status": "agree"
+    },
+    {
+      "id": "render.label",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.map",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.map",
+      "status": "agree"
+    },
+    {
+      "id": "render.map",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.match-media",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.match-media",
+      "status": "agree"
+    },
+    {
+      "id": "render.match-media",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.movable-area",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.movable-area",
+      "status": "agree"
+    },
+    {
+      "id": "render.movable-area",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.movable-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.movable-view",
+      "status": "agree"
+    },
+    {
+      "id": "render.movable-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.navigator",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.navigator",
+      "status": "agree"
+    },
+    {
+      "id": "render.navigator",
+      "status": "agree"
+    },
+    {
+      "id": "render.picker-view-column",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.picker-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.picker-view",
+      "status": "agree"
+    },
+    {
+      "id": "render.picker-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.picker",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.picker",
+      "status": "agree"
+    },
+    {
+      "id": "render.picker",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.progress",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.progress",
+      "status": "agree"
+    },
+    {
+      "id": "render.progress",
+      "status": "agree"
+    },
+    {
+      "id": "render.radio-group",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.radio",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.radio",
+      "status": "agree"
+    },
+    {
+      "id": "render.radio",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.rich-text",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.rich-text",
+      "status": "agree"
+    },
+    {
+      "id": "render.rich-text",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.scroll-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.scroll-view",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "scrollX": true,
+        "scrollY": true,
+        "upperThreshold": "7",
+        "lowerThreshold": "7",
+        "scrollTop": "7",
+        "scrollLeft": "7",
+        "scrollIntoView": "suite",
+        "scrollIntoViewOffset": 7,
+        "scrollWithAnimation": true,
+        "enableBackToTop": true,
+        "enablePassive": true,
+        "refresherEnabled": true,
+        "refresherThreshold": 7,
+        "refresherDefaultStyle": "suite",
+        "refresherBackground": "suite",
+        "refresherTriggered": true,
+        "bounces": true,
+        "showScrollbar": true,
+        "fastDeceleration": true,
+        "scrollAnchoring": true
+      },
+      "official": "{\"scrollX\":true,\"scrollY\":true,\"upperThreshold\":7,\"lowerThreshold\":7,\"scrollTop\":7,\"scrollLeft\":7,\"scrollIntoView\":\"suite\",\"scrollIntoViewOffset\":7,\"scrollWithAnimation\":true,\"enableBackToTop\":true,\"enablePassive\":true,\"refresherEnabled\":true,\"refresherThreshold\":7,\"refresherDefaultStyle\":\"suite\",\"refresherBackground\":\"suite\",\"refresherTriggered\":true,\"bounces\":true,\"showScrollbar\":true,\"fastDeceleration\":true,\"scrollAnchoring\":true}"
+    },
+    {
+      "id": "render.scroll-view",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.slider",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.slider",
+      "status": "agree"
+    },
+    {
+      "id": "render.slider",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.swiper-item",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.swiper-item",
+      "status": "agree"
+    },
+    {
+      "id": "render.swiper-item",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.swiper",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.swiper",
+      "status": "agree"
+    },
+    {
+      "id": "render.swiper",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.switch",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.switch",
+      "status": "agree"
+    },
+    {
+      "id": "render.switch",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.text",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.text",
+      "status": "agree"
+    },
+    {
+      "id": "render.text",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.textarea",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.textarea",
+      "status": "agree"
+    },
+    {
+      "id": "render.textarea",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.video",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.video",
+      "status": "agree"
+    },
+    {
+      "id": "render.video",
+      "status": "agree"
+    },
+    {
+      "id": "component.defaults.view",
+      "status": "agree"
+    },
+    {
+      "id": "component.bound.view",
+      "status": "agree"
+    },
+    {
+      "id": "render.view",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.audio.controls=true",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.size=mini",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.type=primary",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.type=default",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.type=warn",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.plain=true",
+      "status": "agree"
+    },
+    {
+      "id": "render.state.button.disabled=true",
+      "status": "agree"
+    },
+    {
+      "id": "promise.resolves-without-callbacks",
+      "status": "agree"
+    },
+    {
+      "id": "promise.rejects-on-failure",
+      "status": "agree"
+    },
+    {
+      "id": "promise.callback-disables-promise",
+      "status": "agree"
+    },
+    {
+      "id": "promise.task-api-not-promisified",
+      "status": "agree"
+    },
+    {
+      "id": "promise.complete-only-disables-promise",
+      "status": "agree"
+    },
+    {
+      "id": "promise.fail-only-disables-promise",
+      "status": "agree"
+    },
+    {
+      "id": "promise.reject-matches-fail-errMsg",
+      "status": "agree"
+    },
+    {
+      "id": "promise.sync-api-returns-value-directly",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.change-prop-initial-and-update",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-call-method",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-set-style",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-class-toggle",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-get-dataset-and-state",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-select-all-components",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-set-style-string",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.change-prop-object-payload",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.owner-trigger-event",
+      "status": "agree"
+    },
+    {
+      "id": "model.parent-update-flows-to-child",
+      "status": "agree"
+    },
+    {
+      "id": "model.child-setdata-updates-parent",
+      "status": "agree"
+    },
+    {
+      "id": "model.numeric-property-roundtrip",
+      "status": "agree"
+    },
+    {
+      "id": "model.child-write-triggers-observers",
+      "status": "agree"
+    },
+    {
+      "id": "model.two-children-share-parent-field",
+      "status": "agree"
+    },
+    {
+      "id": "model.falsy-boolean-and-empty-string",
+      "status": "agree"
+    },
+    {
+      "id": "model.native-input-binding-sync",
+      "status": "agree"
+    },
+    {
+      "id": "event.mark-merges-and-overrides",
+      "status": "agree"
+    },
+    {
+      "id": "event.mark-isolated-at-component-boundary",
+      "status": "agree"
+    },
+    {
+      "id": "event.mut-bind-stops-same-kind",
+      "status": "agree"
+    },
+    {
+      "id": "event.mut-bind-allows-regular-bind",
+      "status": "agree"
+    },
+    {
+      "id": "event.mark-dynamic-update",
+      "status": "agree"
+    },
+    {
+      "id": "event.mark-distinct-from-dataset",
+      "status": "agree"
+    },
+    {
+      "id": "event.mut-bind-and-catch-interaction",
+      "status": "agree"
+    },
+    {
+      "id": "event.capture-bind-and-mut-bind-order",
+      "status": "agree"
+    },
+    {
+      "id": "component-page.query-to-properties",
+      "status": "agree"
+    },
+    {
+      "id": "component-page.methods-lifecycles",
+      "status": "agree"
+    },
+    {
+      "id": "component-page.behavior-and-observers",
+      "status": "agree"
+    },
+    {
+      "id": "component-page.query-defaults-and-boolean",
+      "status": "agree"
+    },
+    {
+      "id": "component-page.query-encoded-and-setdata",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.virtual-host-layout",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.virtual-host-selector-and-methods",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.add-global-class",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.style-shared",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.style-page-apply-shared",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.style-page-shared",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.style-isolated-blocks-global",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.relation-ancestor-descendant",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.relation-link-changed",
+      "status": "agree"
+    },
+    {
+      "id": "component-options.relation-behavior-target-lifecycle",
+      "status": "agree"
+    },
+    {
+      "id": "subpackage.require-async",
+      "status": "agree"
+    },
+    {
+      "id": "subpackage.require-callback-and-error",
+      "status": "agree"
+    },
+    {
+      "id": "subpackage.component-placeholder",
+      "status": "agree"
+    },
+    {
+      "id": "subpackage.placeholder-props-and-events",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.node-and-context",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.fill-and-read-pixels",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.put-and-clear-rect",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.save-restore-transform",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.image-load-and-draw",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.to-data-url-and-export-file",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.measure-text",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.request-animation-frame",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.dpr-scale-alignment",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.path-stroke-and-fill",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.arc-circle-pixels",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.clip-region",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.linear-gradient",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.global-alpha-blending",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.composite-destination-out",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.path2d-support",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        true,
+        [
+          128,
+          0,
+          128,
+          255
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "official": "RangeError: Maximum call stack size exceeded"
+    },
+    {
+      "id": "canvas2d.draw-offscreen-canvas",
+      "status": "agree"
+    },
+    {
+      "id": "canvas2d.image-onerror",
+      "status": "agree"
+    },
+    {
+      "id": "query.scroll-view-node-scroll-to",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        60
+      ],
+      "official": "[true,0]"
+    },
+    {
+      "id": "query.context-video",
+      "status": "agree"
+    },
+    {
+      "id": "query.computed-style-and-rect",
+      "status": "agree"
+    },
+    {
+      "id": "query.scroll-offset-and-viewport",
+      "status": "agree"
+    },
+    {
+      "id": "query.mark-field",
+      "status": "agree"
+    },
+    {
+      "id": "query.select-all-order-and-rect",
+      "status": "agree"
+    },
+    {
+      "id": "query.in-component-scope-isolation",
+      "status": "agree"
+    },
+    {
+      "id": "query.missing-select-vs-select-all",
+      "status": "agree"
+    },
+    {
+      "id": "query.native-properties-dynamic-sync",
+      "status": "agree"
+    },
+    {
+      "id": "query.mixed-batch-exec-order",
+      "status": "agree"
+    },
+    {
+      "id": "query.scroll-view-horizontal-scroll-to",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        50
+      ],
+      "official": "[true,0]"
+    },
+    {
+      "id": "query.dataset-order-on-select-all",
+      "status": "agree"
+    },
+    {
+      "id": "animate.keyframe-applies-and-clears",
+      "status": "agree"
+    },
+    {
+      "id": "animate.component-scoped",
+      "status": "agree"
+    },
+    {
+      "id": "animate.partial-clear-preserves-remaining",
+      "status": "agree"
+    },
+    {
+      "id": "animate.override-previous-keyframe",
+      "status": "agree"
+    },
+    {
+      "id": "animate.scroll-driven-keyframe",
+      "status": "agree"
+    },
+    {
+      "id": "animate.missing-selector-no-throw",
+      "status": "agree"
+    },
+    {
+      "id": "page-meta.root-font-size-and-style",
+      "status": "agree"
+    },
+    {
+      "id": "page-meta.dynamic-page-style-update",
+      "status": "agree"
+    },
+    {
+      "id": "page-meta.scroll-top-binding",
+      "status": "agree"
+    },
+    {
+      "id": "page-container.show-events-and-hide",
+      "status": "agree"
+    },
+    {
+      "id": "page-container.positions-top-vs-bottom",
+      "status": "agree"
+    },
+    {
+      "id": "page-container.overlay-and-zindex",
+      "status": "agree"
+    },
+    {
+      "id": "scroll-view.edge-boundary-events",
+      "status": "agree"
+    },
+    {
+      "id": "scroll-view.scroll-into-view-horizontal",
+      "status": "agree"
+    },
+    {
+      "id": "module.global-component-in-page-and-component",
+      "status": "agree"
+    },
+    {
+      "id": "module.resolve-alias-require",
+      "status": "agree"
+    },
+    {
+      "id": "module.lazy-code-loading-on-demand",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        false,
+        true
+      ],
+      "official": "[true,true]"
+    },
+    {
+      "id": "subpackage.independent-page-in-stack",
+      "status": "agree"
+    },
+    {
+      "id": "route.component-router-relative-to-component",
+      "status": "agree"
+    },
+    {
+      "id": "route.page-router-relative-to-page",
+      "status": "agree"
+    },
+    {
+      "id": "route.listeners-navigate-and-back",
+      "status": "agree"
+    },
+    {
+      "id": "route.custom-tab-bar-per-page-instance",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.event-responder-scroll",
+      "status": "agree"
+    },
+    {
+      "id": "wxs.event-responder-touch-sets-style",
+      "status": "not-run"
+    },
+    {
+      "id": "wxs.event-responder-return-false-stops-bubbling",
+      "status": "not-run"
+    },
+    {
+      "id": "event.capture-catch-stops-capture",
+      "status": "agree"
+    },
+    {
+      "id": "event.custom-event-object-fields",
+      "status": "agree"
+    },
+    {
+      "id": "event.touch-object-fields",
+      "status": "not-run"
+    },
+    {
+      "id": "event.tap-and-longpress-sequence",
+      "status": "not-run"
+    },
+    {
+      "id": "component.moved-on-list-reorder",
+      "status": "agree"
+    },
+    {
+      "id": "component.before-detach-order",
+      "status": "agree"
+    },
+    {
+      "id": "component.page-lifetimes-resize",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        [
+          "suite",
+          "resize",
+          "landscape"
+        ],
+        [
+          "suite-page",
+          "onResize",
+          "landscape"
+        ],
+        [
+          "suite",
+          "resize",
+          "portrait"
+        ],
+        [
+          "suite-page",
+          "onResize",
+          "portrait"
+        ]
+      ],
+      "official": "[]"
+    },
+    {
+      "id": "component.page-lifetimes-route-done",
+      "status": "agree"
+    },
+    {
+      "id": "component.group-set-data-applies-each-update",
+      "status": "agree"
+    },
+    {
+      "id": "style.host-selector",
+      "status": "agree"
+    },
+    {
+      "id": "style.external-class-forwarded-two-levels",
+      "status": "agree"
+    },
+    {
+      "id": "style.page-and-parent-class-references",
+      "status": "agree"
+    },
+    {
+      "id": "style.wxss-import",
+      "status": "agree"
+    },
+    {
+      "id": "video.context-play-pause",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        [
+          "play",
+          "pause",
+          "play"
+        ],
+        true
+      ],
+      "official": "[[\"ended\",\"play\",\"pause\"],true]"
+    },
+    {
+      "id": "video.context-seek-timeupdate-ended",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "official": "[false,true,true,true,true]"
+    },
+    {
+      "id": "route.relaunch-clears-stack-and-query",
+      "status": "agree"
+    },
+    {
+      "id": "route.relaunch-to-tab-page",
+      "status": "agree"
+    },
+    {
+      "id": "socket.text-echo",
+      "status": "agree"
+    },
+    {
+      "id": "socket.binary-echo",
+      "status": "agree"
+    },
+    {
+      "id": "http.query",
+      "status": "agree"
+    },
+    {
+      "id": "http.post-json",
+      "status": "agree"
+    },
+    {
+      "id": "http.status",
+      "status": "agree"
+    },
+    {
+      "id": "http.arraybuffer",
+      "status": "agree"
+    },
+    {
+      "id": "http.header-case",
+      "status": "agree"
+    },
+    {
+      "id": "http.text-mode",
+      "status": "agree"
+    },
+    {
+      "id": "http.binary-post",
+      "status": "agree"
+    },
+    {
+      "id": "http.upload-form",
+      "status": "agree"
+    },
+    {
+      "id": "http.abort",
+      "status": "agree"
+    },
+    {
+      "id": "fs.save-download-async",
+      "status": "agree"
+    },
+    {
+      "id": "fs.save-download-sync",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        true,
+        [
+          0,
+          255,
+          13
+        ],
+        false
+      ],
+      "official": "Error: No saved file path returned"
+    },
+    {
+      "id": "http.download",
+      "status": "agree"
+    },
+    {
+      "id": "http.timeout",
+      "status": "agree"
+    },
+    {
+      "id": "http.redirect-follow",
+      "status": "agree"
+    },
+    {
+      "id": "http.redirect-chain",
+      "status": "agree"
+    },
+    {
+      "id": "http.redirect-manual",
+      "status": "agree"
+    },
+    {
+      "id": "http.large-transfer",
+      "status": "agree"
+    },
+    {
+      "id": "http.large-download",
+      "status": "agree"
+    },
+    {
+      "id": "http.chunked-transfer",
+      "status": "agree"
+    },
+    {
+      "id": "http.concurrent-requests",
+      "status": "agree"
+    },
+    {
+      "id": "http.abort-inflight-and-idempotent",
+      "status": "agree"
+    },
+    {
+      "id": "http.abort-isolated-in-concurrency",
+      "status": "agree"
+    },
+    {
+      "id": "http.abort-after-complete-noop",
+      "status": "agree"
+    },
+    {
+      "id": "route.page-not-found-app-hook",
+      "status": "not-run"
+    },
+    {
+      "id": "route.page-not-found-wx-listener",
+      "status": "not-run"
+    },
+    {
+      "id": "route.page-not-found-sync-redirect",
+      "status": "not-run"
+    },
+    {
+      "id": "subpackage.independent-cold-start",
+      "status": "not-run"
+    },
+    {
+      "id": "subpackage.independent-default-app-merge",
+      "status": "not-run"
+    },
+    {
+      "id": "ui.navigation-invalid-params",
+      "status": "agree"
+    },
+    {
+      "id": "http.method-full-set",
+      "status": "agree"
+    },
+    {
+      "id": "http.data-type-response-type-combos",
+      "status": "agree"
+    },
+    {
+      "id": "http.header-merge-and-case",
+      "status": "agree"
+    },
+    {
+      "id": "http.app-timeout-config",
+      "status": "agree"
+    },
+    {
+      "id": "image.info-local-dimensions",
+      "status": "agree"
+    },
+    {
+      "id": "image.compress-local",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": {
+        "hasTempPath": true,
+        "widthBound": true,
+        "heightBound": true
+      },
+      "official": "Error: getImageInfo:fail parameter error: parameter.src should be String instead of Undefined;"
+    },
+    {
+      "id": "storage.key-type-coercion",
+      "status": "agree"
+    },
+    {
+      "id": "storage.encrypt-roundtrip",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        {
+          "payload": "suite-encrypt-payload",
+          "marker": 7
+        },
+        true,
+        {
+          "errMsg": "getStorage:ok",
+          "hasData": false
+        }
+      ],
+      "official": "[{\"payload\":\"suite-encrypt-payload\",\"marker\":7},true,{\"errMsg\":\"getStorage:ok\",\"hasData\":true}]"
+    },
+    {
+      "id": "storage.size-limits",
+      "status": "agree"
+    },
+    {
+      "id": "storage.info-keys-change",
+      "status": "agree"
+    },
+    {
+      "id": "system.can-i-use-forms",
+      "status": "agree"
+    },
+    {
+      "id": "timer.huge-delay",
+      "status": "agree"
+    },
+    {
+      "id": "animation.transform-chain",
+      "status": "agree"
+    },
+    {
+      "id": "animation.opacity-color",
+      "status": "agree"
+    },
+    {
+      "id": "animation.step-options",
+      "status": "agree"
+    },
+    {
+      "id": "control.switch-tap-change",
+      "status": "not-run"
+    },
+    {
+      "id": "control.checkbox-group-change",
+      "status": "not-run"
+    },
+    {
+      "id": "control.radio-group-exclusive",
+      "status": "not-run"
+    },
+    {
+      "id": "control.disabled-button-blocks-tap",
+      "status": "not-run"
+    },
+    {
+      "id": "control.form-submit-reset",
+      "status": "not-run"
+    },
+    {
+      "id": "control.label-for-toggles-checkbox",
+      "status": "not-run"
+    },
+    {
+      "id": "swiper.current-controlled",
+      "status": "not-run"
+    },
+    {
+      "id": "idiom.flat-letter-bindings",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.flat-letter-list-flatten",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.interpolated-handler-string",
+      "status": "not-run"
+    },
+    {
+      "id": "idiom.interpolated-handler-empty-noop",
+      "status": "not-run"
+    },
+    {
+      "id": "idiom.tmpl-recursive-tree",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.wxs-computed-template-name",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.numbered-property-slots",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.linkage-u-props",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.linkage-l-event",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.eh-single-dispatcher",
+      "status": "not-run"
+    },
+    {
+      "id": "idiom.comp-self-reference",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.comp-virtualhost-flex",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.wx-createcomponent-entrypoint",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.export-sfc-descriptor",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.vendor-chunk-shared-state",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.vendor-chunk-single-instance",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.form-field-behavior-submit",
+      "status": "not-run"
+    },
+    {
+      "id": "idiom.scoped-hash-descendant",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.style-isolation-json-apply-shared",
+      "status": "agree"
+    },
+    {
+      "id": "idiom.external-classes-factory",
+      "status": "agree"
+    },
+    {
+      "id": "http.error.dns-fail",
+      "status": "agree"
+    },
+    {
+      "id": "http.error.conn-refused",
+      "status": "agree"
+    },
+    {
+      "id": "http.error.timeout",
+      "status": "agree"
+    },
+    {
+      "id": "http.error.invalid-url",
+      "status": "agree"
+    },
+    {
+      "id": "upload.header-formdata-server",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": [
+        "olive",
+        true,
+        true,
+        true,
+        true
+      ],
+      "official": "[\"olive\",true,true,true,false]"
+    },
+    {
+      "id": "upload.abort-midflight",
+      "status": "agree"
+    },
+    {
+      "id": "download.user-file-path",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": [
+        200,
+        true,
+        [
+          0,
+          255,
+          13
+        ]
+      ],
+      "official": "Error: readFileSync:fail no such file or directory, open http://localhost:3397/__host__/usr/341e1185-c3f3-4ce8-a460-ebb834974185/suite-mx8zx8pw-myd82gkr2e.bin"
+    },
+    {
+      "id": "download.progress-fields",
+      "status": "agree"
+    },
+    {
+      "id": "download.headers-received",
+      "status": "agree"
+    },
+    {
+      "id": "download.http-error-404",
+      "status": "agree"
+    },
+    {
+      "id": "socket.concurrent-echo",
+      "status": "agree"
+    },
+    {
+      "id": "socket.close-code-reason",
+      "status": "agree"
+    },
+    {
+      "id": "socket.server-close",
+      "status": "agree"
+    },
+    {
+      "id": "socket.send-after-close",
+      "status": "agree"
+    },
+    {
+      "id": "socket.error-unreachable",
+      "status": "agree"
+    },
+    {
+      "id": "page.scroll-selector-rest",
+      "status": "agree"
+    },
+    {
+      "id": "page.scroll-selector-animated",
+      "status": "agree"
+    },
+    {
+      "id": "upload.progress-fields",
+      "status": "agree"
+    },
+    {
+      "id": "input.input-event-detail",
+      "status": "not-run"
+    },
+    {
+      "id": "input.textarea-mirrors-input",
+      "status": "not-run"
+    },
+    {
+      "id": "navigator.tap-route",
+      "status": "not-run"
+    },
+    {
+      "id": "image.load-error",
+      "status": "not-run"
+    },
+    {
+      "id": "progress.activeend-fires",
+      "status": "not-run"
+    },
+    {
+      "id": "icon.size-scales-box",
+      "status": "not-run"
+    },
+    {
+      "id": "richtext.nodes-array-and-entities",
+      "status": "agree"
+    },
+    {
+      "id": "fs.error-paths",
+      "status": "agree"
+    },
+    {
+      "id": "canvas.pattern-shadow-dash",
+      "status": "agree"
+    },
+    {
+      "id": "input.keyboard-selection-range",
+      "status": "not-run"
+    },
+    {
+      "id": "fs.saved-lifecycle",
+      "status": "agree"
+    },
+    {
+      "id": "control.movable-view-offset",
+      "status": "agree"
+    },
+    {
+      "id": "worker.arraybuffer-transfer",
+      "status": "agree"
+    },
+    {
+      "id": "storage.batch-sync-roundtrip",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "isArray": true,
+        "values": [
+          "alpha",
+          42,
+          {
+            "ok": true,
+            "list": [
+              1,
+              2
+            ]
+          }
+        ],
+        "absentEmpty": true,
+        "singleMatches": true
+      },
+      "official": "{\"isArray\":false,\"values\":null,\"absentEmpty\":false,\"singleMatches\":false}"
+    },
+    {
+      "id": "storage.batch-async-roundtrip",
+      "status": "disagree",
+      "classification": "version-drift",
+      "devtools": {
+        "setOk": true,
+        "getOk": true,
+        "values": [
+          "beta",
+          [
+            "x",
+            9
+          ]
+        ],
+        "absentEmpty": true
+      },
+      "official": "{\"setOk\":true,\"getOk\":true,\"values\":null,\"absentEmpty\":false}"
+    },
+    {
+      "id": "window.resize-listener-and-off",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": {
+        "beforeOff": [
+          "landscape",
+          "portrait"
+        ],
+        "afterOffCount": 0
+      },
+      "official": "{\"beforeOff\":[],\"afterOffCount\":0}"
+    },
+    {
+      "id": "observer.wx-create-intersection",
+      "status": "agree"
+    },
+    {
+      "id": "audio.web-audio-context-graph",
+      "status": "agree"
+    },
+    {
+      "id": "cache.manager-rules-and-match",
+      "status": "agree"
+    },
+    {
+      "id": "runtime.idle-callback-and-cancel",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": {
+        "fired": true,
+        "deadlineValid": true,
+        "cancelledFired": false
+      },
+      "official": "TypeError: wx.requestIdleCallback is not a function"
+    },
+    {
+      "id": "route.after-page-unload-and-off",
+      "status": "agree"
+    },
+    {
+      "id": "network.udp-loopback-roundtrip",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": {
+        "validPort": true,
+        "received": "suite-udp-ping"
+      },
+      "official": "{\"validPort\":false,\"received\":null}"
+    },
+    {
+      "id": "network.tcp-fixture-http-read",
+      "status": "disagree",
+      "classification": "host-capability",
+      "devtools": {
+        "statusOk": true,
+        "hasBody": true
+      },
+      "official": "Error: __devtoolsConfig is not defined"
+    },
+    {
+      "id": "socket.global-echo-and-close",
+      "status": "agree"
+    },
+    {
+      "id": "socket.global-error-unreachable",
+      "status": "agree"
+    },
+    {
+      "id": "tabbar.native-controls-roundtrip",
+      "status": "not-run"
+    },
+    {
+      "id": "theme.listener-and-current-value",
+      "status": "agree"
+    },
+    {
+      "id": "system.menu-button-weight-listener",
+      "status": "agree"
+    },
+    {
+      "id": "preview-image.empty-urls",
+      "status": "agree"
+    },
+    {
+      "id": "preview-image.missing-urls",
+      "status": "agree"
+    },
+    {
+      "id": "preview-media.empty-sources",
+      "status": "agree"
+    },
+    {
+      "id": "open-location.missing-coordinates",
+      "status": "agree"
+    },
+    {
+      "id": "open-location.missing-latitude",
+      "status": "agree"
+    },
+    {
+      "id": "open-location.missing-longitude",
+      "status": "agree"
+    },
+    {
+      "id": "font.load-face-success",
+      "status": "agree"
+    },
+    {
+      "id": "scroll.into-view-offset-aligned",
+      "status": "agree"
+    },
+    {
+      "id": "canvas.legacy-fill-extent",
+      "status": "agree"
+    },
+    {
+      "id": "picker-view.mount-no-change",
+      "status": "agree"
+    },
+    {
+      "id": "font.load-face-failure",
+      "status": "disagree",
+      "classification": "host-behaviour",
+      "devtools": {
+        "status": "error",
+        "errMsg": "loadFontFace:fail loadFontFace:fail A network error occurred.",
+        "order": [
+          "fail",
+          "complete"
+        ],
+        "successFired": false
+      },
+      "official": "{\"status\":\"error\",\"errMsg\":\"loadFontFace:fail \",\"order\":[\"fail\",\"complete\"],\"successFired\":false}"
+    },
+    {
+      "id": "render.fixed-viewport-invariant",
+      "status": "agree"
+    },
+    {
+      "id": "render.page-scroll-moves-content",
+      "status": "agree"
+    },
+    {
+      "id": "render.swiper-change-and-animationfinish",
+      "status": "agree"
+    },
+    {
+      "id": "render.movable-view-change-event",
+      "status": "agree"
+    },
+    {
+      "id": "dialog.action-sheet-empty-item-list",
+      "status": "agree"
+    },
+    {
+      "id": "feedback.toast-replaces-loading-callbacks",
+      "status": "agree"
+    },
+    {
+      "id": "render.picker-view-value-no-change",
+      "status": "agree"
+    },
+    {
+      "id": "font.load-face-network-url",
+      "status": "agree"
+    },
+    {
+      "id": "font.load-face-global-option",
+      "status": "agree"
+    },
+    {
+      "id": "font.load-face-desc-scopes",
+      "status": "agree"
+    }
+  ]
+}

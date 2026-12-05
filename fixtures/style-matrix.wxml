@@ -1,0 +1,19 @@
+<!-- Computed-style matrix for cases/render-matrix.js. Every native control variant sits in
+     one off-screen absolute row so the case can pin its resolved geometry and styles via
+     SelectorQuery without disturbing the page. Mounted on demand through the page data
+     flag styleMatrixMounted (include is unconditional in pages/suite/index.wxml). -->
+<view wx:if="{{styleMatrixMounted}}" id="style-matrix" style="position:absolute;left:-2000px;top:0;width:375px">
+  <button id="m-button-default">M</button>
+  <button id="m-button-primary" type="primary">M</button>
+  <button id="m-button-warn" type="warn">M</button>
+  <button id="m-button-plain" plain="{{true}}">M</button>
+  <button id="m-button-disabled" disabled="{{true}}">M</button>
+  <button id="m-button-mini" size="mini">M</button>
+  <switch id="m-switch-on" checked="{{true}}"/>
+  <switch id="m-switch-off" checked="{{false}}"/>
+  <checkbox id="m-checkbox-checked" checked="{{true}}"/>
+  <checkbox id="m-checkbox-unchecked" checked="{{false}}"/>
+  <radio id="m-radio-checked" checked="{{true}}"/>
+  <radio id="m-radio-unchecked" checked="{{false}}"/>
+  <slider id="m-slider-50" value="50"/>
+</view>

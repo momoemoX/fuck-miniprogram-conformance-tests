@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "<view wx:else class=\"alias-branch\" data-value=\"else\"/>",
+  "replace": "<view wx:if=\"{{aliasPhase === 9}}\" class=\"alias-branch\" data-value=\"else\"/>",
+  "why": "else 分支变成永不成立的 if，else 断言失效。"
+}

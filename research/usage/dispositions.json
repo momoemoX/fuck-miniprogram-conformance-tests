@@ -1,0 +1,78 @@
+{
+  "comment": "Explicit disposition ledger for ranked features that are not measurable base-library conformance on 3.7.12. Keys are feature names as produced by research/usage/scan.cjs (unique across api/component/framework). Buckets: host-injected = the 3.7.12 host runtime injects the whole capability (settings sheet, cross-app jump, privacy dialog, customer-service chat, official-account article), so the behaviour is tracked separately and is never counted covered nor left in the in-scope denominator; non-standard = a corpus/app/library artifact, not a WeChat platform feature; out-of-scope = a real platform feature excluded from the deterministic black-box baseline by the cited clause. coverage-rules.cjs consults this file before coverage-policy.json.",
+  "host-injected": {
+    "openSetting": {
+      "capability": "host.settings-sheet",
+      "reason": "wx.openSetting only opens the WeChat settings sheet and reads grant state the host owns (contract audit automatable=interactive: only parameter and rejection paths are observable); a Web base-library reimplementation has no native sheet to open."
+    },
+    "navigateToMiniProgram": {
+      "capability": "host.cross-app-navigation",
+      "reason": "Jumps to another mini program; the target app launch, query handoff and back path are owned by the WeChat client (contract audit automatable=no)."
+    },
+    "requirePrivacyAuthorize": {
+      "capability": "host.privacy-consent",
+      "reason": "Triggers the WeChat privacy-authorization dialog; the consent UI and stored state live in the host privacy framework (contract audit automatable=no)."
+    },
+    "onNeedPrivacyAuthorization": {
+      "capability": "host.privacy-consent",
+      "reason": "Listens for the host privacy-authorization event; the event is emitted by the WeChat privacy framework, not by the base library (contract audit automatable=no)."
+    },
+    "openCustomerServiceChat": {
+      "capability": "host.customer-service-chat",
+      "reason": "Opens WeChat customer-service chat for a corp account; the conversation UI and routing are host services (contract audit automatable=no)."
+    },
+    "openEmbeddedMiniProgram": {
+      "capability": "host.cross-app-navigation",
+      "reason": "Opens a half-screen embedded mini program; embedding, sizing and the back gesture are host chrome (contract audit automatable=interactive: native UI only)."
+    },
+    "openOfficialAccountArticle": {
+      "capability": "host.official-account-article",
+      "reason": "Opens an official-account article inside WeChat; article rendering and navigation are host-owned (contract audit automatable=no)."
+    }
+  },
+  "non-standard": {
+    "Page.mixins": "Custom mixin helper injected onto Page by a corpus library (Object.assign wrapper); Page() documents no mixins option, so it is an app artifact rather than a platform hook.",
+    "App.getUserInfo": "Legacy app-level wrapper defined in the corpus app.js that calls wx.getUserInfo; App() documents no getUserInfo option.",
+    "bindlintap": "Custom event alias emitted by triggerEvent in a corpus library component; no built-in component documents bindlintap.",
+    "bindvalueChange": "Custom component event (camelCase triggerEvent name) from a third-party component; no built-in component documents bindvalueChange.",
+    "Page.bindViewTap": "Tutorial page method bound with bindtap=\"bindViewTap\" in the official quick-start sample; it is application code, not a platform hook.",
+    "bindenter": "Application-level custom event emitted by a corpus library; no built-in component documents bindenter.",
+    "bindvisible-change": "Custom close/visibility event of a third-party component; not a built-in component event.",
+    "Page.refreshI18n": "Application i18n helper defined by the corpus library on the Page instance; Page() documents no refreshI18n option.",
+    "bindclosed": "Custom close event emitted by a corpus library component; no built-in component documents bindclosed."
+  },
+  "out-of-scope": {
+    "worklet": {
+      "clause": "RENDER-06",
+      "reason": "Skyline worklet shared/derived values only exist under the Skyline renderer; this suite runs the WebView renderer (RENDER-06)."
+    },
+    "onAccelerometerChange": {
+      "clause": "NET-05",
+      "reason": "Hardware accelerometer sensor; device-only and non-deterministic in simulator CI (NET-05 device profile)."
+    },
+    "startRecord": {
+      "clause": "NET-05",
+      "reason": "Microphone recording on a physical device; deprecated since base library 1.6.0 in favour of RecorderManager (NET-05 device profile)."
+    },
+    "pageJson.navigationBarBackgroundColor": {
+      "clause": "WXSS-08",
+      "reason": "Only colours the native navigation bar; no 3.7.12 runtime getter (getWindowInfo/getAppBaseInfo) exposes the colour (WXSS-08)."
+    },
+    "pageJson.navigationBarTextStyle": {
+      "clause": "WXSS-08",
+      "reason": "Only switches the native navigation-bar text colour; no runtime getter exposes it (WXSS-08)."
+    },
+    "pageJson.backgroundColor": {
+      "clause": "WXSS-08",
+      "reason": "Sets the native page background behind the WebView; no runtime getter exposes it (WXSS-08)."
+    },
+    "pageJson.backgroundTextStyle": {
+      "clause": "WXSS-08",
+      "reason": "Sets the pull-down background text style in host chrome; no runtime getter exposes it (WXSS-08)."
+    },
+    "appJson.sitemapLocation": {
+      "clause": "WXSS-08",
+      "reason": "Points at the sitemap file for WeChat search indexing; the sitemap protocol is retired and no 3.7.12 getter exposes the configured path (WXSS-08)."
+    }
+  }
+}

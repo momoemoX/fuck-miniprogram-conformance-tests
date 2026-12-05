@@ -68,8 +68,35 @@ function directiveClause(name) {
   return null;
 }
 
+// Explicit dispositions outrank the clause/policy judgement: a corpus artifact or a
+// host-injected capability must not fall back to "uncovered" just because no clause
+// mentions it. Out-of-scope dispositions reuse the existing excluded-platform outcome
+// so resolveOutcome keeps a single meaning for "leaves the denominator".
+const dispositions = JSON.parse(
+  fs.readFileSync(path.join(root, "research/usage/dispositions.json"), "utf8"),
+);
+const DISPOSITION_OUTCOME = {
+  "host-injected": "host-injected",
+  "non-standard": "non-standard",
+  "out-of-scope": "excluded-platform",
+};
+const dispositionByName = new Map();
+for (const [section, outcome] of Object.entries(DISPOSITION_OUTCOME)) {
+  for (const [name, entry] of Object.entries(dispositions[section] || {})) {
+    dispositionByName.set(name, {
+      outcome,
+      disposition: section,
+      capability: entry?.capability,
+      clause: entry?.clause,
+      reason: typeof entry === "string" ? entry : entry?.reason,
+    });
+  }
+}
+
 const policy = require("./coverage-policy.json");
 function classify(kind, name, clauses) {
+  const disposition = dispositionByName.get(name);
+  if (disposition) return { ...disposition, clauses };
   for (const outcome of ["interactive-e2e", "excluded-platform"]) {
     if ((policy[outcome][kind] || []).includes(name))
       return { outcome, clauses };
@@ -226,6 +253,12 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       featuresCovered = 0,
       featuresExcluded = 0,
       featuresInteractive = 0,
+      hostInjectedWeight = 0,
+      featuresHostInjected = 0,
+      nonStandardWeight = 0,
+      featuresNonStandard = 0,
+      outOfScopeWeight = 0,
+      featuresOutOfScope = 0,
       staleAnnotations = 0;
     const uncovered = [];
     const records = [];
@@ -233,10 +266,26 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       const weight = entry[weightKey] || 0;
       const usesNow = usesFn ? usesFn(entry) : Boolean(entry.suiteUses);
       if (usesFn && usesNow !== Boolean(entry.suiteUses)) staleAnnotations += 1;
-      const { outcome, clauses } = judgeFn(entry);
+      const { outcome, clauses, disposition } = judgeFn(entry);
+      // Host-injected and non-standard features are neither covered nor in the
+      // in-scope denominator; they are reported in their own buckets.
+      if (outcome === "host-injected") {
+        hostInjectedWeight += weight;
+        featuresHostInjected++;
+        continue;
+      }
+      if (outcome === "non-standard") {
+        nonStandardWeight += weight;
+        featuresNonStandard++;
+        continue;
+      }
       if (outcome === "excluded-platform") {
         excluded += weight;
         featuresExcluded++;
+        if (disposition === "out-of-scope") {
+          outOfScopeWeight += weight;
+          featuresOutOfScope++;
+        }
         continue;
       }
       total += weight;
@@ -349,9 +398,26 @@ function computeWeightedCoverage(ranking, self, evidence = {}) {
       excludedWeight: excluded,
       weightedCoverage: total ? covered / total : 0,
       featuresTotal: (list || []).length,
+      featuresInScope:
+        (list || []).length -
+        featuresExcluded -
+        featuresHostInjected -
+        featuresNonStandard,
       featuresCovered,
       featuresExcluded,
       featuresInteractive,
+      hostInjected: {
+        features: featuresHostInjected,
+        weight: hostInjectedWeight,
+      },
+      nonStandard: {
+        features: featuresNonStandard,
+        weight: nonStandardWeight,
+      },
+      outOfScope: {
+        features: featuresOutOfScope,
+        weight: outOfScopeWeight,
+      },
       uncovered: uncovered
         .sort((a, b) => (b[weightKey] || 0) - (a[weightKey] || 0))
         .slice(0, 25),

@@ -268,8 +268,10 @@ export async function runScenario(
     );
     return image || null;
   };
-  const hit = async (target) =>
-    target.evaluate((el) => {
+  // 命中测试分两步：元素自己的 document 里有没有被挡住，以及主 frame 里有没有别的 frame 的
+  // 覆盖层盖在同一个屏幕点上（宿主把对话框渲染在 iframe 之外时，第二步才会拦截）。
+  const hit = async (target) => {
+    const inDocument = await target.evaluate((el) => {
       const b = el.getBoundingClientRect();
       const point = { x: b.left + b.width / 2, y: b.top + b.height / 2 };
       let top = el.ownerDocument.elementFromPoint(point.x, point.y);
@@ -284,6 +286,23 @@ export async function runScenario(
         Boolean(top?.matches("button,[role=button]") && top.contains(el))
       );
     });
+    if (!inDocument) return false;
+    // 单 frame 宿主、或目标本身就在顶层 frame 时，document 内判断已经足够；只有目标位于
+    // iframe 内才需要问主 frame 有没有别的 frame 的覆盖层盖在同一个屏幕点上。
+    const inTopFrame = await target.evaluate(() => window === window.top);
+    if (surface === page.mainFrame() || inTopFrame) return true;
+    const box = await target.boundingBox();
+    if (!box) return false;
+    const covered = await page.evaluate(
+      ({ x, y }) => {
+        const top = document.elementFromPoint(x, y);
+        if (!top) return false;
+        return !(top.tagName === "IFRAME" || top.tagName === "FRAME");
+      },
+      { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+    );
+    return !covered;
+  };
   const assertSubset = (actual, expected) => {
     for (const [key, value] of Object.entries(expected))
       assert.deepEqual(actual[key], value, key);

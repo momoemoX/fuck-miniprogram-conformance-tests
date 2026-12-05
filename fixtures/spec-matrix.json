@@ -43,7 +43,8 @@
             "app.instance",
             "app.launch-order",
             "app.launch-pages-empty",
-            "app.identity-across-pages"
+            "app.identity-across-pages",
+            "lifecycle-option.app-global-data"
           ],
           "gaps": []
         },
@@ -53,7 +54,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "covered",
-          "contract": "App launch/enter options expose path, query, referrerInfo and numeric scene; in-app page navigation does not fire spurious wx.onAppShow/onAppHide or onPageNotFound. Note: app.foreground-stable-during-navigation and app.page-not-found-not-fired are negative-window assertions (registered in research/quality/weak-cases.json) — 3.7.12 never fires those hooks during in-app navigation, so no fixture-side mutation can falsify them.",
+          "contract": "App launch/enter options expose path, query, referrerInfo and numeric scene; in-app page navigation does not fire spurious wx.onAppShow/onAppHide or onPageNotFound. Note: app.foreground-stable-during-navigation and app.page-not-found-not-fired are negative-window assertions (registered in research/quality/unmutable.json) — 3.7.12 never fires those hooks during in-app navigation, so no fixture-side mutation can falsify them.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.getLaunchOptionsSync.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/life-cycle/wx.getEnterOptionsSync.html",
@@ -102,7 +103,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "covered",
-          "contract": "Navigating or launching to a non-existent route triggers onPageNotFound / wx.onPageNotFound with { path, query, isEntryPage } without corrupting the current page stack, and App.onPageNotFound can recover with a synchronous wx.reLaunch. 3.7.12 reports isEntryPage: false for a cold start through wx.restartMiniProgram. Note: route.page-not-found-in-app-isolation is a negative-window assertion (registered in research/quality/weak-cases.json) — 3.7.12 never fires onPageNotFound for in-app navigation, so no fixture-side mutation can falsify it; real triggers are verified by the three cold-start cases.",
+          "contract": "Navigating or launching to a non-existent route triggers onPageNotFound / wx.onPageNotFound with { path, query, isEntryPage } without corrupting the current page stack, and App.onPageNotFound can recover with a synchronous wx.reLaunch. 3.7.12 reports isEntryPage: false for a cold start through wx.restartMiniProgram. Note: route.page-not-found-in-app-isolation is a negative-window assertion (registered in research/quality/unmutable.json) — 3.7.12 never fires onPageNotFound for in-app navigation, so no fixture-side mutation can falsify it; real triggers are verified by the three cold-start cases.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/base/app/app-event/wx.onPageNotFound.html",
             "https://developers.weixin.qq.com/miniprogram/dev/reference/api/App.html"
@@ -300,7 +301,9 @@
             "lifecycle.failed-navigation-preserves-page",
             "lifecycle.reopen-creates-fresh-page",
             "route.redirect-replaces-top",
-            "navigator.tap-route"
+            "navigator.tap-route",
+            "lifecycle-option.page-on-hide",
+            "lifecycle-option.page-on-unload"
           ],
           "gaps": []
         },
@@ -479,7 +482,8 @@
             "template.branch-initial",
             "template.branch-elif",
             "template.branch-else",
-            "template.branch-reentry"
+            "template.branch-reentry",
+            "alias.else-after-if-elif-chain"
           ],
           "gaps": []
         },
@@ -506,7 +510,8 @@
             "template.loop-regrow",
             "template.loop-nested-scope",
             "template.loop-nested-path",
-            "template.loop-object-keys"
+            "template.loop-object-keys",
+            "alias.for-items-matches-for"
           ],
           "gaps": []
         },
@@ -613,7 +618,9 @@
             "model.child-write-triggers-observers",
             "model.two-children-share-parent-field",
             "model.falsy-boolean-and-empty-string",
-            "model.native-input-binding-sync"
+            "model.native-input-binding-sync",
+            "alias.model-value-parent-update",
+            "alias.model-value-input-writeback"
           ],
           "gaps": []
         },
@@ -623,7 +630,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "setData mutates data synchronously before return, fires render callbacks after DOM commit (including empty patches), snapshots rendered objects against subsequent mutation, supports sibling/nested/array paths, and handles special values predictably.",
+          "contract": "setData mutates data synchronously before return, fires render callbacks after DOM commit (including empty patches), snapshots rendered objects against subsequent mutation, supports sibling/nested/array paths, and handles special values predictably. A setData completion observes the committed view geometry, and Page({data}) defaults are copied per page instance.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/data-updates.html",
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/data-update-strategy.html",
@@ -645,7 +652,9 @@
             "setdata.special-date",
             "setdata.special-arraybuffer",
             "setdata.special-sparse-array",
-            "setdata.large-payload"
+            "setdata.large-payload",
+            "setdata.callback-sees-rendered-geometry",
+            "page.instance-data-isolation"
           ],
           "gaps": []
         },
@@ -796,7 +805,16 @@
             "event.boundary-direct-host",
             "event.boundary-direct-bubble",
             "event.current-target",
-            "event.boundary-dataset"
+            "event.boundary-dataset",
+            "event.bindclick-component-event",
+            "event.bindclose-component-event",
+            "event.bindtouchcancel-component-event",
+            "event.catchtap-stops-tap-bubbling",
+            "event.catchtouchmove-stops-move-bubbling",
+            "event.catchtouchend-stops-end-bubbling",
+            "alias.capture-bind-tap-phase-order",
+            "alias.capture-catch-tap-stops-propagation",
+            "event.catchtouchstart-stops-start-bubbling"
           ],
           "gaps": []
         },
@@ -833,7 +851,9 @@
             "event.mut-bind-stops-same-kind",
             "event.mut-bind-allows-regular-bind",
             "event.mut-bind-and-catch-interaction",
-            "event.capture-bind-and-mut-bind-order"
+            "event.capture-bind-and-mut-bind-order",
+            "event.mut-bind-tap-exclusive",
+            "alias.mut-bind-tap-mutual-exclusion"
           ],
           "gaps": []
         },
@@ -843,7 +863,7 @@
           "priority": "P1",
           "automatable": true,
           "status": "covered",
-          "contract": "capture-catch: stops propagation during the capture phase without affecting bubbling; custom events carry type, timeStamp, target, currentTarget, mark and detail; touch events carry touches/changedTouches whose Touch objects have the documented identifier, pageX/pageY and clientX/clientY (only documented fields are compared, so runtime extras such as the simulator's force do not decide results); a tap is delivered as touchstart, touchend, tap and a long press as touchstart, longpress, touchend.",
+          "contract": "capture-catch: stops propagation during the capture phase without affecting bubbling; custom events carry type, timeStamp, target, currentTarget, mark and detail; touch events carry touches/changedTouches whose Touch objects have the documented identifier, pageX/pageY and clientX/clientY (only documented fields are compared, so runtime extras such as the simulator's force do not decide results); a tap is delivered as touchstart, touchend, tap and a long press as touchstart, longpress, touchend. A slow press on a node without a longpress handler still completes as tap; a bound longpress consumes the trailing tap.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/event-binding.html",
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/event-object.html",
@@ -853,7 +873,8 @@
             "event.capture-catch-stops-capture",
             "event.custom-event-object-fields",
             "event.touch-object-fields",
-            "event.tap-and-longpress-sequence"
+            "event.tap-and-longpress-sequence",
+            "event.longpress-tap-arbitration"
           ],
           "gaps": []
         }
@@ -869,7 +890,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "Component instances isolate data, run created -> attached -> ready -> detached lifetimes, receive pageLifetimes show/hide around route transitions, expose is/id/dataset, and respect selectComponent/selectAllComponents/query scope boundaries.",
+          "contract": "Component instances isolate data, run created -> attached -> ready -> detached lifetimes, receive pageLifetimes show/hide around route transitions, expose is/id/dataset, and respect selectComponent/selectAllComponents/query scope boundaries. Component ready runs after onLoad and the first render and can measure laid-out geometry.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/lifetimes.html",
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/component-tree-visit.html",
@@ -885,7 +906,9 @@
             "component.scope-boundary",
             "component.scoped-query",
             "component.parent-property",
-            "component.detach"
+            "component.detach",
+            "lifecycle-option.component-attached-ready",
+            "component.ready-first-render-geometry"
           ],
           "gaps": []
         },
@@ -1081,7 +1104,7 @@
             "component.group-set-data-applies-each-update"
           ],
           "gaps": [
-            "The documented guarantee (no intermediate state shown) is not distinguishable on the 3.7.12 simulator from either thread or the view-layer frame probe (tools/visual/frames.cjs --mode group-set-data): a WXS change:prop observer sees each intermediate value with and without groupSetData, and even with a 700ms busy-spin between two synchronous setData calls, 3.7.12 defers view paint until the turn finishes (white -> blue for both separateSlow and groupedSlow, never painting the intermediate red frame)."
+            "The documented guarantee (no intermediate state shown) is not distinguishable on the 3.7.12 simulator from either thread or the view-layer frame probe (tools/visual/frames.cjs --mode group-set-data): a WXS change:prop observer sees each intermediate value with and without groupSetData, and even with a 700ms busy-spin between two synchronous setData calls, 3.7.12 defers view paint until the turn finishes (white -> blue for both separateSlow and groupedSlow, never painting the intermediate red frame). Re-probed on 2026-12-04 with tools/visual/frames.cjs --mode group-set-data (.scratch/frames-group-2026-12-04/report.json): separateSawIntermediate=false and groupedSawIntermediate=false, both sequences white -> blue, so the intermediate frame is still unobservable on 3.7.12."
           ]
         },
         {
@@ -1133,7 +1156,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "750rpx equals windowWidth, descendant and class rules apply deterministically, and dynamic class expressions update computed layout.",
+          "contract": "750rpx equals windowWidth, descendant and class rules apply deterministically, and dynamic class expressions update computed layout. rpx conversion is a tokenizer: quoted strings, comments and url() payloads are copied verbatim; only real length tokens become calc(N * var(--fmp-rpx)).",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html",
             "https://developers.weixin.qq.com/miniprogram/dev/framework/view/selector.html"
@@ -1142,7 +1165,8 @@
             "css.rpx-viewport",
             "css.descendant-rule",
             "css.class-rule",
-            "css.dynamic-class"
+            "css.dynamic-class",
+            "css.rpx-tokenizer"
           ],
           "gaps": []
         },
@@ -1245,6 +1269,37 @@
             "https://developers.weixin.qq.com/miniprogram/dev/framework/component-framework/external-classes.html",
             "https://developers.weixin.qq.com/miniprogram/dev/component/form.html"
           ]
+        },
+        {
+          "id": "WXSS-07",
+          "priority": "P2",
+          "automatable": true,
+          "status": "covered",
+          "title": "navigationStyle: custom navigation bar geometry",
+          "contract": "A per-page configuration that sets navigationStyle to custom removes the native navigation bar and keeps only the capsule button in the upper-right corner, so the usable viewport reported by getWindowInfo().windowHeight grows by at least the capsule's own vertical extent, and the capsule rect from getMenuButtonBoundingClientRect() stays inside the viewport. The CSS viewport itself is host-specific (the 3.7.12 simulator does not reclaim the navigation bar height from a 100vh layout probe), so only the documented window metrics are asserted.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/page.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/base/system/wx.getWindowInfo.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/api/ui/menu/wx.getMenuButtonBoundingClientRect.html"
+          ],
+          "cases": [
+            "page-window.custom-navigation-style"
+          ],
+          "gaps": []
+        },
+        {
+          "id": "WXSS-08",
+          "priority": "P2",
+          "automatable": false,
+          "status": "out-of-scope",
+          "title": "Host-chrome page/app configuration (navigation bar colours, page background, sitemap)",
+          "contract": "page.json navigationBarBackgroundColor, navigationBarTextStyle, backgroundColor and backgroundTextStyle only restyle native host chrome, and app.json sitemapLocation only points at the sitemap file whose indexing protocol is retired; the 3.7.12 API surface exposes no runtime getter for any of the five (getWindowInfo and getAppBaseInfo report no navigation-bar colours or sitemap path), so a black-box case cannot observe them. navigationStyle has an observable geometry contract and remains in WXSS-07.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/page.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/reference/configuration/app.html"
+          ],
+          "cases": [],
+          "gaps": []
         }
       ]
     },
@@ -1951,7 +2006,7 @@
           "priority": "P0",
           "automatable": true,
           "status": "covered",
-          "contract": "SelectorQuery supports batched exec ordering, rect/size/dataset/properties/computedStyle/scrollOffset/mark fields, node() (ScrollViewContext/Canvas), context() (VideoContext), selectAll ordering and strict in(component) scope isolation.",
+          "contract": "SelectorQuery supports batched exec ordering, rect/size/dataset/properties/computedStyle/scrollOffset/mark fields, node() (ScrollViewContext/Canvas), context() (VideoContext), selectAll ordering and strict in(component) scope isolation. fields() returns id/dataset/rect/size/properties/computedStyle, and WXML literal dataset values keep their number/boolean types.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/wxml/SelectorQuery.html",
             "https://developers.weixin.qq.com/miniprogram/dev/api/wxml/SelectorQuery.in.html",
@@ -1978,7 +2033,8 @@
             "query.native-properties-dynamic-sync",
             "query.mixed-batch-exec-order",
             "query.scroll-view-horizontal-scroll-to",
-            "query.dataset-order-on-select-all"
+            "query.dataset-order-on-select-all",
+            "query.fields-contract"
           ],
           "gaps": []
         },
@@ -2076,7 +2132,8 @@
             "canvas2d.draw-offscreen-canvas",
             "canvas2d.image-onerror",
             "canvas.pattern-shadow-dash",
-            "canvas.legacy-fill-extent"
+            "canvas.legacy-fill-extent",
+            "canvas.image-data-missing-canvas"
           ],
           "gaps": []
         },
@@ -2102,7 +2159,7 @@
           "title": "Real scrolling, fixed viewport layout and touch gestures",
           "priority": "P1",
           "automatable": "interactive",
-          "status": "missing",
+          "status": "partial",
           "contract": "A fixed fixture keeps exactly the same viewport top after actual 300px page scrolling. pageScrollTo moves content, bottom/pull gestures trigger Page callbacks, swiper emits change/animationfinish with a new index, and movable-view changes both geometry and a touch-sourced event.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/framework/view/wxss.html",
@@ -2112,7 +2169,13 @@
             "https://developers.weixin.qq.com/miniprogram/dev/api/ui/scroll/wx.pageScrollTo.html",
             "https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html"
           ],
-          "cases": [],
+          "cases": [
+            "render.fixed-viewport-invariant",
+            "render.page-scroll-moves-content",
+            "render.swiper-change-and-animationfinish",
+            "render.movable-view-change-event",
+            "render.picker-view-value-no-change"
+          ],
           "interactiveCases": [
             "interactive.viewport.fixed",
             "interactive.page-scroll-to",
@@ -2129,8 +2192,27 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All twelve interactive/cases/d.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group D 12/12, suiteDigest in the report), including movable-view inertia coasting (friction-sourced change), canvas-relative touch x/y, real-keyboard bindinput keyCode, picker-view wheel change and auto-height textarea linechange. Real gestures and real keyboard input still cannot be confirmed in the official 3.7.12 simulator, where synthetic touches do not drive native swiper/scroll-view/picker-view and Element.input() injects values without key events, so official-simulator confirmation remains a platform boundary."
+            "Layer 1 now covers the automatable half (fixed viewport under real page scrolling, pageScrollTo moving content, programmatic swiper change/animationfinish, movable-view geometry plus change detail, and the fact that a programmatic picker-view value update emits no bindchange). Real gestures, inertia and wheel selection remain interactive-only, and 3 of the 12 group-D scenarios cannot be confirmed on the official base library host (pull-down, picker-view.wheel, textarea.linechange)."
           ]
+        },
+        {
+          "id": "RENDER-08",
+          "title": "Computed-style variant matrix for button and form controls",
+          "priority": "P1",
+          "automatable": true,
+          "status": "covered",
+          "contract": "The resolved host box, display, typography, border and color tokens for the default/primary/warn/plain/disabled/mini button and checked/unchecked switch, checkbox, radio and slider match the 3.7.12 simulator through SelectorQuery computedStyle.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/button.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/switch.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/checkbox.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/radio.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/slider.html"
+          ],
+          "cases": [
+            "render.style-matrix"
+          ],
+          "gaps": []
         }
       ]
     },
@@ -2305,7 +2387,12 @@
             "system.can-i-use-forms",
             "theme.listener-and-current-value",
             "system.menu-button-weight-listener",
-            "tabbar.native-controls-roundtrip"
+            "tabbar.native-controls-roundtrip",
+            "settings.auth-shape",
+            "settings.subscriptions-gated",
+            "keyboard.hide-no-focus",
+            "share.show-menu-ok",
+            "device.accelerometer-surface"
           ],
           "gaps": []
         },
@@ -2335,16 +2422,19 @@
           "priority": "P2",
           "automatable": true,
           "status": "partial",
-          "contract": "wx.loadFontFace with a valid font source resolves the success callback then complete, both carrying status \"loaded\" and errMsg \"loadFontFace:ok\", and the fail callback never fires; an invalid/corrupt source resolves fail then complete, both carrying status \"error\" and errMsg \"loadFontFace:fail loadFontFace:fail A network error occurred.\" (official doubled-prefix quirk), and success never fires. Verified with self-contained Data URL sources (supported since 3.7.9) in the core profile against the official 3.7.12 simulator. The network-URL source variant and the global (2.10.0) / desc.scopes (3.7.9) option variants are documented but not yet covered by committed cases.",
+          "contract": "wx.loadFontFace with a valid font source resolves the success callback then complete, both carrying status \"loaded\" and errMsg \"loadFontFace:ok\", and the fail callback never fires; an invalid/corrupt source resolves fail then complete, both carrying status \"error\" and errMsg \"loadFontFace:fail loadFontFace:fail A network error occurred.\" (official doubled-prefix quirk), and success never fires. The success path is verified for a self-contained Data URL source (3.7.9+), a network URL served by tools/http-fixture.mjs, the global option (2.10.0) and desc.scopes (3.7.9); the network/global/desc variants are baselined on the official base library host (secondary host 3.7.0) because the committed 3.7.12 record cannot be re-recorded without an AppID.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/ui/font/wx.loadFontFace.html"
           ],
           "cases": [
             "font.load-face-success",
-            "font.load-face-failure"
+            "font.load-face-failure",
+            "font.load-face-network-url",
+            "font.load-face-global-option",
+            "font.load-face-desc-scopes"
           ],
           "gaps": [
-            "The network-URL source variant and the global (2.10.0) / desc.scopes (3.7.9) options are documented but not covered by committed cases."
+            "The App-level effect of the global option and the skyline scope of desc.scopes are not observable at Layer 1; only option acceptance and the success-path callback contract are covered."
           ]
         }
       ]
@@ -2519,7 +2609,10 @@
             "image.info-local-dimensions",
             "image.compress-local",
             "image.load-error",
-            "audio.web-audio-context-graph"
+            "audio.web-audio-context-graph",
+            "audio.context-surface",
+            "audio.stop-voice-idle",
+            "audio.background-family-idle"
           ],
           "gaps": []
         },
@@ -2543,7 +2636,7 @@
             "input.keyboard-selection-range"
           ],
           "gaps": [
-            "The six interactive checks in pages/input/index that the official automator cannot produce are now exercised by retained Web-host Tier B candidates (baselineConfirmed:false): real keyboard caret placement and collapsed selection (interactive.input.cursor-insert, interactive.input.selected-range), the keyboard confirm key (interactive.input.confirm-key), maxlength=0 under real keystrokes (interactive.input.maxlength-zero), and the two native dialogs (interactive.modal.confirm, interactive.action-sheet.select). The driver presses real key sequences (keys action) and types without re-clicking to preserve the caret, and reads getSelectedTextRange inside bindinput while the field is focused. The official 3.7.12 simulator cannot drive caret/keyboard/native host dialogs, so official-simulator confirmation of these six remains a platform boundary. The other eleven were re-observed on 3.7.12 by tools/devtools/input-profile.cjs and match; fixtures/input-profile-3.7.12.json is the evidence and tools/input-profile-check.cjs keeps it in sync in CI.",
+            "The six interactive checks in pages/input/index that the official automator cannot produce are now exercised by retained Web-host Tier B candidates (baselineConfirmed:false): real keyboard caret placement and collapsed selection (interactive.input.cursor-insert, interactive.input.selected-range), the keyboard confirm key (interactive.input.confirm-key), maxlength=0 under real keystrokes (interactive.input.maxlength-zero), and the two native dialogs (interactive.modal.confirm, interactive.action-sheet.select). The driver presses real key sequences (keys action) and types without re-clicking to preserve the caret, and reads getSelectedTextRange inside bindinput while the field is focused. The official 3.7.12 simulator cannot drive caret/keyboard/native host dialogs, so official-simulator confirmation of these six remains a platform boundary. On 2026-12-04 all six also PASS on the official base library host (secondary host 3.7.0, research/quality/interactive-official-candidate.json: interactive.input.cursor-insert, interactive.input.selected-range, interactive.input.confirm-key, interactive.input.maxlength-zero, interactive.modal.confirm and interactive.action-sheet.select), so they are now corroborated by two independent hosts; only 3.7.12 simulator confirmation is missing. The other eleven were re-observed on 3.7.12 by tools/devtools/input-profile.cjs and match; fixtures/input-profile-3.7.12.json is the evidence and tools/input-profile-check.cjs keeps it in sync in CI.",
             "Verify blur delivery and touch, tap and longpress ordering on a physical device; the simulator ordering is covered by event.tap-and-longpress-sequence (driver profile)."
           ],
           "interactiveCases": [
@@ -2704,7 +2797,8 @@
           "gaps": [
             "All eleven interactive/cases/a.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group A 11/11, suiteDigest in the report); the save-image download scenario approves the host's album authorization dialog through the public allow label before asserting download bytes, and interactive.save-image.deny refuses it through the public deny label and asserts that no download is emitted and the callback is '<api>:fail auth deny'. The official 3.7.12 native authorization dialog sits outside the simulator WebView and cannot be driven by the automator, so official-simulator confirmation of the permission prompt remains a platform boundary. A static wx API mention is not evidence of a rendered or clickable UI.",
             "The 3.7.12 probe resolves previewMedia current=3 with one source successfully. Numeric previewImage.current is a requested Web compatibility extension (official current is a URL string). Neither is claimed as a confirmed 3.7.12 failure contract.",
-            "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed."
+            "In an isolated official 3.7.12 run, saveImageToPhotosAlbum empty and missing paths delivered no callbacks within 3 seconds. Strict fail+complete checks remain selectable web.* contracts and are not baseline-confirmed.",
+            "On 2026-12-04 the official base library host measured interactive group A at 0/11 (research/quality/interactive-official-candidate.json): secondary host does not render the media/file host UIs into the DOM and returns browser temp-file paths instead of wxfile://, so no host available here can corroborate group A."
           ]
         },
         {
@@ -2722,7 +2816,8 @@
           "cases": [
             "open-location.missing-coordinates",
             "open-location.missing-latitude",
-            "open-location.missing-longitude"
+            "open-location.missing-longitude",
+            "map.context-attributes"
           ],
           "interactiveCases": [
             "interactive.chooseLocation.cancel",
@@ -2733,7 +2828,8 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, suiteDigest in the report), using deterministic visible place labels mapped through the retained interactive/web-host-controls.json; map tile fidelity and physical geolocation permissions remain outside this UI contract."
+            "All five interactive/cases/b.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group B 5/5, suiteDigest in the report), using deterministic visible place labels mapped through the retained interactive/web-host-controls.json; map tile fidelity and physical geolocation permissions remain outside this UI contract.",
+            "On 2026-12-04 the official base library host measured interactive group B at 0/5 (research/quality/interactive-official-candidate.json) for the same reason: the location/POI host UI is not in the DOM there."
           ]
         },
         {
@@ -2741,7 +2837,7 @@
           "title": "Modal, feedback mask and five picker modes",
           "priority": "P1",
           "automatable": "interactive",
-          "status": "missing",
+          "status": "partial",
           "contract": "Dialogs and pickers respond to real clicks/typing and unmount with the matching callback result. Masked toast/loading intercept an otherwise working underlying button. Selector/multiSelector/time/date/region return the selected values.",
           "sources": [
             "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showModal.html",
@@ -2750,7 +2846,10 @@
             "https://developers.weixin.qq.com/miniprogram/dev/api/ui/interaction/wx.showLoading.html",
             "https://developers.weixin.qq.com/miniprogram/dev/component/picker.html"
           ],
-          "cases": [],
+          "cases": [
+            "dialog.action-sheet-empty-item-list",
+            "feedback.toast-replaces-loading-callbacks"
+          ],
           "interactiveCases": [
             "interactive.modal.confirm",
             "interactive.modal.cancel",
@@ -2771,8 +2870,25 @@
           ],
           "contractCases": [],
           "gaps": [
-            "All sixteen interactive/cases/c.json scenarios PASS in a retained Web-host candidate run (research/quality/interactive-web-host-candidate.json, group C 16/16, suiteDigest in the report). Layer 1 callback shape checks do not close these interaction gaps, and the native dialogs/pickers sit outside the official simulator WebView, so official-simulator confirmation remains manual."
+            "Layer 1 now covers the callback contract half (showActionSheet with an empty item list delivering fail+complete with a matching errMsg, and the showLoading/showToast/hideToast callback sequence). Real clicks, typing and unmounting remain interactive-only, and 3 of the 16 group-C scenarios cannot be confirmed on the official base library host (action-sheet.cancel, action-sheet.mask, picker.selector).",
+            "On 2026-12-04 a wx.showModal call without title was probed on both hosts (the 3.7.12 simulator and the official base library in a browser): neither throws and neither delivers success, fail or complete within 3 s — the modal renders and waits for interaction — so there is no fail+complete parameter contract to pin and no case was added."
           ]
+        },
+        {
+          "id": "NET-14",
+          "title": "Attribute-driven input focus/blur/confirm contract",
+          "priority": "P1",
+          "automatable": true,
+          "status": "covered",
+          "contract": "focus/blur/confirm delivery and detail fields for input and textarea, including attribute-driven focus and real blur. The automated baseline pins the attribute-driven half: setting the focus attribute delivers a focus event whose detail reports the field's current value and height, and moving the attribute from one field to the next delivers one focus event per newly focused field. Real keyboard blur and the confirm key are drilled by the interactive input profile (NET-04), because the 3.7.12 simulator reports no blur for an attribute-driven focus move.",
+          "sources": [
+            "https://developers.weixin.qq.com/miniprogram/dev/component/input.html",
+            "https://developers.weixin.qq.com/miniprogram/dev/component/textarea.html"
+          ],
+          "cases": [
+            "input.focus-events"
+          ],
+          "gaps": []
         }
       ]
     }

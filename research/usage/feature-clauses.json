@@ -170,6 +170,9 @@
     "canvasToTempFilePath": [
       "RENDER-05"
     ],
+    "canvasGetImageData": [
+      "RENDER-05"
+    ],
     "createOffscreenCanvas": [
       "RENDER-05"
     ],
@@ -385,6 +388,39 @@
       "NET-11"
     ],
     "choosePoi": [
+      "NET-12"
+    ],
+    "getSetting": [
+      "API-05"
+    ],
+    "hideKeyboard": [
+      "API-05"
+    ],
+    "showShareMenu": [
+      "API-05"
+    ],
+    "playBackgroundAudio": [
+      "NET-03"
+    ],
+    "pauseBackgroundAudio": [
+      "NET-03"
+    ],
+    "seekBackgroundAudio": [
+      "NET-03"
+    ],
+    "stopBackgroundAudio": [
+      "NET-03"
+    ],
+    "getBackgroundAudioPlayerState": [
+      "NET-03"
+    ],
+    "createAudioContext": [
+      "NET-03"
+    ],
+    "stopVoice": [
+      "NET-03"
+    ],
+    "createMapContext": [
       "NET-12"
     ]
   },
@@ -610,12 +646,15 @@
       "NET-04"
     ],
     "bindfocus": [
-      "NET-04"
+      "NET-14"
     ],
     "bindblur": [
       "NET-04"
     ],
     "catchtap": [
+      "EVT-01"
+    ],
+    "catchtouchstart": [
       "EVT-01"
     ],
     "catchtouchmove": [
@@ -822,7 +861,9 @@
       "MOD-04"
     ],
     "appJson.debug": [],
-    "appJson.sitemapLocation": [],
+    "appJson.sitemapLocation": [
+      "WXSS-08"
+    ],
     "appJson.embeddedAppIdList": [],
     "pageJson.usingComponents": [
       "MOD-05"
@@ -832,6 +873,18 @@
     ],
     "pageJson.navigationBarTitleText": [
       "API-05"
+    ],
+    "pageJson.navigationBarBackgroundColor": [
+      "WXSS-08"
+    ],
+    "pageJson.navigationBarTextStyle": [
+      "WXSS-08"
+    ],
+    "pageJson.backgroundColor": [
+      "WXSS-08"
+    ],
+    "pageJson.backgroundTextStyle": [
+      "WXSS-08"
     ],
     "pageJson.enablePullDownRefresh": [
       "ROUTE-06"

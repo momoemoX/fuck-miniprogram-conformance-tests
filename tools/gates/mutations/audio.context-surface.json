@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/legacy-audio.wxml",
+  "find": "<view wx:if=\"{{legacyAudioMounted}}\" id=\"legacy-audio-fixture\">",
+  "replace": "<view wx:if=\"{{false}}\" id=\"legacy-audio-fixture\">",
+  "why": "Disabling the legacy audio fixture means the case's wait for #legacy-audio-fixture times out, so audio.context-surface FAILs while the sentinel stays green."
+}

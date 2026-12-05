@@ -1,0 +1,6 @@
+{
+  "generatedAt": "2026-12-04",
+  "method": "Compared every committed reference in fixtures/visual/ against the computed styles the 3.7.12 baseline records for the same cell. A reference colour that sits within 8/255 of a baseline colour but is not equal to it is a recording drift: the raster and the DOM disagree inside one host, so at least one of the two is not what the base library painted.",
+  "entries": [],
+  "resolvedNote": "The 22 references that carried the drifted brand green were all replaced on 2026-12-04 by captures from the official base library (secondary host, 3.7.0, Chromium, sRGB), which do not drift. The ledger stays empty and tools/visual/reference-drift.cjs keeps watching for new drift."
+}

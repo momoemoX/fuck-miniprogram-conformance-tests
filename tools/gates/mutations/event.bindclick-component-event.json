@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "bindclick=\"__sweepClickOuter\"",
+  "replace": "bindtap=\"__sweepClickOuter\"",
+  "why": "把组件自定义事件名换成 tap 后，冒泡轮次里外层不再收到 click 记录。"
+}

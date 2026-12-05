@@ -1,0 +1,3 @@
+<!-- Fixture for cases/page-window-options.js. The 100vh box measures the viewport the host
+     gives this page from layout, independently of wx.getWindowInfo(). -->
+<view id="viewport-probe" style="height:100vh"/>

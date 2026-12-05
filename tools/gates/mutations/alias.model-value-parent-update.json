@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "id=\"alias-model-mirror\" data-value=\"{{aliasText}}\"",
+  "replace": "id=\"alias-model-mirror\" data-value=\"static\"",
+  "why": "镜像节点不再跟随绑定值，父级更新后镜像断言失效。"
+}

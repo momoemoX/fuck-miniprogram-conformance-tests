@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "mut-bind:tap=\"__sweepMutInner\"",
+  "replace": "bindtap=\"__sweepMutInner\"",
+  "why": "互斥绑定退化为普通绑定后，外层 mut-bind 也会触发。"
+}

@@ -1,0 +1,3 @@
+<wxs module="token" src="./token.wxs"/>
+<!-- 10rpx is the unconverted starting width; the case reads the 140rpx setStyle result. -->
+<view id="rpx-token-wxs" probe="{{step}}" change:probe="{{token.onStep}}" style="width:10rpx;height:2px"/>

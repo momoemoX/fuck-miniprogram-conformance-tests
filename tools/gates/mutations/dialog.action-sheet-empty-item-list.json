@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/dialog-fixtures.js",
+  "find": "itemList: []",
+  "replace": "itemList: [\"only\"]",
+  "why": "A non-empty item list no longer takes the documented failure path."
+}

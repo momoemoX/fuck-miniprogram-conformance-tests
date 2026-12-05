@@ -21,6 +21,7 @@ Do **not** invent arbitrary test counts or pad the suite with generic Web/DOM/HT
    - Use `waitUntil` from `cases/support.js` instead of fixed `delay()` for positive observations.
    - For real touch input, use `drive()` from `cases/driver.js` on a page-level element and guard the case with `driverEnabled()`; cases that must restart the mini program belong in `COLD_START_CHECKS` in `tools/devtools/run.cjs` with a verifier in `cases/cold-start.js`.
    - Never rely on static `require()` literals pointing to non-existent files (DevTools static bundling will fail).
+   - Prefix every top-level plain `const` in a `cases/*.js` module with a module-unique name. The official DevTools bundler merges module scope: `cases/lifecycle-option-keys.js` declaring plain `ROUTE` / `URL` / `COMPONENT_IS` made the suite page lose every custom method (`run`/`runSelected` disappeared) and `tools/devtools/run.cjs` hung polling for a report that never arrived; prefixing them fixed it. Destructured `require` results (`const { update } = require("./support")`) are unaffected.
 3. **Verify against the official 3.7.12 baseline**:
    - Run `node tools/devtools/run.cjs --appid <AppID> --out /tmp/core.json` (and `--fixtures` with `tools/http-fixture.mjs` + `tools/socket/echo.cjs` for full baseline).
    - Never commit a private AppID anywhere in the repository (`project.config.json` must remain `"touristappid"`).

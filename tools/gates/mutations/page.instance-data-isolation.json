@@ -1,0 +1,6 @@
+{
+  "file": "pages/instance/index.js",
+  "find": "Page({\n  data: {\n    nested: { value: \"seed\" },\n  },\n});",
+  "replace": "const shared = { value: \"seed\" };\nPage({\n  data: { nested: { value: \"seed\" } },\n  onLoad() {\n    this.setData({ nested: shared });\n  },\n});",
+  "why": "Both page instances now install the same module-level nested object after their per-instance clone, so mutating the first instance leaks into the second; page.instance-data-isolation fails while the sentinel stays green."
+}

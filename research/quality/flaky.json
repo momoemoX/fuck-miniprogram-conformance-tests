@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T04:56:47.000Z",
+  "generatedAt": "2026-12-04T15:39:25.954Z",
   "method": "Two consecutive complete 740-case full-suite runs (739 default cases with both network fixtures tools/http-fixture.mjs on 8123 and tools/socket/echo.cjs on 8124 + driver & cold-start profiles via tools/devtools/run.cjs --fixtures --chunk-size 150, plus 1 native-tabbar profile case tabbar.native-controls-roundtrip via --profile native-tabbar), base library 3.7.12.",
   "runs": [
     {
@@ -43,5 +43,68 @@
   "unmeasured": {
     "reason": "All 740 committed cases measured across both complete passes with 0 diffs.",
     "count": 0
+  },
+  "secondaryHostRuns": {
+    "host": "secondary host (official base library 3.7.0 in Chromium)",
+    "method": "node <secondary-host-runner> run --ids <the 10 ids added on 2026-12-04> --secondary-host-cwd /tmp/secondary-host-run, three consecutive runs",
+    "ids": [
+      "render.fixed-viewport-invariant",
+      "render.page-scroll-moves-content",
+      "render.swiper-change-and-animationfinish",
+      "render.movable-view-change-event",
+      "render.picker-view-value-no-change",
+      "dialog.action-sheet-empty-item-list",
+      "feedback.toast-replaces-loading-callbacks",
+      "font.load-face-network-url",
+      "font.load-face-global-option",
+      "font.load-face-desc-scopes"
+    ],
+    "runs": [
+      {
+        "report": ".scratch/secondary-host-newids-run1.json",
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "outcome": "complete: 10/10 passed"
+      },
+      {
+        "report": ".scratch/secondary-host-newids-run2.json",
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "outcome": "complete: 10/10 passed"
+      },
+      {
+        "report": ".scratch/secondary-host-newids-run3.json",
+        "executed": 10,
+        "passed": 10,
+        "failed": 0,
+        "outcome": "complete: 10/10 passed"
+      }
+    ],
+    "note": "Stability of the 2026-12-04 ids on the official-base-library host only; it does not re-claim 3.7.12 simulator stability, which stays as measured in runs above."
+  },
+  "devtoolsGate": {
+    "date": "2026-12-04",
+    "baseLibrary": "3.7.12",
+    "method": "node tools/gates/verify.cjs --ids <10 ids> --skip-mutation --appid <appid> --fixtures, then --mutation-only for the 8 ids that carry a mutation",
+    "ids": [
+      "render.fixed-viewport-invariant",
+      "render.page-scroll-moves-content",
+      "render.swiper-change-and-animationfinish",
+      "render.movable-view-change-event",
+      "render.picker-view-value-no-change",
+      "dialog.action-sheet-empty-item-list",
+      "feedback.toast-replaces-loading-callbacks",
+      "font.load-face-network-url",
+      "font.load-face-global-option",
+      "font.load-face-desc-scopes"
+    ],
+    "stability": "pass",
+    "mutation": "8 caught of 8",
+    "logs": [
+      ".scratch/gate-newids-stability.log",
+      ".scratch/gate-newids-mutation.log"
+    ]
   }
 }

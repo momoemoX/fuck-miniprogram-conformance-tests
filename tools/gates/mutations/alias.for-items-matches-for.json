@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "wx:for-items=\"{{aliasItems}}\"",
+  "replace": "wx:for-items=\"{{aliasItemsMissing}}\"",
+  "why": "wx:for-items 指向不存在的字段，列表不再渲染。"
+}

@@ -41,8 +41,21 @@ console.log("usage-coverage: repos scanned " + summary.reposScanned);
 for (const key of ["api", "components", "framework"]) {
   const category = summary[key];
   console.log(
-    `usage-coverage: ${key} ${pct(category.weightedCoverage)}% (${category.featuresCovered}/${category.featuresTotal - category.featuresExcluded} in-scope features; ${category.featuresInteractive} interactive-e2e; ${category.featuresExcluded} excluded-platform)`,
+    `usage-coverage: ${key} ${pct(category.weightedCoverage)}% (${category.featuresCovered}/${category.featuresInScope} in-scope features; ${category.featuresInteractive} interactive-e2e; ${category.featuresExcluded} excluded-platform; ${category.hostInjected.features} host-injected; ${category.nonStandard.features} non-standard; ${category.outOfScope.features} out-of-scope)`,
   );
+}
+for (const key of ["api", "components", "framework"]) {
+  const category = summary[key];
+  for (const [label, bucket] of [
+    ["host-injected", category.hostInjected],
+    ["non-standard", category.nonStandard],
+    ["out-of-scope", category.outOfScope],
+  ]) {
+    if (!bucket.features) continue;
+    console.log(
+      `usage-coverage: ${key} ${label} ${bucket.features} feature(s), ${Math.round(bucket.weight * 10) / 10} usage weight (not in the in-scope denominator)`,
+    );
+  }
 }
 for (const [key, layer] of Object.entries(summary.dimensions)) {
   console.log(
@@ -76,17 +89,17 @@ if (process.argv.includes("--write") && !Object.values(evidence).some(Boolean)) 
     "## Weighted coverage",
     "",
     "Recomputed by `node tools/usage-coverage.cjs` from ranking.json and a fresh repository scan.",
-    "Only `excluded-platform` leaves the denominator. `interactive-e2e` always stays in it.",
+    "Excluded-platform, out-of-scope, non-standard and host-injected features leave the in-scope denominator; host-injected capabilities are reported separately and never count as covered. `interactive-e2e` always stays in the denominator.",
     "Layer 1 is the suite baseline unless `--semantic-report` supplies candidate results. Layers 2 and 3 require candidate reports; missing evidence counts as uncovered.",
     "Interactive features require Layer 3 and their mapped Layer 1 parameter contracts; components with visual references additionally require every Layer 2 reference. Other features require Layer 1.",
     "",
-    "| Category | Weighted coverage | Covered / in-scope features | interactive-e2e | excluded-platform |",
-    "| --- | ---: | ---: | ---: | ---: |",
+    "| Category | Weighted coverage | Covered / in-scope features | interactive-e2e | excluded-platform | host-injected | non-standard | out-of-scope |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
   ];
   for (const key of ["api", "components", "framework"]) {
     const c = summary[key];
     lines.push(
-      `| ${key} | ${pct(c.weightedCoverage)}% | ${c.featuresCovered}/${c.featuresTotal - c.featuresExcluded} | ${c.featuresInteractive} | ${c.featuresExcluded} |`,
+      `| ${key} | ${pct(c.weightedCoverage)}% | ${c.featuresCovered}/${c.featuresInScope} | ${c.featuresInteractive} | ${c.featuresExcluded} | ${c.hostInjected.features} | ${c.nonStandard.features} | ${c.outOfScope.features} |`,
     );
   }
   lines.push(

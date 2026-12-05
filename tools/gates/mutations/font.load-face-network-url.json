@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/font-face.js",
+  "find": "\"/font.ttf\"",
+  "replace": "\"/font-missing.ttf\"",
+  "why": "The fixture server has no /font-missing.ttf route, so the network-URL source 404s and loadFontFace resolves fail instead of success."
+}

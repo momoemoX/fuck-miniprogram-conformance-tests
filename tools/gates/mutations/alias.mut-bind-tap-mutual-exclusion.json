@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "mut-bind:tap=\"__aliasMutOuter\"",
+  "replace": "bind:tap=\"__aliasMutOuter\"",
+  "why": "外层互斥绑定退化为普通绑定，互斥断言失效。"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/font-face.js",
+  "find": "base64,AAEAAA",
+  "replace": "base64,//////",
+  "why": "Corrupting the TTF magic in the Data URL makes the desc.scopes source unloadable, so the case flips to the fail path."
+}

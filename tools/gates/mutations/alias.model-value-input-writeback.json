@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "model:value=\"{{aliasText}}\"",
+  "replace": "value=\"{{aliasText}}\"",
+  "why": "双向绑定退化为单向，输入不再回写数据。"
+}

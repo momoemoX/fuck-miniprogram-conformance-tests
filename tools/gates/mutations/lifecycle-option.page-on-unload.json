@@ -1,0 +1,6 @@
+{
+  "file": "pages/option-keys/index.js",
+  "find": "note(this, \"unload\", arguments);",
+  "replace": "note(this, \"unload\", arguments);\n    note(this, \"unload\", arguments);",
+  "why": "onUnload 记录两次，用例的「恰好一次」断言失效。"
+}

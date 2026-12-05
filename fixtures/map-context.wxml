@@ -1,0 +1,10 @@
+<!-- <map> context fixture for cases/map-context.js.
+
+     Included once by pages/suite/index.wxml; the map mounts through the page data flag
+     mapContextMounted so runSelected and arbitrary case order never leak state.
+     createMapContext("map-ctx", page) then reads the documented centre/scale through
+     getCenterLocation/getScale. Contract: research/contracts/component/map.json
+     (latitude/longitude required; scale 3-20). -->
+<view wx:if="{{mapContextMounted}}" id="map-context-fixture">
+  <map id="map-ctx" latitude="23.1291" longitude="113.2644" scale="14" style="width:120px;height:120px"/>
+</view>

@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "current=\"{{renderSwiperCurrent}}\"",
+  "replace": "current=\"{{0}}\"",
+  "why": "A swiper whose current is frozen never changes, so neither change nor animationfinish fires."
+}

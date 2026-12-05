@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/wxml-alias-directives.wxml",
+  "find": "capture-catch:tap=\"__aliasStopCatchOuter\"",
+  "replace": "capture-bind:tap=\"__aliasStopCatchOuter\"",
+  "why": "capture-catch 退化为 capture-bind 后不再阻止传播。"
+}

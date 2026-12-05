@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22",
+  "generatedAt": "2026-12-05",
   "method": "Reviewed every case that has no tools/gates/mutations/<id>.json after the 2026-11-22 backfill. A case belongs here only when no single-file change under components/, fixtures/, pages/ or app.json/app.wxss can flip its assertion, which is the mutation format the gate supports. Cases that merely lacked a mutation were given one instead.",
   "cases": [
     {
@@ -157,6 +157,58 @@
     {
       "id": "picker-view.mount-no-change",
       "reason": "Asserts the absence of a user-interaction event: picker-view must emit no bindchange while passively mounting with an in-range value. The fixture is passive markup only, and no single-file edit under components/, fixtures/, pages/ can make the official runtime emit change without user scrolling (an indicator-height mismatch was tried at the gate and left the case green). Flipping the assertion would require fabricating events in the observation handler, which the mutation format forbids."
+    },
+    {
+      "id": "render.picker-view-value-no-change",
+      "reason": "The case asserts that a programmatic picker-view value update emits no bindchange. No single-file change can make the official base library emit one: freezing the value, rebinding the handler or unmounting the fixture all keep the observed count at zero, so the observation is a property of the base library rather than of a repository fixture."
+    },
+    {
+      "id": "feedback.toast-replaces-loading-callbacks",
+      "reason": "The case only compares wx.showLoading / showToast / hideToast callback errMsg strings; no repository fixture participates in the delivery path, so no mutation target exists."
+    },
+    {
+      "id": "app.foreground-stable-during-navigation",
+      "reason": "Negative-window assertion: the case only asserts the absence of app show/hide events during in-app navigation (negative window), and the runtime never fires those hooks, so no fixture-side mutation can flip the result Measured on the gate: the app.js mutation still passed, so no single-file fixture change can flip it."
+    },
+    {
+      "id": "app.page-not-found-not-fired",
+      "reason": "Negative-window assertion: the case only asserts that App.onPageNotFound stays empty after a failed navigateTo (negative assertion); 3.7.12 fires neither the App nor the wx not-found hook, so the mirrored-recording mutation still passes Measured on the gate: the app.js mutation still passed, so no single-file fixture change can flip it."
+    },
+    {
+      "id": "route.page-not-found-in-app-isolation",
+      "reason": "Negative-window assertion: every observed delta is a negative assertion (no not-found events, failed route callbacks only); making App.onPageNotFound recover unconditionally still passes because the runtime never fires the hook for undeclared routes Measured on the gate: the app.js mutation still passed, so no single-file fixture change can flip it."
+    },
+    {
+      "id": "settings.auth-shape",
+      "reason": "Probes wx.getSetting return shape with no repository fixture or page data; the behaviour lives in the external base library."
+    },
+    {
+      "id": "settings.subscriptions-gated",
+      "reason": "Depends only on wx.getSetting with/without withSubscriptions; no project file participates in the returned subscriptionsSetting shape."
+    },
+    {
+      "id": "keyboard.hide-no-focus",
+      "reason": "Calls wx.hideKeyboard with no focused input and reads its callback order; no fixture or page data decides the base-library surface."
+    },
+    {
+      "id": "audio.stop-voice-idle",
+      "reason": "Calls wx.stopVoice on an idle voice session; no repository fixture participates in the callback contract."
+    },
+    {
+      "id": "audio.background-family-idle",
+      "reason": "Calls the deprecated global background-audio APIs with inline arguments; the legacy <audio> fixture is not used by these calls and no mutable project file decides their results."
+    },
+    {
+      "id": "share.show-menu-ok",
+      "reason": "Calls wx.showShareMenu/hideShareMenu with inline arguments; the state lives in the base library, not a mutable fixture."
+    },
+    {
+      "id": "device.accelerometer-surface",
+      "reason": "Registers/removes an accelerometer listener without a sensor sample; no project file participates in the start/stop/off surface."
+    },
+    {
+      "id": "canvas.image-data-missing-canvas",
+      "reason": "Calls canvasGetImageData with a missing inline canvas id; no canvas fixture or page data is involved in the failure."
     }
   ],
   "contractCases": [

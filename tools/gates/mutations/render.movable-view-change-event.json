@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/controls.wxml",
+  "find": "bindchange=\"onMovableViewChange\"",
+  "replace": "bindtouchstart=\"onMovableViewChange\"",
+  "why": "Binding the handler to touchstart instead of change means a programmatic move delivers no change event."
+}

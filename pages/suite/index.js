@@ -62,6 +62,11 @@ const { idiomsView } = require("../../cases/idioms-view");
 const { idiomsComposition } = require("../../cases/idioms-composition");
 const { idiomsStyling } = require("../../cases/idioms-styling");
 const { apiLongtail } = require("../../cases/api-longtail");
+const { fontFaceOptions } = require("../../cases/font-face-options");
+const { eventBindingSweep } = require("../../cases/event-binding-sweep");
+const { wxmlAliasDirectives } = require("../../cases/wxml-alias-directives");
+const { lifecycleOptionKeys } = require("../../cases/lifecycle-option-keys");
+const { pageWindowOptions } = require("../../cases/page-window-options");
 const { httpErrors } = require("../../cases/http-errors");
 const { uploadAdvanced } = require("../../cases/upload-advanced");
 const { downloadAdvanced } = require("../../cases/download-advanced");
@@ -74,6 +79,21 @@ const { mediaBoundaries, videoBoundaries } = require("../../cases/media-boundari
 const { tabbarNative } = require("../../cases/tabbar-native");
 const { systemListeners } = require("../../cases/system-listeners");
 const { interactiveErrors, strictInteractiveErrors } = require("../../cases/interactive-errors");
+const { renderGesture } = require("../../cases/render-gesture");
+const { dialogFeedback } = require("../../cases/dialog-feedback");
+const { timingContract } = require("../../cases/timing-contract");
+const { instanceDataIsolation } = require("../../cases/instance-data-isolation");
+const { queryFields } = require("../../cases/query-fields");
+const { renderMatrix } = require("../../cases/render-matrix");
+const { rpxTokenizer } = require("../../cases/rpx-tokenizer");
+const { longpressTap } = require("../../cases/longpress-tap");
+const { settings } = require("../../cases/settings");
+const { keyboard } = require("../../cases/keyboard");
+const { legacyAudio } = require("../../cases/legacy-audio");
+const { mapContext } = require("../../cases/map-context");
+const { shareMenu } = require("../../cases/share-menu");
+const { deviceSurface } = require("../../cases/device-surface");
+const { canvasImageData } = require("../../cases/canvas-image-data");
 const config = require("../../suite-config");
 
 // Fails fast when the primitives every case depends on are unavailable.
@@ -93,6 +113,14 @@ async function preflight(page) {
 Page({
   data: {
     preflight: false,
+    callbackWidth: 10,
+    styleMatrixMounted: false,
+    rpxTokenMounted: false,
+    rpxTokenStep: 1,
+    rpxTokenDynamic: "",
+    longpressTapMounted: false,
+    legacyAudioMounted: false,
+    mapContextMounted: false,
     wxsResponderMounted: false,
     wxsResponderStep: 1,
     wxsResponderPayload: null,
@@ -152,6 +180,10 @@ Page({
     scrollOffsetTarget: "",
     watchedTop: "1500px",
     ioMounted: false,
+    gestureMounted: false,
+    fixedTop: 40,
+    contentTop: 400,
+    renderSwiperCurrent: 0,
     ioTargetLeft: 20,
     ioMultiMounted: false,
     globalMounted: false,
@@ -290,10 +322,16 @@ Page({
       await formats(check);
       await platform(check);
       await mediaBoundaries(this, check);
+      await legacyAudio(this, check);
+      await mapContext(this, check);
       await interactiveErrors(check);
       await extended(this, check);
       await system(check);
+      await settings(check);
+      await keyboard(check);
+      await shareMenu(check);
       await systemListeners(this, check);
+      await deviceSurface(check);
       await componentCatalog(this, check);
       await promiseContract(check);
       await wxsResponder(this, check);
@@ -309,13 +347,16 @@ Page({
       await routerContract(this, check);
       await wxsEvents(this, check);
       await eventObject(this, check);
+      await longpressTap(this, check);
       await componentLifetimes(this, check);
       await styleContract(this, check);
+      await rpxTokenizer(this, check);
       await controlsDriver(this, check);
       await controlsSwiperScroll(this, check);
       await controlsInputs(this, check);
       await richAndFiles(this, check, config.fixtureUrl);
       await canvasLongtail(this, check);
+      await canvasImageData(check);
       await runtimeLimits(this, check);
       if (config.fixtureUrl) await videoBoundaries(this, config.fixtureUrl, check);
       if (config.socketUrl) await sockets(config.socketUrl, check);
@@ -331,11 +372,22 @@ Page({
       await idiomsComposition(this, check);
       await idiomsStyling(this, check);
       await apiLongtail(this, config, check);
+      await fontFaceOptions(config, check);
+      await eventBindingSweep(this, check);
+      await wxmlAliasDirectives(this, check);
+      await lifecycleOptionKeys(this, check);
+      await pageWindowOptions(this, check);
       // Profile-only cases: the native tabBar APIs need an app without a custom tabBar,
       // so they are registered only for the project copy built by --profile native-tabbar.
       if (config.profile === "native-tabbar") await tabbarNative(this, check);
       // Destructive-stack reLaunch cases replace this page instance with a fresh
       // pages/suite/index, so they MUST run last after every case that uses `this`.
+      await timingContract(this, check);
+      await instanceDataIsolation(check);
+      await queryFields(check);
+      await renderMatrix(this, check);
+      await renderGesture(this, check);
+      await dialogFeedback(check);
       await reLaunchBoundaries(check);
       if (strictWebContracts) {
         await strictInteractiveErrors(check);
@@ -377,6 +429,7 @@ Page({
 
   onLoad(options) {
     this.entryOptions = options || {};
+    this.__onLoadRan = true;
     const app = getApp();
     if (app && app.bootTrace) app.bootTrace.push("page.load");
   },
@@ -603,6 +656,15 @@ Page({
     const value = event.detail.value;
     if (this.controlGroupTrace) this.controlGroupTrace.push(Array.isArray(value) ? value.slice() : value);
   },
+  onRenderSwiperChange(event) {
+    (this.renderSwiperTrace || (this.renderSwiperTrace = [])).push({ kind: "change", ...event.detail });
+  },
+  onRenderSwiperFinish(event) {
+    (this.renderSwiperTrace || (this.renderSwiperTrace = [])).push({ kind: "animationfinish", ...event.detail });
+  },
+  onMovableViewChange(event) {
+    (this.movableTrace || (this.movableTrace = [])).push(event.detail);
+  },
   onPickerViewChange(event) {
     if (this.pickerViewTrace) this.pickerViewTrace.push(event.detail.value);
   },
@@ -634,7 +696,14 @@ Page({
     if (this.inputTrace) this.inputTrace.push({ confirm: event.detail.value });
   },
   onNativeInputBlur(event) {
-    if (this.inputTrace) this.inputTrace.push({ blur: true, hasHeight: event.detail && event.detail.height !== undefined });
+    const detail = event.detail || {};
+    if (this.inputTrace)
+      this.inputTrace.push({
+        blur: true,
+        hasHeight: detail.height !== undefined,
+        value: detail.value,
+        height: detail.height,
+      });
   },
   onNativeTextareaInput(event) {
     if (this.textareaTrace) this.textareaTrace.push({ value: event.detail.value, cursor: event.detail.cursor });
@@ -670,6 +739,18 @@ Page({
     this.trace = [];
     this.selectComponent(selector).announce();
     return this.trace.slice();
+  },
+
+  onTapOnlyTap(event) {
+    (this.longpressTrace || (this.longpressTrace = [])).push(event.type);
+  },
+
+  onLongpressBoundTap(event) {
+    (this.longpressTrace || (this.longpressTrace = [])).push(event.type);
+  },
+
+  onLongpressBound(event) {
+    (this.longpressTrace || (this.longpressTrace = [])).push(event.type);
   },
 
   savePayload(event) {

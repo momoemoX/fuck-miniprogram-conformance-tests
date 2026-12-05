@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "position:fixed;top:{{fixedTop}}px",
+  "replace": "position:absolute;top:{{fixedTop}}px",
+  "why": "A fixed probe that becomes absolute scrolls with the page, so the invariant no longer holds."
+}

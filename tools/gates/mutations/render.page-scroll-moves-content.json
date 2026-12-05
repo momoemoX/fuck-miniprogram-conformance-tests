@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "position:absolute;top:{{contentTop}}px",
+  "replace": "position:fixed;top:0",
+  "why": "A content probe pinned to the viewport no longer moves when the page scrolls."
+}

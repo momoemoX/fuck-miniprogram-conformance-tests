@@ -1,0 +1,328 @@
+{
+  "generatedAt": "2026-12-04T14:31:54.055Z",
+  "host": "secondary host (official base library 3.7.0 in Chromium)",
+  "adapter": "external secondary-host adapter",
+  "driver": "tools/interactive/driver.mjs (cross-frame hit test)",
+  "summary": {
+    "passed": 26,
+    "total": 48,
+    "byGroup": {
+      "A": {
+        "passed": 0,
+        "total": 11
+      },
+      "B": {
+        "passed": 0,
+        "total": 5
+      },
+      "C": {
+        "passed": 13,
+        "total": 16
+      },
+      "D": {
+        "passed": 13,
+        "total": 16
+      }
+    },
+    "byClassification": {
+      "host-media-rendering": 3,
+      "host-temp-file-path": 4,
+      "host-file-chooser": 1,
+      "host-ui-not-in-dom": 9,
+      "other": 1,
+      "behaviour-differs-from-web-host": 1,
+      "cdp-input-or-base-library-event": 3
+    }
+  },
+  "note": "Groups C (modal/feedback/picker) and D (scrolling/gestures) are corroborated at 13/16 each. Groups A (media/file UI) and B (location/POI UI) cannot be corroborated on this host: secondary host does not render those host UIs into the DOM and returns browser temp-file paths instead of wxfile://. The driver hit test now also asks the top frame, because secondary host renders dialogs outside the page iframe.",
+  "cases": [
+    {
+      "id": "interactive.preview-image.url",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-media-rendering"
+    },
+    {
+      "id": "interactive.preview-image.index",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-media-rendering"
+    },
+    {
+      "id": "interactive.preview-image.local",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-temp-file-path"
+    },
+    {
+      "id": "interactive.preview-media.mixed",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-media-rendering"
+    },
+    {
+      "id": "interactive.chooseImage.file-loop",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-temp-file-path"
+    },
+    {
+      "id": "interactive.chooseMedia.file-loop",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-temp-file-path"
+    },
+    {
+      "id": "interactive.chooseVideo.file-loop",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-temp-file-path"
+    },
+    {
+      "id": "interactive.chooseMessageFile.file-loop",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-file-chooser"
+    },
+    {
+      "id": "interactive.save-image.download",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.save-image.deny",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.open-document.close",
+      "group": "A",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.chooseLocation.cancel",
+      "group": "B",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.chooseLocation.confirm",
+      "group": "B",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.choosePoi.cancel",
+      "group": "B",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.choosePoi.confirm",
+      "group": "B",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.open-location.close",
+      "group": "B",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.modal.confirm",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.modal.cancel",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.modal.editable",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.action-sheet.select",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.action-sheet.cancel",
+      "group": "C",
+      "status": "FAIL",
+      "classification": "host-ui-not-in-dom"
+    },
+    {
+      "id": "interactive.action-sheet.mask",
+      "group": "C",
+      "status": "FAIL",
+      "classification": "other"
+    },
+    {
+      "id": "interactive.showToast.mask",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.showLoading.mask",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.picker.selector",
+      "group": "C",
+      "status": "FAIL",
+      "classification": "behaviour-differs-from-web-host"
+    },
+    {
+      "id": "interactive.picker.multiSelector",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.picker.time",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.picker.date",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.picker.region",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.modal.backdrop",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.showToast.auto-hide",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.feedback.exclusive",
+      "group": "C",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.viewport.fixed",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.page-scroll-to",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.reach-bottom",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.pull-down",
+      "group": "D",
+      "status": "FAIL",
+      "classification": "cdp-input-or-base-library-event"
+    },
+    {
+      "id": "interactive.swiper.drag",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.movable.drag",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.scroll-view.wheel",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.movable.inertia",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.canvas.touch-xy",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.input.keyboard-keycode",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.input.cursor-insert",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.input.selected-range",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.input.confirm-key",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.input.maxlength-zero",
+      "group": "D",
+      "status": "PASS",
+      "classification": null
+    },
+    {
+      "id": "interactive.picker-view.wheel",
+      "group": "D",
+      "status": "FAIL",
+      "classification": "cdp-input-or-base-library-event"
+    },
+    {
+      "id": "interactive.textarea.linechange",
+      "group": "D",
+      "status": "FAIL",
+      "classification": "cdp-input-or-base-library-event"
+    }
+  ]
+}

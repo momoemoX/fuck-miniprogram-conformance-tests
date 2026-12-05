@@ -1,0 +1,6 @@
+{
+  "file": "pages/option-keys/index.js",
+  "find": "this.globalDataRef = getApp().globalData;",
+  "replace": "this.globalDataRef = Object.assign({}, getApp().globalData);",
+  "why": "页面不再持有 App 的同一个 globalData 对象，跨页同一性断言失效。"
+}

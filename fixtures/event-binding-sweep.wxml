@@ -1,0 +1,66 @@
+<!-- Event-binding sweep fixtures for cases/event-binding-sweep.js.
+
+     Included once by pages/suite/index.wxml. Everything mounts through the single
+     eventBindingSweepMounted flag so runSelected and arbitrary case order never leak state.
+
+     Page-level nodes live here because the driver (cases/driver.js) can only locate
+     page-level elements, and the handler names are attached to the page instance at
+     runtime by the case module, mirroring the compiled-framework runtime-owned handler
+     shape the suite already relies on (see cases/idioms-composition.js).
+
+     The driven nodes are always leaves, so a coordinate-based tap or touch cannot be
+     redirected to a child node by hit testing. -->
+<view wx:if="{{eventBindingSweepMounted}}" aria-hidden="true" style="position:absolute;left:-200vw;top:0;width:100vw">
+
+  <!-- Tap tree shaped like the official 事件 page: the innermost node stops the tap before
+       the two ancestors. The control tree below drops the stop and shows both ancestors
+       do receive the tap. -->
+  <view id="sweep-tap-outer" style="width:80px;height:30px" bindtap="__sweepTapOuter">
+    <view id="sweep-tap-mid" style="width:60px;height:20px" bindtap="__sweepTapMid">
+      <view id="sweep-tap-inner" style="width:40px;height:12px" catchtap="__sweepTapInner"/>
+    </view>
+  </view>
+  <view id="sweep-tap-ctl-outer" style="width:80px;height:30px" bindtap="__sweepTapCtlOuter">
+    <view id="sweep-tap-ctl-inner" style="width:40px;height:12px" bindtap="__sweepTapCtlInner"/>
+  </view>
+
+  <!-- Mutually exclusive tap tree shaped like the official 事件绑定 page (outer mutually
+       exclusive, middle plain, inner mutually exclusive). The second tree has no inner
+       node, so the middle tap is the first mutually exclusive binding on the path. -->
+  <view id="sweep-mut-outer" style="width:80px;height:30px" mut-bind:tap="__sweepMutOuter">
+    <view id="sweep-mut-mid" style="width:60px;height:20px" bindtap="__sweepMutMid">
+      <view id="sweep-mut-inner" style="width:40px;height:12px" mut-bind:tap="__sweepMutInner"/>
+    </view>
+  </view>
+  <view id="sweep-mut2-outer" style="width:80px;height:30px" mut-bind:tap="__sweepMut2Outer">
+    <view id="sweep-mut2-mid" style="width:40px;height:12px" bindtap="__sweepMut2Mid"/>
+  </view>
+
+  <!-- Touch-start, touch-move and touch-end trees: the inner node stops the Touch event
+       before the parent binding, the control tree lets it through. -->
+  <view id="sweep-start-outer" style="width:80px;height:30px" bindtouchstart="__sweepStartOuter">
+    <view id="sweep-start-inner" style="width:40px;height:12px" catchtouchstart="__sweepStartInner"/>
+  </view>
+  <view id="sweep-start-ctl-outer" style="width:80px;height:30px" bindtouchstart="__sweepStartCtlOuter">
+    <view id="sweep-start-ctl-inner" style="width:40px;height:12px" bindtouchstart="__sweepStartCtlInner"/>
+  </view>
+  <view id="sweep-move-outer" style="width:80px;height:30px" bindtouchmove="__sweepMoveOuter">
+    <view id="sweep-move-inner" style="width:40px;height:12px" catchtouchmove="__sweepMoveInner"/>
+  </view>
+  <view id="sweep-move-ctl-outer" style="width:80px;height:30px" bindtouchmove="__sweepMoveCtlOuter">
+    <view id="sweep-move-ctl-inner" style="width:40px;height:12px" bindtouchmove="__sweepMoveCtlInner"/>
+  </view>
+  <view id="sweep-end-outer" style="width:80px;height:30px" bindtouchend="__sweepEndOuter">
+    <view id="sweep-end-inner" style="width:40px;height:12px" catchtouchend="__sweepEndInner"/>
+  </view>
+  <view id="sweep-end-ctl-outer" style="width:80px;height:30px" bindtouchend="__sweepEndCtlOuter">
+    <view id="sweep-end-ctl-inner" style="width:40px;height:12px" bindtouchend="__sweepEndCtlInner"/>
+  </view>
+
+  <!-- Component-defined event names. The child component triggers them and the page listens
+       with the three binding names; the outer node only sees them when the component asks
+       for bubbling. -->
+  <view id="sweep-evt-outer" style="width:80px;height:30px" bindclick="__sweepClickOuter" bindclose="__sweepCloseOuter" bindtouchcancel="__sweepCancelOuter">
+    <sweep-trigger id="sweep-trigger" style="width:20px;height:8px" bindclick="__sweepClickHost" bindclose="__sweepCloseHost" bindtouchcancel="__sweepCancelHost"/>
+  </view>
+</view>

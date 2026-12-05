@@ -1,0 +1,330 @@
+{
+  "generatedAt": "2026-12-04T15:31:48.812Z",
+  "host": "secondary host (official base library 3.7.0 in Chromium)",
+  "method": "node <secondary-host-runner> run [--profile <name>] --ids <id>,component.instance-data [--mutate tools/gates/mutations/<id>.json]",
+  "summary": {
+    "caught": 20,
+    "case-fails-on-this-host": 3,
+    "case-not-run-on-this-host": 3
+  },
+  "note": "Each id is run with its own mutation applied plus the sentinel component.instance-data; caught = the case FAILed while the sentinel still PASSed. The 8 ids added on 2026-12-04 are all caught on this host, and tabbar.native-controls-roundtrip is judged here too via --profile native-tabbar. The three ids that cannot run here (swiper.current-controlled, input.input-event-detail, progress.activeend-fires) need config.driver real touch/keyboard input; on 2026-12-04 the DevTools gate judged all three as caught (node tools/gates/verify.cjs --mutation-only --ids ... --appid <appid> --fixtures), so no verdict is open any more.",
+  "cases": [
+    {
+      "id": "system.can-i-use-forms",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "upload.abort-midflight",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "control.movable-view-offset",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "worker.arraybuffer-transfer",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "cache.manager-rules-and-match",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "route.after-page-unload-and-off",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "theme.listener-and-current-value",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "system.menu-button-weight-listener",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "font.load-face-success",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "scroll.into-view-offset-aligned",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "canvas.legacy-fill-extent",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "module.lazy-code-loading-on-demand",
+      "base": {
+        "total": 1,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "case-fails-on-this-host"
+    },
+    {
+      "id": "window.resize-listener-and-off",
+      "base": {
+        "total": 1,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "case-fails-on-this-host"
+    },
+    {
+      "id": "runtime.idle-callback-and-cancel",
+      "base": {
+        "total": 1,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "case-fails-on-this-host"
+    },
+    {
+      "id": "swiper.current-controlled",
+      "base": {
+        "total": 0,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 0,
+        "passed": 0
+      },
+      "verdict": "case-not-run-on-this-host",
+      "devtoolsGate": "caught"
+    },
+    {
+      "id": "input.input-event-detail",
+      "base": {
+        "total": 0,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 0,
+        "passed": 0
+      },
+      "verdict": "case-not-run-on-this-host",
+      "devtoolsGate": "caught"
+    },
+    {
+      "id": "progress.activeend-fires",
+      "base": {
+        "total": 0,
+        "passed": 0
+      },
+      "mutated": {
+        "total": 0,
+        "passed": 0
+      },
+      "verdict": "case-not-run-on-this-host",
+      "devtoolsGate": "caught"
+    },
+    {
+      "id": "tabbar.native-controls-roundtrip",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught",
+      "profile": "native-tabbar"
+    },
+    {
+      "id": "render.fixed-viewport-invariant",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "render.page-scroll-moves-content",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "render.swiper-change-and-animationfinish",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "render.movable-view-change-event",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "dialog.action-sheet-empty-item-list",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "font.load-face-network-url",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "font.load-face-global-option",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    },
+    {
+      "id": "font.load-face-desc-scopes",
+      "base": {
+        "total": 1,
+        "passed": 1
+      },
+      "mutated": {
+        "total": 1,
+        "passed": 0
+      },
+      "verdict": "caught"
+    }
+  ],
+  "pending": []
+}

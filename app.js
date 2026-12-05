@@ -17,6 +17,7 @@ if (typeof wx !== "undefined" && typeof wx.onPageNotFound === "function") {
 }
 
 App({
+  globalData: { token: "seed" },
   bootTrace: [],
   pageNotFoundEvents: [],
   wxPageNotFoundEvents,

@@ -1,0 +1,6 @@
+{
+  "file": "pages/option-keys/index.js",
+  "find": "note(this, \"hide\", arguments);",
+  "replace": "note(this, \"hide\", arguments);\n    note(this, \"hide\", arguments);",
+  "why": "onHide 记录两次，用例的「恰好一次」断言失效。"
+}

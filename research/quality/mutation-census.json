@@ -1,12 +1,11 @@
 {
-  "generatedAt": "2026-12-03T09:21:52.327Z",
+  "generatedAt": "2026-12-04T15:39:26.398Z",
   "windowHours": 0,
   "method": "Mutation verdicts collected from .scratch/verify-*.json. caught = the case FAILed with its own mutation applied while the sentinel passed; weak = it still passed, so the injection missed the assertion; weak-known = the same, for a case registered in research/quality/weak-cases.json as a negative assertion that no fixture change can flip; inconclusive = the batch could not apply it, the run was interrupted, or the sentinel failed; gate-pass = an isolated full gate (stability + order + mutation) passed for that case.",
-  "scanned": 105,
+  "scanned": 108,
   "summary": {
-    "caught": 691,
-    "weak-known": 3,
-    "gate-pass": 18
+    "caught": 702,
+    "gate-pass": 15
   },
   "cases": [
     {
@@ -128,18 +127,6 @@
       "verdict": "caught",
       "run": "2026-11-22T05:04:13.914Z",
       "report": "verify-2026-11-22T05-01-22-559Z.json"
-    },
-    {
-      "id": "app.foreground-stable-during-navigation",
-      "verdict": "weak-known",
-      "run": "2026-11-22T04:13:44.764Z",
-      "report": "verify-2026-11-22T04-11-38-194Z.json"
-    },
-    {
-      "id": "app.page-not-found-not-fired",
-      "verdict": "weak-known",
-      "run": "2026-11-22T04:13:44.764Z",
-      "report": "verify-2026-11-22T04-11-38-194Z.json"
     },
     {
       "id": "app.identity-across-pages",
@@ -1580,12 +1567,6 @@
       "verdict": "caught",
       "run": "2026-11-22T06:45:13.411Z",
       "report": "verify-2026-11-22T06-41-40-813Z.json"
-    },
-    {
-      "id": "route.page-not-found-in-app-isolation",
-      "verdict": "weak-known",
-      "run": "2026-11-22T04:13:44.764Z",
-      "report": "verify-2026-11-22T04-11-38-194Z.json"
     },
     {
       "id": "storage.roundtrip-text",
@@ -3857,9 +3838,9 @@
     },
     {
       "id": "swiper.current-controlled",
-      "verdict": "gate-pass",
-      "run": "2026-12-03T05:04:09.034Z",
-      "report": "verify-2026-12-03T05-01-22-043Z.json"
+      "verdict": "caught",
+      "run": "2026-12-04T15:30:42.147Z",
+      "report": "verify-2026-12-04T15-29-21-171Z.json"
     },
     {
       "id": "idiom.flat-letter-bindings",
@@ -4091,9 +4072,9 @@
     },
     {
       "id": "input.input-event-detail",
-      "verdict": "gate-pass",
-      "run": "2026-11-21T10:24:45.840Z",
-      "report": "verify-2026-11-21T10-18-53-583Z.json"
+      "verdict": "caught",
+      "run": "2026-12-04T15:30:42.147Z",
+      "report": "verify-2026-12-04T15-29-21-171Z.json"
     },
     {
       "id": "input.textarea-mirrors-input",
@@ -4115,9 +4096,9 @@
     },
     {
       "id": "progress.activeend-fires",
-      "verdict": "gate-pass",
-      "run": "2026-11-21T10:15:41.365Z",
-      "report": "verify-2026-11-21T10-13-50-339Z.json"
+      "verdict": "caught",
+      "run": "2026-12-04T15:30:42.147Z",
+      "report": "verify-2026-12-04T15-29-21-171Z.json"
     },
     {
       "id": "icon.size-scales-box",
@@ -4280,6 +4261,54 @@
       "verdict": "caught",
       "run": "2026-12-03T09:21:42.475Z",
       "report": "verify-2026-12-03T09-21-21-869Z.json"
+    },
+    {
+      "id": "font.load-face-network-url",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "font.load-face-global-option",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "font.load-face-desc-scopes",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "render.fixed-viewport-invariant",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "render.page-scroll-moves-content",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "render.swiper-change-and-animationfinish",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "render.movable-view-change-event",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
+    },
+    {
+      "id": "dialog.action-sheet-empty-item-list",
+      "verdict": "caught",
+      "run": "2026-12-04T15:39:09.515Z",
+      "report": "verify-2026-12-04T15-35-30-604Z.json"
     }
   ]
 }

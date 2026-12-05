@@ -1,0 +1,10 @@
+/* WXSS delivery path for cases/rpx-tokenizer.js. Imported by pages/suite/index.wxss.
+
+   The url() payload and the quoted font family embed rpx-looking names on purpose:
+   the rpx -> px conversion must touch only length values, never url()/quoted strings. */
+.rpx-token-wxss {
+  background-image: url('/fixtures/b-20rpx.png');
+  width: 120rpx;
+  height: 2px;
+  font-family: "a-10rpx";
+}

@@ -5,6 +5,7 @@
 // CSS pixel, so references and candidates compare regardless of device frame, zoom or
 // device pixel ratio.
 const fs = require("fs");
+const path = require("path");
 const { PNG } = require("pngjs");
 const pixelmatch = require("pixelmatch");
 
@@ -81,6 +82,39 @@ function read(file) {
 
 function readPlain(file) {
   return PNG.sync.read(fs.readFileSync(file));
+}
+
+// References may be stored at `manifest.scale` times the stage size (see
+// tools/visual/upscale-references.cjs). Every comparison still happens at one pixel per CSS
+// pixel, so a stored reference is box-downsampled back to the stage width here.
+function readReference(file, manifest) {
+  const image = readPlain(file);
+  const scale = Number(manifest && manifest.scale) || 1;
+  if (scale === 1 || image.width === manifest.stageWidth) return image;
+  return downsample(image, image.width / manifest.stageWidth);
+}
+
+function downsample(image, factor) {
+  const width = Math.round(image.width / factor);
+  const height = Math.round(image.height / factor);
+  const out = new PNG({ width, height });
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const i = (width * y + x) * 4;
+      for (let channel = 0; channel < 4; channel++) {
+        let value = 0;
+        let count = 0;
+        for (let dy = 0; dy < factor; dy++)
+          for (let dx = 0; dx < factor; dx++) {
+            const sx = Math.min(image.width - 1, Math.floor(x * factor + dx));
+            const sy = Math.min(image.height - 1, Math.floor(y * factor + dy));
+            value += image.data[(image.width * sy + sx) * 4 + channel];
+            count++;
+          }
+        out.data[i + channel] = Math.round(value / count);
+      }
+    }
+  return out;
 }
 
 function write(file, image) {
@@ -169,12 +203,21 @@ function resample(image, x0, y0, scale, width, height) {
 }
 
 // Crops the stage of a gallery screenshot to `height` CSS pixels.
-function normalize(file, height) {
+// `k` keeps k output pixels per CSS pixel, so a reference captured at device pixel ratio k
+// can be stored without throwing that detail away (see tools/visual/adopt-references.cjs).
+function normalize(file, height, k = 1) {
   const image = read(file);
   const { left, top, scale } = locateSquare(image);
   const originX = left - SQUARE.left * scale;
   const originY = top - SQUARE.top * scale;
-  return resample(image, originX + STAGE.left * scale, originY + STAGE.top * scale, scale, STAGE.width, height);
+  return resample(
+    image,
+    originX + STAGE.left * scale,
+    originY + STAGE.top * scale,
+    scale / k,
+    STAGE.width * k,
+    height * k,
+  );
 }
 
 // Anything but white is drawn: WeUI backgrounds and borders use greys as light as #fafafa.
@@ -213,6 +256,66 @@ const MAX = (1 << LEVELS) - 1;
 const WHITE = (MAX << (2 * LEVELS)) | (MAX << LEVELS) | MAX;
 function bin(r, g, b) {
   return ((r >> (8 - LEVELS)) << (2 * LEVELS)) | ((g >> (8 - LEVELS)) << LEVELS) | (b >> (8 - LEVELS));
+}
+
+// A reference recorded through a colour-managed host can carry a shifted colour for a fill
+// that the recorded computed style pins exactly (see research/quality/visual-reference-drift.json).
+// Such a reference is checked against the baseline colour instead of the shifted one, so a
+// known recording drift cannot fail an implementation whose paint matches the baseline.
+// Everything else keeps the strict one-bin neighbourhood: widening it globally also absorbed
+// real differences such as the #f8f8f8 / #f2f2f2 gap between `button` and `state.button.type=default`.
+function driftSubstitution(drift, r, g, b) {
+  if (!drift) return null;
+  // r, g, b arrive already quantized to bins; compare against the recorded colour's bins.
+  for (const { recorded, baseline } of drift) {
+    for (const hex of recorded) {
+      const [rr, gg, bb] = [1, 3, 5].map((index) => parseInt(hex.slice(index, index + 2), 16));
+      if (rr >> (8 - LEVELS) === r && gg >> (8 - LEVELS) === g && bb >> (8 - LEVELS) === b)
+        return baseline;
+    }
+  }
+  return null;
+}
+
+function parseRgb(text) {
+  const match = /^rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/.exec(text);
+  if (!match) throw new Error("Unrecognised baseline colour: " + text);
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+// Loads the rasterisation tolerances that apply to one reference key. Entries live in
+// research/quality/visual-raster-tolerance.json rather than the manifest, because
+// record.cjs rebuilds the manifest from scratch on every recording.
+function loadTolerance() {
+  const file = path.resolve(__dirname, "../../research/quality/visual-raster-tolerance.json");
+  const byKey = new Map();
+  if (!fs.existsSync(file)) return byKey;
+  for (const entry of JSON.parse(fs.readFileSync(file, "utf8")).entries || []) {
+    byKey.set(entry.reference, {
+      edge: !!entry.edge,
+      resample: entry.resample || 0,
+    });
+  }
+  return byKey;
+}
+
+// Loads the drift entries that apply to one reference key. Each entry lists the reference
+// keys it covers plus the shifted colour(s) and the baseline colour they stand for.
+function loadDrift() {
+  const file = path.resolve(__dirname, "../../research/quality/visual-reference-drift.json");
+  const byKey = new Map();
+  if (!fs.existsSync(file)) return byKey;
+  for (const entry of JSON.parse(fs.readFileSync(file, "utf8")).entries || []) {
+    const drift = {
+      recorded: Array.isArray(entry.recorded) ? entry.recorded : [entry.recorded],
+      baseline: parseRgb(entry.baseline),
+    };
+    for (const key of entry.references || []) {
+      if (!byKey.has(key)) byKey.set(key, []);
+      byKey.get(key).push(drift);
+    }
+  }
+  return byKey;
 }
 
 // Coarser 32-level quantization for coloured glyph ink inside font-masked areas.
@@ -270,15 +373,17 @@ function chromaticInk(image, maskedOnly) {
 // Filled reference colours (at least 12 solid pixels, not white) and chromatic masked
 // glyph colours (at least 10 pixels) that the candidate lacks. Pure white never counts
 // as a match, so a missing light grey background is not excused by the white stage.
-function missingColors(reference, candidate) {
+function missingColors(reference, candidate, drift) {
   const ref = palette(reference, true);
   const cand = palette(opaque(candidate), false);
   const missing = [];
   for (const [key, count] of ref) {
     if (count < 12 || key === WHITE) continue;
-    const r = key >> (2 * LEVELS);
-    const g = (key >> LEVELS) & MAX;
-    const b = key & MAX;
+    let r = key >> (2 * LEVELS);
+    let g = (key >> LEVELS) & MAX;
+    let b = key & MAX;
+    const baseline = driftSubstitution(drift, r, g, b);
+    if (baseline) [r, g, b] = baseline.map((value) => value >> (8 - LEVELS));
     let found = 0;
     for (let dr = -1; dr <= 1; dr++)
       for (let dg = -1; dg <= 1; dg++)
@@ -350,11 +455,70 @@ function opaque(image) {
   return copy;
 }
 
+// Recording hosts and browser hosts rasterise the same layout differently: a simulator
+// capture resamples the page, so a hairline border arrives as a blurred ring and a scaled
+// bitmap arrives with different interior pixels, while a browser paints both crisply. The
+// tolerances below relax exactly those two effects on top of pixelmatch's own verdict, and
+// only for the references whose manifest entry opts in:
+//  - edge: differing pixels on the outer 1px ring of the reference's drawn box are ignored;
+//  - resample: a differing pixel is excused when a candidate pixel in its 3x3 neighbourhood
+//    is within `resample` per channel, which absorbs sub-pixel offsets and resampling.
+// Everything else (a wrong mode, a wrong colour, a missing control) still fails: see the
+// controls in tools/visual/tolerance-controls.cjs.
+function relaxDiff(diff, reference, candidate, masked, tolerance) {
+  const { width, height } = reference;
+  const box = drawnBox(reference);
+  for (let y = 0; y < height; y++)
+    for (let x = 0; x < width; x++) {
+      const p = width * y + x;
+      const i = p * 4;
+      if (masked[p]) continue;
+      if (!(diff.data[i] === 255 && diff.data[i + 1] === 0 && diff.data[i + 2] === 0)) continue;
+      let excused = false;
+      if (tolerance.edge && box && (x <= box.l + 1 || x >= box.r - 1 || y <= box.t + 1 || y >= box.b - 1))
+        // The ring is compared by presence, not by colour: a resampled hairline and a crisp
+        // one differ in every channel, but a missing border or a blank stage stays visible.
+        excused = ink(reference, i) && ink(candidate, i);
+      if (!excused && tolerance.resample) {
+        for (let dy = -1; dy <= 1 && !excused; dy++)
+          for (let dx = -1; dx <= 1 && !excused; dx++) {
+            const yy = y + dy,
+              xx = x + dx;
+            if (yy < 0 || xx < 0 || yy >= height || xx >= width) continue;
+            const j = (width * yy + xx) * 4;
+            const delta = Math.max(
+              Math.abs(reference.data[i] - candidate.data[j]),
+              Math.abs(reference.data[i + 1] - candidate.data[j + 1]),
+              Math.abs(reference.data[i + 2] - candidate.data[j + 2]),
+            );
+            if (delta <= tolerance.resample) excused = true;
+          }
+      }
+      if (excused) diff.data[i] = diff.data[i + 1] = diff.data[i + 2] = 0;
+    }
+}
+
+function drawnBox(image) {
+  let l = Infinity,
+    t = Infinity,
+    r = -1,
+    b = -1;
+  for (let y = 0; y < image.height; y++)
+    for (let x = 0; x < image.width; x++)
+      if (ink(image, (image.width * y + x) * 4)) {
+        if (x < l) l = x;
+        if (x > r) r = x;
+        if (y < t) t = y;
+        if (y > b) b = y;
+      }
+  return r < 0 ? null : { l, t, r, b };
+}
+
 // Differing pixels as a share of the pixels either image draws on, so a small control
 // on a large white stage is not diluted by its background. Anti-aliased pixels are not
 // counted, since edge smoothing differs between rendering engines, and neither are the
 // reference's font-dependent pixels.
-function compare(reference, candidate) {
+function compare(reference, candidate, drift, tolerance) {
   const { width, height } = reference;
   if (candidate.width !== width || candidate.height !== height) {
     throw new Error("Size mismatch " + candidate.width + "x" + candidate.height);
@@ -367,6 +531,7 @@ function compare(reference, candidate) {
     diffColor: [255, 0, 0],
     aaColor: [255, 255, 0],
   });
+  if (tolerance) relaxDiff(diff, reference, opaque(candidate), masked, tolerance);
   let mismatched = 0,
     drawn = 0;
   for (let p = 0; p < masked.length; p++) {
@@ -383,15 +548,15 @@ function compare(reference, candidate) {
     mismatched,
     drawn,
     blocks: blockDefects(diff, width, height, masked),
-    missing: missingColors(reference, candidate),
+    missing: missingColors(reference, candidate, drift),
     diff,
   };
 }
 
 // Evaluates a candidate image against a reference and its manifest entry.
 // Shared by compare.cjs, record.cjs and verify.cjs so recording and checking agree.
-function evaluate(reference, actual, entry) {
-  const { ratio, blocks, missing, diff } = compare(reference, actual);
+function evaluate(reference, actual, entry, drift, tolerance) {
+  const { ratio, blocks, missing, diff } = compare(reference, actual, drift, tolerance);
   const problems = [];
   if (entry.glyphs) {
     const limit = entry.glyphBox || GLYPH_BOX;
@@ -486,6 +651,9 @@ function redundancy(key, image, defaults) {
 }
 
 module.exports = {
+  loadDrift,
+  readReference,
+  loadTolerance,
   read,
   readPlain,
   write,

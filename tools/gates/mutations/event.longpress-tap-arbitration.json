@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/longpress-tap.wxml",
+  "find": "<view id=\"tap-only-box\" bindtap=\"onTapOnlyTap\" style=\"width:80px;height:30px\"/>",
+  "replace": "<view id=\"tap-only-box\" bindtap=\"onTapOnlyTap\" bindlongpress=\"onLongpressBound\" style=\"width:80px;height:30px\"/>",
+  "why": "Giving the tap-only box a longpress listener makes the slow press suppress the trailing tap, so event.longpress-tap-arbitration records an empty tapOnly trace and fails while the sentinel stays green."
+}

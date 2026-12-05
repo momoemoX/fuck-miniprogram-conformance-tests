@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "catchtap=\"__sweepTapInner\"",
+  "replace": "bindtap=\"__sweepTapInner\"",
+  "why": "catch 变 bind 后事件会冒泡到父节点，用例的「父不触发」断言失效。"
+}

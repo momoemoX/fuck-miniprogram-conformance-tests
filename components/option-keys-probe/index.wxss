@@ -1,0 +1,4 @@
+.option-keys-box {
+  width: 120px;
+  height: 24px;
+}

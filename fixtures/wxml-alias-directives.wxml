@@ -1,0 +1,61 @@
+<!-- WXML alias / directive fixtures for cases/wxml-alias-directives.js.
+
+     Wiring (registration belongs to the orchestrator): include this file ONCE at the end of
+     pages/suite/index.wxml, outside the off-screen `left:-200vw` container, next to
+     `<include src="../../fixtures/idioms.wxml"/>`:
+
+         <include src="../../fixtures/wxml-alias-directives.wxml"/>
+
+     Everything mounts on demand through `aliasMounted`, so runSelected and arbitrary case
+     order never leak state. Every tap target is a page-level element with an explicit box
+     because the automation driver can only locate page-level elements (cases/driver.js).
+
+     Directives under test and the official pages that document them:
+       model:value        framework/view/two-way-bindings.html  (基础库 2.9.3+)
+       wx:for-items       reference/wxml/list.html documents wx:for; the `-items` spelling is a
+                          legacy alias that the current reference no longer lists, but real
+                          apps still ship it (corpus: Data-Camp/WeApp_Demos, wux-weapp)
+       wx:else            reference/wxml/conditional.html
+       capture-bind:tap   framework/component-framework/event-binding.html (基础库 1.5.0+)
+       capture-catch:tap  framework/component-framework/event-binding.html
+       mut-bind:tap       framework/component-framework/event-binding.html (基础库 2.8.2+) -->
+<view wx:if="{{aliasMounted}}" id="alias-root">
+  <!-- model:value on a native control: page data drives the control, and a control change
+       writes back into page data; every WXML position bound to the field updates too. -->
+  <input id="alias-model-input" model:value="{{aliasText}}" style="width:120px;height:24px"/>
+  <view id="alias-model-mirror" data-value="{{aliasText}}"/>
+
+  <!-- The legacy alias next to an identical wx:for over the same list, so the case can
+       compare the rendered item/index pairs instead of trusting the spelling. -->
+  <view wx:for-items="{{aliasItems}}" wx:key="*this" class="alias-for-items" data-value="{{index + ':' + item}}"/>
+  <view wx:for="{{aliasItems}}" wx:key="*this" class="alias-for" data-value="{{index + ':' + item}}"/>
+
+  <!-- wx:else must follow an if/elif chain and renders only when every preceding
+       condition is false. -->
+  <view wx:if="{{aliasPhase === 0}}" class="alias-branch" data-value="if"/>
+  <view wx:elif="{{aliasPhase === 1}}" class="alias-branch" data-value="elif"/>
+  <view wx:else class="alias-branch" data-value="else"/>
+
+  <!-- Capture phase: the documented order for a tap on the inner node is
+       outer capture, inner capture, inner bubble, outer bubble. -->
+  <view id="alias-capture-outer" capture-bind:tap="__aliasCaptureOuter" bind:tap="__aliasBindOuter" style="width:100px;height:44px">
+    <view id="alias-capture-inner" capture-bind:tap="__aliasCaptureInner" bind:tap="__aliasBindInner" style="width:40px;height:16px"/>
+  </view>
+
+  <!-- capture-catch interrupts the capture phase and cancels the bubble phase, so only the
+       outer capture-catch handler runs for a tap on the inner node. -->
+  <view id="alias-stop-outer" capture-catch:tap="__aliasStopCatchOuter" bind:tap="__aliasStopBindOuter" style="width:100px;height:44px">
+    <view id="alias-stop-inner" capture-bind:tap="__aliasStopCaptureInner" bind:tap="__aliasStopBindInner" style="width:40px;height:16px"/>
+  </view>
+
+  <!-- The documented mut-bind example: outer mut-bind, middle bind, inner mut-bind.
+       A tap on the inner node fires the inner mut-bind handler and the middle bind handler
+       (never the outer mut-bind handler); a tap on the middle node fires the middle bind
+       handler and then the outer mut-bind handler. The inner box is small and top-left so a
+       tap on the middle node's centre cannot land on it. -->
+  <view id="alias-mut-outer" mut-bind:tap="__aliasMutOuter" style="width:100px;height:44px">
+    <view id="alias-mut-mid" bind:tap="__aliasMutMid" style="width:100px;height:40px">
+      <view id="alias-mut-inner" mut-bind:tap="__aliasMutInner" style="width:40px;height:16px"/>
+    </view>
+  </view>
+</view>

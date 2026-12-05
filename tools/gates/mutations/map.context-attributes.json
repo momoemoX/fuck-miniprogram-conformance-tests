@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/map-context.wxml",
+  "find": "latitude=\"23.1291\" longitude=\"113.2644\" scale=\"14\"",
+  "replace": "latitude=\"23.0000\" longitude=\"113.0000\" scale=\"15\"",
+  "why": "Changing the map centre and scale makes getCenterLocation/getScale return the mutated values, so map.context-attributes FAILs while the sentinel stays green."
+}

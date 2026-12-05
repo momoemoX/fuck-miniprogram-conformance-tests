@@ -20,6 +20,8 @@ const { stageWidth, references: manifest, skipped } = JSON.parse(
 
 const errors = [];
 const refs = {};
+const drift = lib.loadDrift();
+const tolerance = lib.loadTolerance();
 
 for (const [key, entry] of Object.entries(manifest)) {
   if (!cells[key]) {
@@ -31,7 +33,7 @@ for (const [key, entry] of Object.entries(manifest)) {
     errors.push(key + ": missing PNG file");
     continue;
   }
-  const ref = lib.readPlain(file);
+  const ref = lib.readReference(file, { stageWidth, scale: Number(JSON.parse(fs.readFileSync(path.join(dir, "manifest.json"), "utf8")).scale) || 1 });
   refs[key] = ref;
   if (ref.width !== stageWidth || ref.height !== entry.height) {
     errors.push(key + ": expected " + stageWidth + "x" + entry.height + ", got " + ref.width + "x" + ref.height);
@@ -39,11 +41,14 @@ for (const [key, entry] of Object.entries(manifest)) {
   if (!cells[key].text && lib.maskedCount(ref) > 0) {
     errors.push(key + ": non-text cell has " + lib.maskedCount(ref) + " masked pixels");
   }
+  // No drift substitution here: this asserts the reference satisfies its own manifest entry,
+  // and a reference whose fill drifted from the recorded computed style does not carry the
+  // baseline colour. tools/visual/reference-drift.cjs pins exactly which references those are.
   const self = lib.evaluate(ref, lib.opaque(ref), entry);
   if (!self.passed) {
     errors.push(key + ": fails against itself (" + self.problems.join("; ") + ")");
   }
-  const blank = lib.evaluate(ref, lib.blankImage(ref.width, ref.height), entry);
+  const blank = lib.evaluate(ref, lib.blankImage(ref.width, ref.height), entry, drift.get(key), tolerance.get(key));
   if (blank.passed) {
     errors.push(key + ": PASSES against a blank white image (false negative)");
   }
@@ -54,7 +59,7 @@ for (const [key, entry] of Object.entries(manifest)) {
   if (!match || !refs[key] || !refs[match[1]]) continue;
   const base = refs[match[1]];
   if (base.height !== refs[key].height) continue;
-  const againstDefault = lib.evaluate(refs[key], lib.opaque(base), entry);
+  const againstDefault = lib.evaluate(refs[key], lib.opaque(base), entry, drift.get(key), tolerance.get(key));
   if (againstDefault.passed) {
     errors.push(key + ": PASSES against its default (" + match[1] + ")");
   }
@@ -65,6 +70,8 @@ if (refs["state.button.type=warn"] && refs["state.button.type=default"]) {
     refs["state.button.type=warn"],
     lib.opaque(refs["state.button.type=default"]),
     manifest["state.button.type=warn"],
+    drift.get("state.button.type=warn"),
+    tolerance.get("state.button.type=warn"),
   );
   if (warnAsDef.passed) errors.push("state.button.type=warn: PASSES against state.button.type=default");
 }

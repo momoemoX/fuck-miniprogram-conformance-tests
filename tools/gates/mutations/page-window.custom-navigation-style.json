@@ -1,0 +1,6 @@
+{
+  "file": "pages/window-custom/index.json",
+  "find": "\"navigationStyle\": \"custom\"",
+  "replace": "\"navigationStyle\": \"default\"",
+  "why": "页面退回默认导航栏，windowHeight 不再增长。"
+}

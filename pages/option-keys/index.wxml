@@ -1,0 +1,3 @@
+<view class="option-keys-host">
+  <option-keys-probe wx:if="{{probeMounted}}" id="option-keys-probe" />
+</view>

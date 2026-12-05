@@ -61,7 +61,10 @@
     "idiom-scoped": "/components/idiom-scoped/index",
     "idiom-jsonstyle": "/components/idiom-jsonstyle/index",
     "idiom-jsonstyle-strict": "/components/idiom-jsonstyle/strict",
-    "idiom-extclass": "/components/idiom-extclass/index"
+    "idiom-extclass": "/components/idiom-extclass/index",
+    "sweep-trigger": "/fixtures/sweep-trigger/index",
+    "timing-probe": "/components/timing-probe/index",
+    "rpx-token-probe": "/components/rpx-token-probe/index"
   },
   "componentPlaceholder": {
     "async-widget": "view"

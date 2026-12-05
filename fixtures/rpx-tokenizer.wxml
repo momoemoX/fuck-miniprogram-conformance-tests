@@ -1,0 +1,25 @@
+<!-- rpx tokenizer fixture for cases/rpx-tokenizer.js.
+
+     Included once by pages/suite/index.wxml; everything mounts through the single page
+     data flag rpxTokenMounted so runSelected and arbitrary case order never leak state.
+     The wrapper is off-screen so the added nodes cannot move the page or change scroll.
+
+     Contract (WXSS docs): 750rpx equals windowWidth, and the rpx -> px conversion only
+     rewrites length tokens. The url() payloads and the quoted font family embed
+     "Nrpx"-looking names on purpose; a tokenizer that replaces rpx inside url()/quoted
+     strings corrupts them even when the widths convert correctly.
+
+     The component at the end drives the WXS ComponentDescriptor.setStyle path with a
+     change:probe observer (components/rpx-token-probe). -->
+<block wx:if="{{rpxTokenMounted}}">
+  <view aria-hidden="true" style="position:absolute;left:-200vw;top:0;width:100vw">
+    <!-- WXSS path: class .rpx-token-wxss from fixtures/rpx-tokenizer.wxss (120rpx, url b-20rpx, family "a-10rpx"). -->
+    <view id="rpx-token-wxss" class="rpx-token-wxss"/>
+    <!-- Literal inline style path: 100rpx, url a-10rpx. -->
+    <view id="rpx-token-static" style="background-image:url('/fixtures/a-10rpx.png');width:100rpx;height:2px"/>
+    <!-- Data-bound inline style path: the case sets rpxTokenDynamic to 130rpx + url c-30rpx. -->
+    <view id="rpx-token-dynamic" style="{{rpxTokenDynamic}};height:2px"/>
+    <!-- WXS setStyle path: 140rpx + url d-30rpx once the case moves step to 3. -->
+    <rpx-token-probe id="rpx-token-probe" step="{{rpxTokenStep}}"/>
+  </view>
+</block>

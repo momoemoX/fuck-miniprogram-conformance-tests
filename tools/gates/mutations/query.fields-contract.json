@@ -1,0 +1,6 @@
+{
+  "file": "pages/suite/index.wxml",
+  "find": "<view id=\"measure\" style=\"width:64px;height:16px\" data-amount=\"{{2}}\" data-enabled=\"{{true}}\" data-code=\"02\"/>",
+  "replace": "<view id=\"measure\" style=\"width:64px;height:16px\" data-amount=\"{{2}}\" data-enabled=\"true\" data-code=\"02\"/>",
+  "why": "Turning the bound data-enabled value into a literal string makes dataset.enabled a string, so query.fields-contract fails its boolean-type assertion while the sentinel stays green."
+}

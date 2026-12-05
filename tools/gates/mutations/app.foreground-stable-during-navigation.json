@@ -1,6 +1,0 @@
-{
-  "file": "app.js",
-  "find": "this.shows += 1;",
-  "replace": "this.shows += 2;",
-  "why": "The fixture App.onShow counter now moves by two per foreground event, so any spurious onShow delivered during in-app navigation no longer nets out to the zero delta the case asserts."
-}

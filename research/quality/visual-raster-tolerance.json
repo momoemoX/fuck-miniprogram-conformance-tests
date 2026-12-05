@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-04",
+  "method": "Each entry relaxes one rasterisation difference between the official base library capture and a browser capture of another engine, and only for the reference named. `edge` compares the outer 1px ring of the drawn box by presence instead of by colour; `resample` excuses a differing pixel when a candidate pixel in its 3x3 neighbourhood is within that many levels per channel. Values are the smallest that make the reference pass while every negative control in tools/visual/tolerance-controls.cjs still fails. A reference with no combination that satisfies both stays uncovered rather than being excused.",
+  "entries": [
+    {
+      "reference": "state.audio.controls=true",
+      "resample": 4,
+      "evidence": "A single local defect on a control edge against the official base library capture."
+    },
+    {
+      "reference": "state.checkbox.disabled=true",
+      "resample": 16,
+      "evidence": "3.6% against a 3.0% limit, on the disabled box's anti-aliased edges."
+    },
+    {
+      "reference": "radio-group",
+      "edge": true,
+      "evidence": "Differences confined to the outer ring of the drawn group box."
+    },
+    {
+      "reference": "radio",
+      "resample": 4,
+      "evidence": "10 differing pixels, none above 13 levels, on a drawn area small enough that the share exceeds 3%."
+    },
+    {
+      "reference": "video",
+      "resample": 20,
+      "evidence": "The built-in control bar is drawn by this runtime while the official base library draws its own; the residual difference is 8 four-pixel defect clusters on the bar's anti-aliased edges with the pixel share at 1.07%."
+    }
+  ],
+  "notCovered": [
+    {
+      "reference": "state.button.plain=true",
+      "reason": "The hairline border is resampled differently; every tolerance that fixes it also lets an erased ring through."
+    },
+    {
+      "reference": "picker-view-column",
+      "reason": "5.5% + 1 local defect: a real difference between this runtime and the official base library capture, not a rasterisation difference."
+    },
+    {
+      "reference": "picker-view",
+      "reason": "Same as picker-view-column."
+    },
+    {
+      "reference": "state.progress.show-info=true",
+      "reason": "3.4% + 3 local defects: a real difference to investigate."
+    },
+    {
+      "reference": "state.radio.disabled=true",
+      "reason": "3.3%: a real difference to investigate."
+    },
+    {
+      "reference": "slider",
+      "reason": "22.3%: track anti-aliasing plus thumb geometry."
+    },
+    {
+      "reference": "state.slider.show-value=true",
+      "reason": "Same as slider, plus the value label."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "file": "components/timing-probe/index.wxml",
+  "find": "style=\"width:40px;height:4px\"",
+  "replace": "style=\"width:0px;height:4px\"",
+  "why": "A zero-width first-render node makes ready() record width 0, so component.ready-first-render-geometry returns [true,false] and the recorded [true,true] expectation fails while the sentinel stays green."
+}

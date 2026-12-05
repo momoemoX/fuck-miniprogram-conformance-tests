@@ -1,0 +1,6 @@
+{
+  "file": "fixtures/event-binding-sweep.wxml",
+  "find": "catchtouchstart=\"__sweepStartInner\"",
+  "replace": "bindtouchstart=\"__sweepStartInner\"",
+  "why": "Switching the inner touchstart binding from catch to bind lets the event bubble to the outer box, so event.catchtouchstart-stops-start-bubbling FAILs while the sentinel stays green."
+}

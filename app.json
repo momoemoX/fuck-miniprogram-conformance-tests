@@ -13,7 +13,11 @@
     "pages/gallery/index",
     "pages/route-done/index",
     "pages/lazy-host/index",
-    "pages/interactive/index"
+    "pages/interactive/index",
+    "pages/option-keys/index",
+    "pages/window-default/index",
+    "pages/window-custom/index",
+    "pages/instance/index"
   ],
   "window": {
     "navigationBarTitleText": "Conformance tests"

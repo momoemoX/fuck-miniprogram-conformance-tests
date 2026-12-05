@@ -1,0 +1,15 @@
+// setStyle delivery path for cases/rpx-tokenizer.js.
+//
+// The official ComponentDescriptor documentation states setStyle supports rpx. The
+// payload also embeds "30rpx" inside a url() and uses an rpx width, so a tokenizer that
+// rewrites the whole declaration (instead of length values only) would corrupt the file
+// name even though the width converts.
+module.exports = {
+  onStep: function (newVal, oldVal, ownerInstance, instance) {
+    if (typeof newVal !== "number" || newVal < 2) return;
+    instance.setStyle({
+      "background-image": "url('/fixtures/d-30rpx.png')",
+      width: "140rpx",
+    });
+  },
+};
